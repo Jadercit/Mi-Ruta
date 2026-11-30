@@ -4,12 +4,10 @@ import requests
 import folium
 from streamlit_folium import st_folium
 
-# Configuración e identidad de "Mi Ruta"
 st.set_page_config(page_title="Mi Ruta", page_icon="📍", layout="centered")
 st.title("📍 Mi Ruta")
 st.caption("Organiza tus entregas en segundos y navega sin perder tiempo.")
 
-# Memoria de la sesión
 if "paradas" not in st.session_state:
     st.session_state.paradas = []
 
@@ -17,14 +15,13 @@ if "paradas" not in st.session_state:
 with st.form("agregar_parada", clear_on_submit=True):
     ciudad = st.text_input("Ciudad / Zona", value="Bogotá, Colombia")
     direccion = st.text_input("Dirección (ej: Calle 80 # 15-20 o Centro Comercial Andino)")
-    nota = st.text_input("Nota del paquete (ej: Caja azul, asiento trasero, timbre 201)")
+    nota = st.text_input("Nota del paquete (ej: Caja azul, asiento trasero)")
     agregar = st.form_submit_button("➕ Agregar a Mi Ruta", use_container_width=True)
 
     if agregar and direccion:
         with st.spinner("Buscando ubicación..."):
-            geolocator = Nominatim(user_agent="app_mi_ruta_colombia_v1")
-            busqueda_completa = f"{direccion}, {ciudad}"
-            ubicacion = geolocator.geocode(busqueda_completa)
+            geolocator = Nominatim(user_agent="app_mi_ruta_colombia_v2")
+            ubicacion = geolocator.geocode(f"{direccion}, {ciudad}")
             
             if ubicacion:
                 st.session_state.paradas.append({
@@ -36,7 +33,7 @@ with st.form("agregar_parada", clear_on_submit=True):
                 })
                 st.success(f"¡Agregada: {direccion}!")
             else:
-                st.error("No encontré esa dirección exacta. Prueba escribiendo el nombre del barrio, un lugar cercano o sin el símbolo '#'.")
+                st.error("No encontré esa dirección. Prueba escribiendo el nombre del barrio o un lugar cercano.")
 
 # 2. BOTÓN DE OPTIMIZAR RUTA
 if len(st.session_state.paradas) >= 2:
@@ -52,9 +49,9 @@ if len(st.session_state.paradas) >= 2:
                     waypoints = respuesta["waypoints"]
                     orden_nuevo = sorted(range(len(waypoints)), key=lambda i: waypoints[i]["waypoint_index"])
                     st.session_state.paradas = [st.session_state.paradas[i] for i in orden_nuevo]
-                    st.toast("¡Ruta optimizada de la más cercana a la más lejana!")
+                    st.toast("¡Ruta optimizada!")
                 else:
-                    st.warning("No se pudo optimizar en este momento. Intenta de nuevo.")
+                    st.warning("No se pudo optimizar ahora. Intenta de nuevo.")
             except Exception:
                 st.error("Error de conexión con el servidor de rutas.")
     with col_limp:
@@ -70,18 +67,16 @@ if not st.session_state.paradas:
 
 for i, p in enumerate(st.session_state.paradas):
     with st.container(border=True):
-        col1, col2 = st.columns([3, 1])
+        col1, col2 = st.columns([3, 2])
         with col1:
             estado = "✅ " if p["entregado"] else f"*{i+1}.* "
             st.markdown(f"{estado}{p['direccion']}")
             if p["nota"]:
                 st.caption(f"📦 {p['nota']}")
         with col2:
-            # Salto directo a Waze
             waze_url = f"https://waze.com{p['lat']},{p['lon']}&navigate=yes"
             st.link_button("🚗 Ir (Waze)", waze_url, use_container_width=True)
             
-            # Botón de completado
             texto_btn = "Deshacer" if p["entregado"] else "Entregado"
             if st.button(texto_btn, key=f"btn_{i}", use_container_width=True):
                 st.session_state.paradas[i]["entregado"] = not p["entregado"]
@@ -103,7 +98,6 @@ if st.session_state.paradas:
         ).add_to(mapa)
         puntos_linea.append([p["lat"], p["lon"]])
     
-    # Dibuja una línea conectando el orden de las paradas
     if len(puntos_linea) >= 2:
         folium.PolyLine(puntos_linea, color="blue", weight=3, opacity=0.7).add_to(mapa)
         
