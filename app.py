@@ -14,57 +14,34 @@ st.set_page_config(
 st.markdown(
     """
 <style>
-    .block-container {
-        padding-top: 0.6rem !important;
-        padding-bottom: 1.5rem !important;
-        padding-left: 0.9rem !important;
-        padding-right: 0.9rem !important;
-        max-width: 520px;
-    }
+    .stApp { background-color: #F4F7FA !important; color: #0F172A !important; }
+    .block-container { padding-top: 0.6rem !important; padding-bottom: 1.5rem !important; padding-left: 0.9rem !important; padding-right: 0.9rem !important; max-width: 520px; }
     header[data-testid="stHeader"] { display: none; }
     .brand-header {
-        background: linear-gradient(135deg, #0B1120 0%, #1E293B 100%);
-        padding: 12px 16px;
-        border-radius: 16px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 10px;
-        border: 1px solid rgba(0, 229, 255, 0.25);
-        box-shadow: 0 4px 15px rgba(11, 17, 32, 0.15);
+        background: linear-gradient(135deg, #0284C7 0%, #38BDF8 100%);
+        padding: 12px 16px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center;
+        margin-bottom: 10px; box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
     }
     .brand-left { display: flex; align-items: center; gap: 10px; }
-    .brand-title { color: #F8FAFC; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; margin: 0; }
-    .brand-sub { color: #00E5FF; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block; }
+    .brand-title { color: #FFFFFF; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; margin: 0; }
+    .brand-sub { color: #E0F2FE; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: block; }
     .status-chip {
-        background-color: rgba(0, 229, 255, 0.12);
-        color: #00E5FF;
-        border: 1px solid rgba(0, 229, 255, 0.4);
-        padding: 4px 12px;
-        border-radius: 20px;
-        font-size: 0.8rem;
-        font-weight: 700;
+        background-color: rgba(255, 255, 255, 0.22); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.5);
+        padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;
     }
+    .stTextInput input { background-color: #FFFFFF !important; color: #0F172A !important; border: 1px solid #CBD5E1 !important; border-radius: 12px !important; }
     .stButton > button, .stLinkButton > a { border-radius: 12px !important; font-weight: 700 !important; height: 44px !important; }
-    button[kind="primary"] {
-        background: linear-gradient(90deg, #0284C7 0%, #00B4D8 100%) !important;
-        color: #FFFFFF !important;
-        border: none !important;
-        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3) !important;
+    button[kind="primary"], [data-testid="stFormSubmitButton"] button {
+        background: linear-gradient(90deg, #0EA5E9 0%, #38BDF8 100%) !important; color: #FFFFFF !important; border: none !important;
     }
     .futuristic-empty {
-        background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
-        border: 1px solid rgba(0, 229, 255, 0.2);
-        border-radius: 18px;
-        padding: 24px 16px;
-        text-align: center;
-        margin-top: 8px;
+        background: #FFFFFF; border: 1px solid #BAE6FD; border-radius: 18px; padding: 22px 16px; text-align: center; margin-top: 8px;
     }
-    .futuristic-empty p { color: #94A3B8; font-size: 0.9rem; margin-top: 12px; margin-bottom: 0; }
-    .futuristic-empty strong { color: #F8FAFC; }
+    .futuristic-empty p { color: #64748B; font-size: 0.9rem; margin-top: 10px; margin-bottom: 0; }
+    .futuristic-empty strong { color: #0284C7; }
     .node-badge {
         display: inline-flex; align-items: center; justify-content: center;
-        background: #0B1120; color: #00E5FF; border: 1.5px solid #00E5FF;
+        background: #E0F2FE; color: #0284C7; border: 1.5px solid #38BDF8;
         width: 26px; height: 26px; border-radius: 8px; font-size: 0.82rem; font-weight: 800; margin-right: 8px;
     }
     .node-done {
@@ -84,26 +61,22 @@ total = len(st.session_state.paradas)
 completadas = sum(1 for p in st.session_state.paradas if p["entregado"])
 
 st.markdown(
-    f"""
-<div class="brand-header">
-    <div class="brand-left">
-        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
-            <rect width="40" height="40" rx="10" fill="#00E5FF" fill-opacity="0.12"/>
-            <path d="M10 30C10 22 28 24 28 14C28 10 24 8 20 8" stroke="#00E5FF" stroke-width="2.8" stroke-linecap="round"/>
-            <circle cx="10" cy="30" r="3.5" fill="#0B1120" stroke="#00E5FF" stroke-width="2.2"/>
-            <circle cx="25" cy="20" r="3" fill="#00E5FF"/>
-            <polygon points="20,4 24,11 16,11" fill="#38BDF8"/>
+        """
+    <div class="futuristic-empty">
+        <svg width="160" height="80" viewBox="0 0 200 100" fill="none" xmlns="http://w3.org">
+            <line x1="20" y1="25" x2="180" y2="25" stroke="#E0F2FE" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="20" y1="55" x2="180" y2="55" stroke="#E0F2FE" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="20" y1="85" x2="180" y2="85" stroke="#E0F2FE" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M 25 82 C 65 82, 55 45, 100 45 C 145 45, 135 18, 175 18" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round"/>
+            <rect x="19" y="76" width="12" height="12" rx="3" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2.5"/>
+            <rect x="94" y="39" width="12" height="12" rx="3" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2.5"/>
+            <polygon points="175,8 184,22 175,19 166,22" fill="#0284C7"/>
         </svg>
-        <div>
-            <div class="brand-title">MI RUTA</div>
-            <span class="brand-sub">Smart Logistics</span>
-        </div>
+        <p><strong>Sistema de ruta listo</strong><br>Ingresa tus primeras paradas arriba para trazar el recorrido óptimo.</p>
     </div>
-    <div class="status-chip">{completadas} / {total} ENTREGAS</div>
-</div>
-""",
-    unsafe_allow_html=True,
-)
+    """,
+        unsafe_allow_html=True,
+    )
 if st.session_state.paradas:
     centro = [
         st.session_state.paradas["lat"],
