@@ -1,5 +1,6 @@
 streamlit
 geopy
+requests
 folium
 streamlit-folium
-requests
+streamlit-js-eval
