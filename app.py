@@ -166,9 +166,9 @@ with st.container(border=True):
                 f" fijada: <b>{st.session_state.origen['direccion']}</b></span>",
                 unsafe_allow_html=True,
             )
-            if st.session_state.origen:
-    centro = [st.session_state.origen["lat"], st.session_state.origen["lon"]]
-    zoom = 13
+            if st.session_state.origen:    
+                centro = [st.session_state.origen["lat"], st.session_state.origen["lon"]]    
+                zoom = 13
 elif st.session_state.paradas:
     centro = [
         st.session_state.paradas["lat"],
