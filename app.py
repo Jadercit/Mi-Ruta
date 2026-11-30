@@ -353,7 +353,7 @@ else:
                         f" {p['nota']}</span>",
                         unsafe_allow_html=True,
                     )
-            with col2:
+    with col2:
                 waze_host = "waze.com"
                 waze_url = f"https://{waze_host}/ul?ll={p['lat']},{p['lon']}&navigate=yes"
                 st.link_button("🚗 Ir", waze_url, use_container_width=True)
