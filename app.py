@@ -11,7 +11,6 @@ st.caption("Organiza tus entregas en segundos y navega sin perder tiempo.")
 if "paradas" not in st.session_state:
     st.session_state.paradas = []
 
-# 1. AGREGAR PARADAS
 with st.form("agregar_parada", clear_on_submit=True):
     ciudad = st.text_input("Ciudad / Zona", value="Bogotá, Colombia")
     direccion = st.text_input("Dirección (ej: Calle 80 # 15-20 o Centro Comercial Andino)")
@@ -20,7 +19,7 @@ with st.form("agregar_parada", clear_on_submit=True):
 
     if agregar and direccion:
         with st.spinner("Buscando ubicación..."):
-            geolocator = Nominatim(user_agent="app_mi_ruta_colombia_v2")
+            geolocator = Nominatim(user_agent="app_mi_ruta_colombia_v3")
             ubicacion = geolocator.geocode(f"{direccion}, {ciudad}")
             
             if ubicacion:
@@ -35,9 +34,8 @@ with st.form("agregar_parada", clear_on_submit=True):
             else:
                 st.error("No encontré esa dirección. Prueba escribiendo el nombre del barrio o un lugar cercano.")
 
-# 2. BOTÓN DE OPTIMIZAR RUTA
 if len(st.session_state.paradas) >= 2:
-    col_opt, col_limp = st.columns([3, 1])
+    col_opt, col_limp = st.columns(2)
     with col_opt:
         if st.button("⚡ OPTIMIZAR MI RUTA", type="primary", use_container_width=True):
             coords = ";".join([f"{p['lon']},{p['lat']}" for p in st.session_state.paradas])
@@ -59,7 +57,6 @@ if len(st.session_state.paradas) >= 2:
             st.session_state.paradas = []
             st.rerun()
 
-# 3. LISTA DE PARADAS Y NAVEGACIÓN
 st.subheader(f"Paradas programadas ({len(st.session_state.paradas)})")
 
 if not st.session_state.paradas:
@@ -67,7 +64,7 @@ if not st.session_state.paradas:
 
 for i, p in enumerate(st.session_state.paradas):
     with st.container(border=True):
-        col1, col2 = st.columns([3, 2])
+        col1, col2 = st.columns([3, 1])
         with col1:
             estado = "✅ " if p["entregado"] else f"*{i+1}.* "
             st.markdown(f"{estado}{p['direccion']}")
@@ -82,7 +79,6 @@ for i, p in enumerate(st.session_state.paradas):
                 st.session_state.paradas[i]["entregado"] = not p["entregado"]
                 st.rerun()
 
-# 4. MAPA DE LA RUTA
 if st.session_state.paradas:
     st.subheader("Vista en el mapa")
     primera = st.session_state.paradas[0]
