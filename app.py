@@ -331,29 +331,7 @@ else:
                 st.session_state.paradas = []
                 st.rerun()
 
-    for i, p in enumerate(st.session_state.paradas):
-        with st.container(border=True):
-            col1, col2 = st.columns([2.6, 1.3])
-            with col1:
-                if p["entregado"]:
-                    st.markdown(
-                        f"<span class='node-done'>✓</span> <s"
-                        f" style='color:#94A3B8;'>{p['direccion']}</s>",
-                        unsafe_allow_html=True,
-                    )
-                else:
-                    st.markdown(
-                        f"<span class='node-badge'>{i+1}</span> <b"
-                        f" style='color:#FFFFFF;'>{p['direccion']}</b>",
-                        unsafe_allow_html=True,
-                    )
-                if p["nota"]:
-                    st.markdown(
-                        "<span style='color:#CBD5E1; font-size:0.85rem;'>📦"
-                        f" {p['nota']}</span>",
-                        unsafe_allow_html=True,
-                    )
-    with col2:
+   [4:10 p. m., 30/11/2026] Jader fabian Melo Huepa: with col2:
                 waze_host = "waze.com"
                 waze_url = f"https://{waze_host}/ul?ll={p['lat']},{p['lon']}&navigate=yes"
                 st.link_button("🚗 Ir", waze_url, use_container_width=True)
@@ -372,3 +350,42 @@ else:
                     if st.button("❌", key=f"del_{i}", use_container_width=True):
                         st.session_state.paradas.pop(i)
                         st.rerun()
+[4:13 p. m., 30/11/2026] Jader fabian Melo Huepa: for i, p in enumerate(st.session_state.paradas):
+        with st.container(border=True):
+            if p["entregado"]:
+                st.markdown(
+                    f"<span class='node-done'>✓</span> <s"
+                    f" style='color:#94A3B8;'>{p['direccion']}</s>",
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.markdown(
+                    f"<span class='node-badge'>{i+1}</span> <b"
+                    f" style='color:#FFFFFF;'>{p['direccion']}</b>",
+                    unsafe_allow_html=True,
+                )
+            if p["nota"]:
+                st.markdown(
+                    "<span style='color:#CBD5E1; font-size:0.85rem;'>📦"
+                    f" {p['nota']}</span>",
+                    unsafe_allow_html=True,
+                )
+
+            waze_host = "waze.com"
+            waze_url = (
+                f"https://{waze_host}/ul?ll={p['lat']},{p['lon']}&navigate=yes"
+            )
+            c_ir, c_ok, c_del = st.columns([2, 1, 1])
+            with c_ir:
+                st.link_button("🚗 Ir", waze_url, use_container_width=True)
+            with c_ok:
+                texto_btn = "↩️" if p["entregado"] else "✅"
+                if st.button(texto_btn, key=f"btn_{i}", use_container_width=True):
+                    st.session_state.paradas[i]["entregado"] = not p[
+                        "entregado"
+                    ]
+                    st.rerun()
+            with c_del:
+                if st.button("❌", key=f"del_{i}", use_container_width=True):
+                    st.session_state.paradas.pop(i)
+                    st.rerun()
