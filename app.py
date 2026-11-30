@@ -117,10 +117,9 @@ else:
 mapa = folium.Map(
     location=centro,
     zoom_start=zoom,
-    tiles="CartoDB positron",
+    tiles="OpenStreetMap",
     zoom_control=False,
 )
-
 puntos_linea = []
 for i, p in enumerate(st.session_state.paradas):
     borde = "#10B981" if p["entregado"] else "#00E5FF"
