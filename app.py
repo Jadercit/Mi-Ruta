@@ -138,7 +138,7 @@ with st.container(border=True):
                 unsafe_allow_html=True,
             )
     else:
-        col_o1, col_o2 = st.columns()
+        col_o1, col_o2 = st.columns([2, 1])
         with col_o1:
             dir_salida = st.text_input(
                 "Salida",
@@ -166,18 +166,19 @@ with st.container(border=True):
                 f" fijada: <b>{st.session_state.origen['direccion']}</b></span>",
                 unsafe_allow_html=True,
             )
-            if st.session_state.origen:    
-                centro = [st.session_state.origen["lat"], st.session_state.origen["lon"]]    
-                zoom = 13
-elif st.session_state.paradas:
+            # --- SECCION 2: MAPA Y PARADAS ---
+centro = [4.6533, -74.0836]
+zoom = 11
+
+if st.session_state.origen is not None:
+    centro = [st.session_state.origen["lat"], st.session_state.origen["lon"]]
+    zoom = 13
+elif len(st.session_state.paradas) > 0:
     centro = [
-        st.session_state.paradas["lat"],
-        st.session_state.paradas["lon"],
+        st.session_state.paradas[0]["lat"],
+        st.session_state.paradas[0]["lon"],
     ]
     zoom = 12
-else:
-    centro = [4.6533, -74.0836]
-    zoom = 11
 
 mapa = folium.Map(
     location=centro,
@@ -187,7 +188,7 @@ mapa = folium.Map(
 )
 
 puntos_linea = []
-if st.session_state.origen:
+if st.session_state.origen is not None:
     orig = st.session_state.origen
     icon_inicio = '<div style="background-color:#0F172A;color:#FACC15;border:2.5px solid #FACC15;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;box-shadow:0 0 12px rgba(250,204,21,0.6);">🚩</div>'
     folium.Marker(
@@ -242,7 +243,7 @@ with st.form("agregar_parada", clear_on_submit=True):
 
     if agregar and direccion:
         with st.spinner("Localizando coordenada..."):
-            geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v4")
+            geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v5")
             ubicacion = geolocator.geocode(f"{direccion}, {ciudad}")
             if ubicacion:
                 st.session_state.paradas.append({
@@ -352,7 +353,7 @@ else:
             waze_url = (
                 f"https://{waze_host}/ul?ll={p['lat']},{p['lon']}&navigate=yes"
             )
-            c_ir, c_ok, c_del = st.columns()
+            c_ir, c_ok, c_del = st.columns([1.4, 1, 1])
             with c_ir:
                 st.link_button("🚗 Ir", waze_url, use_container_width=True)
             with c_ok:
