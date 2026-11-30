@@ -138,7 +138,7 @@ with st.container(border=True):
                 unsafe_allow_html=True,
             )
     else:
-        col_o1, col_o2 = st.columns([2, 1])
+        col_o1, col_o2 = st.columns()
         with col_o1:
             dir_salida = st.text_input(
                 "Salida",
@@ -166,17 +166,13 @@ with st.container(border=True):
                 f" fijada: <b>{st.session_state.origen['direccion']}</b></span>",
                 unsafe_allow_html=True,
             )
-                with b2:
-                    if st.button("❌", key=f"del_{i}", use_container_width=True):
-                        st.session_state.paradas.pop(i)
-                        st.rerun()
-if st.session_state.origen:
+            if st.session_state.origen:
     centro = [st.session_state.origen["lat"], st.session_state.origen["lon"]]
     zoom = 13
 elif st.session_state.paradas:
     centro = [
-        st.session_state.paradas[0]["lat"],
-        st.session_state.paradas[0]["lon"],
+        st.session_state.paradas["lat"],
+        st.session_state.paradas["lon"],
     ]
     zoom = 12
 else:
@@ -331,26 +327,7 @@ else:
                 st.session_state.paradas = []
                 st.rerun()
 
-   [4:10 p. m., 30/11/2026] Jader fabian Melo Huepa: with col2:
-                waze_host = "waze.com"
-                waze_url = f"https://{waze_host}/ul?ll={p['lat']},{p['lon']}&navigate=yes"
-                st.link_button("🚗 Ir", waze_url, use_container_width=True)
-
-                b1, b2 = st.columns(2)
-                with b1:
-                    texto_btn = "↩️" if p["entregado"] else "✅"
-                    if st.button(
-                        texto_btn, key=f"btn_{i}", use_container_width=True
-                    ):
-                        st.session_state.paradas[i]["entregado"] = not p[
-                            "entregado"
-                        ]
-                        st.rerun()
-                with b2:
-                    if st.button("❌", key=f"del_{i}", use_container_width=True):
-                        st.session_state.paradas.pop(i)
-                        st.rerun()
-[4:13 p. m., 30/11/2026] Jader fabian Melo Huepa: for i, p in enumerate(st.session_state.paradas):
+    for i, p in enumerate(st.session_state.paradas):
         with st.container(border=True):
             if p["entregado"]:
                 st.markdown(
@@ -375,7 +352,7 @@ else:
             waze_url = (
                 f"https://{waze_host}/ul?ll={p['lat']},{p['lon']}&navigate=yes"
             )
-            c_ir, c_ok, c_del = st.columns([2, 1, 1])
+            c_ir, c_ok, c_del = st.columns()
             with c_ir:
                 st.link_button("🚗 Ir", waze_url, use_container_width=True)
             with c_ok:
