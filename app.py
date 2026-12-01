@@ -177,13 +177,17 @@ st.markdown(
     ".metrics-bar{background:linear-gradient(135deg,#091626 0%,#12263F 100%);color:#E2E8F0;border:1.5px solid #29C5FF;border-radius:14px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-around;font-size:0.85rem;font-weight:700;}"
     ".metrics-bar span b{color:#29C5FF;}"
     '[data-testid="stForm"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:18px!important;padding:14px!important;}'
-    '[data-testid="stForm"] .stTextInput input,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div > div{background-color:#0E1B2D!important;background:#0E1B2D!important;color:#E2E8F0!important;border:1.5px solid #25466E!important;border-radius:12px!important;min-height:42px!important;}'
-    '[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div > div{border:none!important;min-height:unset!important;}'
-    '[data-testid="stForm"] .stTextInput input:focus,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div:focus-within{border-color:#29C5FF!important;box-shadow:0 0 0 1px rgba(41,197,255,0.35)!important;}'
+    '[data-testid="stForm"] .stTextInput input{background-color:#0E1B2D!important;background:#0E1B2D!important;color:#E2E8F0!important;border:1.5px solid #25466E!important;border-radius:12px!important;min-height:42px!important;}'
+    '[data-testid="stForm"] .stTextInput input:focus{border-color:#29C5FF!important;box-shadow:0 0 0 1px rgba(41,197,255,0.35)!important;}'
     '[data-testid="stForm"] .stTextInput input::placeholder{color:#8FA3BD!important;opacity:1!important;}'
+    '[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div > div{background-color:#0E1B2D!important;background:#0E1B2D!important;color:#E2E8F0!important;border-radius:12px!important;min-height:42px!important;}'
+    '[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div{border:1.5px solid #29C5FF!important;}'
+    '[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div > div{border:none!important;min-height:unset!important;}'
     '[data-testid="stForm"] .stSelectbox span,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] svg{color:#E2E8F0!important;fill:#29C5FF!important;}'
-    'div[data-baseweb="popover"] ul,div[data-baseweb="popover"] li,div[role="listbox"]{background-color:#0E1B2D!important;color:#E2E8F0!important;border-color:#25466E!important;}'
-    'div[data-baseweb="popover"] li:hover,li[aria-selected="true"]{background-color:#152A46!important;color:#29C5FF!important;}'
+    'div[data-baseweb="popover"] > div,div[data-baseweb="popover"] ul,div[role="listbox"]{background-color:#0E1B2D!important;background:#0E1B2D!important;border:1.5px solid #29C5FF!important;border-radius:12px!important;}'
+    'div[data-baseweb="popover"] li,div[role="option"],div[role="option"] *,div[data-baseweb="popover"] li *{color:#E2E8F0!important;background-color:transparent!important;}'
+    'div[data-baseweb="popover"] li:hover,div[data-baseweb="popover"] li:hover *,div[role="option"]:hover,div[role="option"]:hover *{background-color:#152A46!important;color:#7DD3FC!important;}'
+    'div[role="option"][aria-selected="true"],div[role="option"][aria-selected="true"] *,li[aria-selected="true"],li[aria-selected="true"] *{background-color:#123254!important;color:#29C5FF!important;font-weight:700!important;}'
     ".dir-lupa-wrap{display:flex;align-items:center;gap:8px;color:#29C5FF;font-size:0.78rem;font-weight:700;margin-bottom:4px;padding-left:2px;}"
     'div[data-testid="stVerticalBlockBorderWrapper"],div[data-testid="stVerticalBlockBorderWrapper"] > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div > div{border:1.5px solid #29C5FF!important;border-color:#29C5FF!important;}'
     'div[data-testid="stVerticalBlockBorderWrapper"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:16px!important;padding-top:6px!important;padding-bottom:6px!important;color:#F8FAFC!important;box-shadow:0 0 18px rgba(41,197,255,0.25)!important;}'
@@ -199,7 +203,9 @@ st.markdown(
     ".stRadio label{background:transparent!important;color:#E2E8F0!important;}"
     ".stRadio label p{color:#E2E8F0!important;font-weight:600!important;}"
     ".stButton > button,.stLinkButton > a{border-radius:12px!important;font-weight:700!important;height:44px!important;}"
-    'button[kind="primary"],[data-testid="stFormSubmitButton"] button{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#FFFFFF!important;border:none!important;}'
+    'button[kind="primary"]{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#FFFFFF!important;border:none!important;}'
+    '[data-testid="stFormSubmitButton"] button,[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#34D399!important;font-weight:800!important;border:none!important;}'
+    ".aceptar-check{color:#34D399!important;font-weight:900!important;margin-right:4px;}"
     ".futuristic-empty{background:linear-gradient(180deg,#091626 0%,#12263F 100%);border:1.5px solid #29C5FF;border-radius:18px;padding:20px 16px;text-align:center;margin-top:10px;}"
     ".futuristic-empty p{color:#CBD5E1;font-size:0.9rem;margin-top:10px;margin-bottom:0;}"
     ".futuristic-empty strong{color:#29C5FF;}"
@@ -453,6 +459,19 @@ if st.session_state.enfocar_proxima_parada:
         "</script>",
         unsafe_allow_html=True,
     )
+
+st.markdown(
+    "<script>"
+    "const doc = window.parent.document;"
+    "const btns = doc.querySelectorAll('[data-testid=\"stFormSubmitButton\"] button');"
+    "btns.forEach((btn) => {"
+    "  if (btn.textContent && btn.textContent.includes('✓')) {"
+    "    btn.innerHTML = '<span style=\"color:#34D399;font-weight:900;font-size:1.05rem;margin-right:5px;\">✓</span><span style=\"color:#34D399;font-weight:800;\">Aceptar</span>';"
+    "  }"
+    "});"
+    "</script>",
+    unsafe_allow_html=True,
+)
 
 if not st.session_state.paradas:
     empty_html = (
