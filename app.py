@@ -21,6 +21,10 @@ LUPA_FUTURISTA_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none
 
 OBS_FUTURISTA_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="#081626" stroke="#29C5FF" stroke-width="1.8"/><line x1="7.5" y1="9" x2="16.5" y2="9" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/><line x1="7.5" y1="12.5" x2="14" y2="12.5" stroke="#29C5FF" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.8" cy="15.8" r="1.6" fill="#29C5FF"/></svg>'
 
+DISTANCIA_RUTA_SVG = '<svg width="20" height="18" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="5.2" cy="16.5" r="3" fill="#091626" stroke="#29C5FF" stroke-width="1.8"/><circle cx="5.2" cy="16.5" r="1.1" fill="#7DD3FC"/><path d="M7.8 15.2C11.5 13.5 8.5 8.2 14.5 6.2" stroke="#29C5FF" stroke-width="1.8" stroke-linecap="round"/><polyline points="11.5,14.8 13.3,14.2 12.4,15.9" fill="none" stroke="#7DD3FC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.8 2C16.6 2 14.8 3.8 14.8 6C14.8 8.8 18.8 12.2 18.8 12.2C18.8 12.2 22.8 8.8 22.8 6C22.8 3.8 21 2 18.8 2Z" fill="#2B0A14" stroke="#FB7185" stroke-width="1.7"/><circle cx="18.8" cy="6" r="1.5" fill="#FB7185"/></svg>'
+
+TIEMPO_RUTA_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="13" r="8" fill="#081626" stroke="#29C5FF" stroke-width="1.9"/><path d="M10 3H14" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/><path d="M12 3V5" stroke="#29C5FF" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13L15.4 9.8" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="1.5" fill="#29C5FF"/><path d="M6.2 7.2L7.8 8.8" stroke="#29C5FF" stroke-width="1.7" stroke-linecap="round"/></svg>'
+
 CARRO_FUTURISTA_SVG = '<svg width="22" height="15" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12.5L5.2 8.2C5.8 7.1 6.9 6.5 8.1 6.5H16.5C18.3 6.5 19.8 7.4 21 8.8L25.2 10.5C25.8 10.8 26.2 11.4 26.2 12.1V13.5C26.2 14.3 25.5 15 24.7 15H22.5M12.5 15H15.5M5.5 15H3.5C2.7 15 2 14.3 2 13.5C2 12.9 2.4 12.5 3 12.5Z" stroke="#29C5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 8.8H16.2L18.6 10.5H6.6L7.5 8.8Z" fill="#29C5FF" fill-opacity="0.25" stroke="#7DD3FC" stroke-width="1.1" stroke-linejoin="round"/><circle cx="8.8" cy="15" r="2.4" fill="#081626" stroke="#7DD3FC" stroke-width="1.7"/><circle cx="19.2" cy="15" r="2.4" fill="#081626" stroke="#7DD3FC" stroke-width="1.7"/><circle cx="25.2" cy="11.5" r="1.1" fill="#E0F7FF"/></svg>'
 
 CARRO_FUTURISTA_DATA_URI = (
@@ -183,7 +187,8 @@ st.markdown(
     ".futuristic-divider{width:100%;margin:1px 0!important;line-height:0;}"
     ".gps-status-on{display:inline-flex;align-items:center;gap:6px;color:#10B981;font-size:0.84rem;font-weight:800;margin-top:2px;}"
     ".gps-status-off{display:inline-flex;align-items:center;gap:6px;color:#EF4444;font-size:0.84rem;font-weight:800;margin-top:2px;}"
-    ".metrics-bar{background:linear-gradient(135deg,#091626 0%,#12263F 100%);color:#E2E8F0;border:1.5px solid #29C5FF;border-radius:14px;padding:10px 14px;margin-top:8px;margin-bottom:10px;display:flex;justify-content:space-around;font-size:0.85rem;font-weight:700;}"
+    ".metrics-bar{background:linear-gradient(135deg,#091626 0%,#12263F 100%);color:#E2E8F0;border:1.5px solid #29C5FF;border-radius:14px;padding:10px 14px;margin-top:8px;margin-bottom:10px;display:flex;justify-content:space-around;align-items:center;font-size:0.85rem;font-weight:700;}"
+    ".metric-item{display:inline-flex;align-items:center;gap:6px;}"
     ".metrics-bar span b{color:#29C5FF;}"
     '[data-testid="stForm"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:18px!important;padding:14px!important;}'
     '[data-testid="stForm"] .stTextInput input{background-color:#0E1B2D!important;background:#0E1B2D!important;color:#E2E8F0!important;border:1.5px solid #25466E!important;border-radius:12px!important;min-height:42px!important;}'
@@ -211,17 +216,18 @@ st.markdown(
     '.stRadio div[role="radiogroup"]{background:transparent!important;gap:10px!important;}'
     ".stRadio label{background:transparent!important;color:#E2E8F0!important;}"
     ".stRadio label p{color:#E2E8F0!important;font-weight:600!important;}"
-    ".stButton > button,.stLinkButton > a{border-radius:12px!important;font-weight:700!important;height:42px!important;min-height:42px!important;padding:0 8px!important;}"
+    'div[data-testid="stHorizontalBlock"]{align-items:center!important;}'
+    ".stButton > button,.stLinkButton > a{border-radius:12px!important;font-weight:700!important;height:42px!important;min-height:42px!important;padding:0 8px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;}"
     ".stButton > button,.stLinkButton > a{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;color:#E2E8F0!important;border:1.5px solid #29C5FF!important;}"
-    ".stButton > button *,.stButton > button p,.stLinkButton > a *,.stLinkButton > a p{border:none!important;background:transparent!important;color:inherit!important;font-size:0.8rem!important;font-weight:800!important;white-space:nowrap!important;}"
+    ".stButton > button *,.stButton > button p,.stLinkButton > a *,.stLinkButton > a p{border:none!important;background:transparent!important;font-size:0.8rem!important;font-weight:800!important;white-space:nowrap!important;}"
     ".stButton > button:hover,.stLinkButton > a:hover{background:linear-gradient(180deg,#0D223A 0%,#183556 100%)!important;border-color:#7DD3FC!important;box-shadow:0 0 12px rgba(41,197,255,0.28)!important;}"
     'button[kind="primary"],button[kind="primary"] *,button[kind="primary"] p{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#FFFFFF!important;border:none!important;}'
     'button[kind="primary"] *,button[kind="primary"] p{background:transparent!important;}'
     '[data-testid="stFormSubmitButton"] button,[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p,[data-testid="stFormSubmitButton"] button span{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#34D399!important;font-weight:800!important;letter-spacing:0.3px!important;text-shadow:0 0 10px rgba(52,211,153,0.35)!important;border:none!important;}'
     '[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p,[data-testid="stFormSubmitButton"] button span{background:transparent!important;}'
     f'.btn-ir-futurista a::before{{content:"";display:inline-block;width:22px;height:15px;margin-right:5px;vertical-align:middle;background-image:url("{CARRO_FUTURISTA_DATA_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;}}'
-    ".btn-ok-verde button,.btn-ok-verde button *,.btn-ok-verde button p{color:#34D399!important;}"
-    ".btn-fail-rojo button,.btn-fail-rojo button *,.btn-fail-rojo button p{color:#FB7185!important;}"
+    "div[data-testid='stElementContainer']:has(.btn-ok-verde) + div[data-testid='stElementContainer'] button,div[data-testid='stElementContainer']:has(.btn-ok-verde) + div[data-testid='stElementContainer'] button *,div[data-testid='stElementContainer']:has(.btn-ok-verde) + div[data-testid='stElementContainer'] button p{color:#34D399!important;}"
+    "div[data-testid='stElementContainer']:has(.btn-fail-rojo) + div[data-testid='stElementContainer'] button,div[data-testid='stElementContainer']:has(.btn-fail-rojo) + div[data-testid='stElementContainer'] button *,div[data-testid='stElementContainer']:has(.btn-fail-rojo) + div[data-testid='stElementContainer'] button p{color:#FB7185!important;}"
     ".obs-line{display:inline-flex;align-items:center;gap:6px;color:#CBD5E1;font-size:0.85rem;margin-top:2px;margin-bottom:6px;}"
     ".futuristic-empty{background:linear-gradient(180deg,#091626 0%,#12263F 100%);border:1.5px solid #29C5FF;border-radius:18px;padding:20px 16px;text-align:center;margin-top:10px;}"
     ".futuristic-empty p{color:#CBD5E1;font-size:0.9rem;margin-top:10px;margin-bottom:0;}"
@@ -560,7 +566,7 @@ else:
 
     if km_total is not None and min_total is not None:
         st.markdown(
-            f'<div class="metrics-bar"><span>📏 Distancia: <b>{km_total} km</b></span><span>⏱️ Tiempo est.: <b>{min_total} min</b></span></div>',
+            f'<div class="metrics-bar"><span class="metric-item">{DISTANCIA_RUTA_SVG}<span>Distancia: <b>{km_total} km</b></span></span><span class="metric-item">{TIEMPO_RUTA_SVG}<span>Tiempo est.: <b>{min_total} min</b></span></span></div>',
             unsafe_allow_html=True,
         )
 
