@@ -149,10 +149,8 @@ if "paradas" not in st.session_state:
     st.session_state.paradas = []
 if "origen" not in st.session_state:
     st.session_state.origen = None
-if "dir_parada_input" not in st.session_state:
-    st.session_state.dir_parada_input = ""
-if "obs_parada_input" not in st.session_state:
-    st.session_state.obs_parada_input = ""
+if "id_parada_form" not in st.session_state:
+    st.session_state.id_parada_form = 0
 if "enfocar_proxima_parada" not in st.session_state:
     st.session_state.enfocar_proxima_parada = False
 
@@ -385,6 +383,8 @@ with st.container(border=True):
 # ==============================================================================
 # SECCIÓN 3: CASILLAS DE DIRECCIONES Y OPTIMIZACIÓN DE RUTAS
 # ==============================================================================
+form_ronda = st.session_state.id_parada_form
+
 with st.form("agregar_parada", clear_on_submit=False):
     col_dir, col_nota = st.columns([1.35, 1])
     with col_dir:
@@ -396,7 +396,7 @@ with st.form("agregar_parada", clear_on_submit=False):
             "Dirección",
             placeholder="Agregar parada",
             label_visibility="collapsed",
-            key="dir_parada_input",
+            key=f"dir_parada_input_{form_ronda}",
         )
     with col_nota:
         st.markdown(
@@ -407,7 +407,7 @@ with st.form("agregar_parada", clear_on_submit=False):
             "Observaciones de la entrega",
             placeholder="Observaciones de la entrega",
             label_visibility="collapsed",
-            key="obs_parada_input",
+            key=f"obs_parada_input_{form_ronda}",
         )
 
     col_tipo, col_btn = st.columns([1, 1.25])
@@ -416,6 +416,7 @@ with st.form("agregar_parada", clear_on_submit=False):
             "Tipo de parada",
             ["Entrega", "Recolección"],
             label_visibility="collapsed",
+            key=f"tipo_parada_input_{form_ronda}",
         )
     with col_btn:
         agregar = st.form_submit_button(
@@ -440,8 +441,7 @@ with st.form("agregar_parada", clear_on_submit=False):
                     "lon": lon,
                     "entregado": False,
                 })
-                st.session_state.dir_parada_input = ""
-                st.session_state.obs_parada_input = ""
+                st.session_state.id_parada_form += 1
                 st.session_state.enfocar_proxima_parada = True
                 st.rerun()
             else:
