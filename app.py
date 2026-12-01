@@ -52,7 +52,7 @@ def limpiar_direccion_co(dir_texto: str) -> str:
 @st.cache_data(show_spinner=False, ttl=3600)
 def geocodificar_direccion(direccion: str, ciudad: str):
     """Busca coordenadas usando Nominatim con respaldo de dirección normalizada."""
-    geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v13", timeout=10)
+    geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v14", timeout=10)
     candidatas = [
         f"{direccion.strip()}, {ciudad.strip()}",
         f"{limpiar_direccion_co(direccion)}, {ciudad.strip()}",
@@ -169,9 +169,8 @@ st.markdown(
     '.metrics-bar{background:linear-gradient(135deg,#091626 0%,#12263F 100%);color:#E2E8F0;border:1.5px solid #29C5FF;border-radius:14px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-around;font-size:0.85rem;font-weight:700;}'
     '.metrics-bar span b{color:#29C5FF;}'
     '[data-testid="stForm"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:18px!important;padding:14px!important;}'
-    'div[data-testid="stVerticalBlockBorderWrapper"],div[data-testid="stVerticalBlockBorderWrapper"] > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div,div[data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlock"]{border-color:#29C5FF!important;}'
+    'div[data-testid="stVerticalBlockBorderWrapper"],div[data-testid="stVerticalBlockBorderWrapper"] > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div > div{border:1.5px solid #29C5FF!important;border-color:#29C5FF!important;}'
     'div[data-testid="stVerticalBlockBorderWrapper"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:16px!important;padding-top:6px!important;padding-bottom:6px!important;color:#F8FAFC!important;box-shadow:0 0 18px rgba(41,197,255,0.25)!important;}'
-    'div[data-testid="stVerticalBlockBorderWrapper"] > div:first-child{border:1.5px solid #29C5FF!important;border-radius:15px!important;}'
     'div[data-testid="stElementContainer"]:has(iframe[title*="streamlit_js_eval"]),div:has(> iframe[title*="streamlit_js_eval"]){display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;}'
     'iframe[title*="streamlit_js_eval"]{display:none!important;height:0!important;min-height:0!important;width:0!important;border:none!important;background:transparent!important;}'
     'div[data-testid="stVerticalBlockBorderWrapper"]:has(iframe){background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:16px!important;padding:6px!important;box-shadow:0 0 18px rgba(41,197,255,0.25)!important;overflow:hidden!important;}'
