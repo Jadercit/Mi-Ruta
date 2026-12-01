@@ -17,6 +17,8 @@ ICONO_MARCA_SVG = '<svg width="42" height="42" viewBox="0 0 64 64" fill="none" x
 
 PIN_AZUL_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#0B2239" stroke="#29C5FF" stroke-width="2"/><circle cx="12" cy="9" r="3" fill="#29C5FF"/></svg>'
 
+LUPA_FUTURISTA_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10.5" cy="10.5" r="6.5" stroke="#29C5FF" stroke-width="2"/><circle cx="10.5" cy="10.5" r="2.2" fill="#29C5FF" fill-opacity="0.35"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round"/><path d="M7.5 8.5C8.2 7.4 9.3 6.8 10.6 6.8" stroke="#E0F7FF" stroke-width="1.4" stroke-linecap="round"/></svg>'
+
 SEPARADOR_FUTURISTA_HTML = '<div class="futuristic-divider"><svg width="100%" height="12" viewBox="0 0 500 12" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="op3Main" x1="0" y1="6" x2="500" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0"/><stop offset="18%" stop-color="#29C5FF" stop-opacity="0.45"/><stop offset="50%" stop-color="#7DD3FC" stop-opacity="1"/><stop offset="82%" stop-color="#29C5FF" stop-opacity="0.45"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0"/></linearGradient><linearGradient id="op3Glow" x1="100" y1="6" x2="400" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0"/><stop offset="50%" stop-color="#29C5FF" stop-opacity="0.32"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0"/></linearGradient></defs><line x1="120" y1="6" x2="380" y2="6" stroke="url(#op3Glow)" stroke-width="6" stroke-linecap="round"/><path d="M110 6C155 3.5 185 8.5 250 6C315 3.5 345 8.5 390 6" stroke="#29C5FF" stroke-width="0.9" stroke-opacity="0.55" fill="none"/><line x1="65" y1="6" x2="435" y2="6" stroke="url(#op3Main)" stroke-width="1.6" stroke-linecap="round"/><line x1="78" y1="6" x2="96" y2="6" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/><line x1="404" y1="6" x2="422" y2="6" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/></svg></div>'
 
 FAVICON_DATA_URI = (
@@ -153,22 +155,27 @@ if "origen" not in st.session_state:
 # SECCIÓN 1: IMAGEN VISUAL (ESTILOS FUTURISTAS, ENCABEZADO Y PUNTO DE PARTIDA)
 # ==============================================================================
 st.markdown(
-    '<style>'
-    '.stApp{background-color:#0B1320!important;background-image:radial-gradient(circle at 15% 15%,rgba(41,197,255,0.09) 0%,transparent 45%),radial-gradient(circle at 85% 85%,rgba(41,197,255,0.06) 0%,transparent 45%);color:#F8FAFC!important;}'
-    '.block-container{padding-top:0.65rem!important;padding-bottom:1.5rem!important;padding-left:0.9rem!important;padding-right:0.9rem!important;max-width:520px;}'
+    "<style>"
+    ".stApp{background-color:#0B1320!important;background-image:radial-gradient(circle at 15% 15%,rgba(41,197,255,0.09) 0%,transparent 45%),radial-gradient(circle at 85% 85%,rgba(41,197,255,0.06) 0%,transparent 45%);color:#F8FAFC!important;}"
+    ".block-container{padding-top:0.65rem!important;padding-bottom:1.5rem!important;padding-left:0.9rem!important;padding-right:0.9rem!important;max-width:520px;}"
     'header[data-testid="stHeader"]{display:none;}'
-    '.brand-header{background:linear-gradient(135deg,#091626 0%,#12263F 100%);padding:12px 16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border:1.5px solid #29C5FF;box-shadow:0 0 18px rgba(41,197,255,0.22);}'
-    '.brand-left{display:flex;align-items:center;gap:12px;}'
-    '.brand-title{color:#FFFFFF;font-size:1.25rem;font-weight:800;letter-spacing:0.8px;margin:0;line-height:1.15;}'
-    '.brand-sub{color:#29C5FF;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;display:block;margin-top:2px;}'
-    '.status-chip{background:rgba(41,197,255,0.14);color:#7DD3FC;border:1px solid #29C5FF;padding:5px 12px;border-radius:20px;font-size:0.78rem;font-weight:800;white-space:nowrap;}'
-    '.section-kicker{display:flex;align-items:center;gap:8px;color:#29C5FF;font-weight:800;font-size:0.84rem;letter-spacing:0.8px;margin-bottom:4px;}'
-    '.futuristic-divider{width:100%;margin:1px 0!important;line-height:0;}'
-    '.gps-status-on{display:inline-flex;align-items:center;gap:6px;color:#10B981;font-size:0.84rem;font-weight:800;margin-top:2px;}'
-    '.gps-status-off{display:inline-flex;align-items:center;gap:6px;color:#EF4444;font-size:0.84rem;font-weight:800;margin-top:2px;}'
-    '.metrics-bar{background:linear-gradient(135deg,#091626 0%,#12263F 100%);color:#E2E8F0;border:1.5px solid #29C5FF;border-radius:14px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-around;font-size:0.85rem;font-weight:700;}'
-    '.metrics-bar span b{color:#29C5FF;}'
+    ".brand-header{background:linear-gradient(135deg,#091626 0%,#12263F 100%);padding:12px 16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border:1.5px solid #29C5FF;box-shadow:0 0 18px rgba(41,197,255,0.22);}"
+    ".brand-left{display:flex;align-items:center;gap:12px;}"
+    ".brand-title{color:#FFFFFF;font-size:1.25rem;font-weight:800;letter-spacing:0.8px;margin:0;line-height:1.15;}"
+    ".brand-sub{color:#29C5FF;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;display:block;margin-top:2px;}"
+    ".status-chip{background:rgba(41,197,255,0.14);color:#7DD3FC;border:1px solid #29C5FF;padding:5px 12px;border-radius:20px;font-size:0.78rem;font-weight:800;white-space:nowrap;}"
+    ".section-kicker{display:flex;align-items:center;gap:8px;color:#29C5FF;font-weight:800;font-size:0.84rem;letter-spacing:0.8px;margin-bottom:4px;}"
+    ".futuristic-divider{width:100%;margin:1px 0!important;line-height:0;}"
+    ".gps-status-on{display:inline-flex;align-items:center;gap:6px;color:#10B981;font-size:0.84rem;font-weight:800;margin-top:2px;}"
+    ".gps-status-off{display:inline-flex;align-items:center;gap:6px;color:#EF4444;font-size:0.84rem;font-weight:800;margin-top:2px;}"
+    ".metrics-bar{background:linear-gradient(135deg,#091626 0%,#12263F 100%);color:#E2E8F0;border:1.5px solid #29C5FF;border-radius:14px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-around;font-size:0.85rem;font-weight:700;}"
+    ".metrics-bar span b{color:#29C5FF;}"
     '[data-testid="stForm"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:18px!important;padding:14px!important;}'
+    '[data-testid="stForm"] .stTextInput input,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div{background-color:#0E1B2D!important;color:#E2E8F0!important;border:1.5px solid #25466E!important;border-radius:12px!important;min-height:42px!important;}'
+    '[data-testid="stForm"] .stTextInput input:focus,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div:focus-within{border-color:#29C5FF!important;box-shadow:0 0 0 1px rgba(41,197,255,0.35)!important;}'
+    '[data-testid="stForm"] .stTextInput input::placeholder{color:#8FA3BD!important;opacity:1!important;}'
+    '[data-testid="stForm"] .stSelectbox span,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] svg{color:#E2E8F0!important;fill:#29C5FF!important;}'
+    ".dir-lupa-wrap{display:flex;align-items:center;gap:8px;color:#29C5FF;font-size:0.78rem;font-weight:700;margin-bottom:4px;padding-left:2px;}"
     'div[data-testid="stVerticalBlockBorderWrapper"],div[data-testid="stVerticalBlockBorderWrapper"] > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div > div{border:1.5px solid #29C5FF!important;border-color:#29C5FF!important;}'
     'div[data-testid="stVerticalBlockBorderWrapper"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:16px!important;padding-top:6px!important;padding-bottom:6px!important;color:#F8FAFC!important;box-shadow:0 0 18px rgba(41,197,255,0.25)!important;}'
     'div[data-testid="stElementContainer"]:has(iframe[title*="streamlit_js_eval"]),div:has(> iframe[title*="streamlit_js_eval"]){display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;}'
@@ -176,20 +183,20 @@ st.markdown(
     'div[data-testid="stVerticalBlockBorderWrapper"]:has(iframe){background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:16px!important;padding:6px!important;box-shadow:0 0 18px rgba(41,197,255,0.25)!important;overflow:hidden!important;}'
     'div[data-testid="stVerticalBlockBorderWrapper"]:has(iframe) > div:first-child{border:none!important;border-top:none!important;padding:0!important;}'
     'div[data-testid="stVerticalBlockBorderWrapper"]:has(iframe) iframe{border:none!important;border-top:none!important;border-radius:12px!important;display:block!important;}'
-    '.stTextInput input{background-color:#F8FAFC!important;color:#0F172A!important;border:1.5px solid #29C5FF!important;border-radius:12px!important;}'
-    '.stTextInput input::placeholder{color:#64748B!important;opacity:1!important;}'
-    '.stRadio{margin-bottom:0!important;}'
+    ".stTextInput input{background-color:#F8FAFC!important;color:#0F172A!important;border:1.5px solid #29C5FF!important;border-radius:12px!important;}"
+    ".stTextInput input::placeholder{color:#64748B!important;opacity:1!important;}"
+    ".stRadio{margin-bottom:0!important;}"
     '.stRadio div[role="radiogroup"]{background:transparent!important;gap:10px!important;}'
-    '.stRadio label{background:transparent!important;color:#E2E8F0!important;}'
-    '.stRadio label p{color:#E2E8F0!important;font-weight:600!important;}'
-    '.stButton > button,.stLinkButton > a{border-radius:12px!important;font-weight:700!important;height:44px!important;}'
+    ".stRadio label{background:transparent!important;color:#E2E8F0!important;}"
+    ".stRadio label p{color:#E2E8F0!important;font-weight:600!important;}"
+    ".stButton > button,.stLinkButton > a{border-radius:12px!important;font-weight:700!important;height:44px!important;}"
     'button[kind="primary"],[data-testid="stFormSubmitButton"] button{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#FFFFFF!important;border:none!important;}'
-    '.futuristic-empty{background:linear-gradient(180deg,#091626 0%,#12263F 100%);border:1.5px solid #29C5FF;border-radius:18px;padding:20px 16px;text-align:center;margin-top:10px;}'
-    '.futuristic-empty p{color:#CBD5E1;font-size:0.9rem;margin-top:10px;margin-bottom:0;}'
-    '.futuristic-empty strong{color:#29C5FF;}'
-    '.node-badge{display:inline-flex;align-items:center;justify-content:center;background:#081626;color:#29C5FF;border:1.5px solid #29C5FF;width:26px;height:26px;border-radius:8px;font-size:0.82rem;font-weight:800;margin-right:8px;}'
-    '.node-done{display:inline-flex;align-items:center;justify-content:center;background:#10B981;color:#FFFFFF;width:26px;height:26px;border-radius:8px;font-size:0.82rem;font-weight:800;margin-right:8px;}'
-    '</style>',
+    ".futuristic-empty{background:linear-gradient(180deg,#091626 0%,#12263F 100%);border:1.5px solid #29C5FF;border-radius:18px;padding:20px 16px;text-align:center;margin-top:10px;}"
+    ".futuristic-empty p{color:#CBD5E1;font-size:0.9rem;margin-top:10px;margin-bottom:0;}"
+    ".futuristic-empty strong{color:#29C5FF;}"
+    ".node-badge{display:inline-flex;align-items:center;justify-content:center;background:#081626;color:#29C5FF;border:1.5px solid #29C5FF;width:26px;height:26px;border-radius:8px;font-size:0.82rem;font-weight:800;margin-right:8px;}"
+    ".node-done{display:inline-flex;align-items:center;justify-content:center;background:#10B981;color:#FFFFFF;width:26px;height:26px;border-radius:8px;font-size:0.82rem;font-weight:800;margin-right:8px;}"
+    "</style>",
     unsafe_allow_html=True,
 )
 
@@ -299,8 +306,8 @@ if st.session_state.origen is not None:
     orig = st.session_state.origen
     punto_azul_html = (
         '<div style="width:18px;height:18px;border-radius:50%;'
-        'background:radial-gradient(circle,#E0F7FF 0%,#29C5FF 55%,#0284C7 100%);'
-        'border:2.5px solid #FFFFFF;'
+        "background:radial-gradient(circle,#E0F7FF 0%,#29C5FF 55%,#0284C7 100%);"
+        "border:2.5px solid #FFFFFF;"
         'box-shadow:0 0 0 5px rgba(41,197,255,0.28),0 0 12px #29C5FF;"></div>'
     )
     folium.Marker(
@@ -317,8 +324,8 @@ for i, p in enumerate(st.session_state.paradas):
     fondo = "#064E3B" if p["entregado"] else "#091626"
     icon_html = (
         f'<div style="background-color:{fondo};color:{borde};border:2px solid {borde};'
-        f'border-radius:8px;width:26px;height:26px;display:flex;align-items:center;'
-        f'justify-content:center;font-weight:800;font-size:12px;'
+        f"border-radius:8px;width:26px;height:26px;display:flex;align-items:center;"
+        f"justify-content:center;font-weight:800;font-size:12px;"
         f'box-shadow:0 0 8px rgba(41,197,255,0.35);">{i+1}</div>'
     )
     folium.Marker(
@@ -364,24 +371,34 @@ with st.container(border=True):
 # SECCIÓN 3: CASILLAS DE DIRECCIONES Y OPTIMIZACIÓN DE RUTAS
 # ==============================================================================
 with st.form("agregar_parada", clear_on_submit=True):
-    col_dir, col_nota = st.columns([1.45, 1])
+    col_dir, col_nota = st.columns([1.35, 1])
     with col_dir:
+        st.markdown(
+            f'<div class="dir-lupa-wrap">{LUPA_FUTURISTA_SVG}<span>Dirección</span></div>',
+            unsafe_allow_html=True,
+        )
         direccion = st.text_input(
             "Dirección",
-            placeholder="🔍 Dirección (ej: Calle 80 # 15-20)",
+            placeholder="Escribe para agregar parada...",
             label_visibility="collapsed",
         )
     with col_nota:
+        st.markdown(
+            '<div class="dir-lupa-wrap"><span>Observaciones de la entrega</span></div>',
+            unsafe_allow_html=True,
+        )
         nota = st.text_input(
-            "Nota",
-            placeholder="📦 Nota del paquete",
+            "Observaciones de la entrega",
+            placeholder="Observaciones de la entrega",
             label_visibility="collapsed",
         )
 
-    col_ciu, col_btn = st.columns([1, 1.3])
-    with col_ciu:
-        ciudad = st.text_input(
-            "Ciudad", value="Bogotá, Colombia", label_visibility="collapsed"
+    col_tipo, col_btn = st.columns([1, 1.25])
+    with col_tipo:
+        tipo_parada = st.selectbox(
+            "Tipo de parada",
+            ["Entrega", "Recolección"],
+            label_visibility="collapsed",
         )
     with col_btn:
         agregar = st.form_submit_button(
@@ -390,11 +407,18 @@ with st.form("agregar_parada", clear_on_submit=True):
 
     if agregar and direccion:
         with st.spinner("Localizando coordenada..."):
-            lat, lon = geocodificar_direccion(direccion, ciudad)
+            ciudad_ref = "Bogotá, Colombia"
+            if (
+                st.session_state.origen
+                and st.session_state.origen.get("direccion")
+            ):
+                ciudad_ref = "Colombia"
+            lat, lon = geocodificar_direccion(direccion, ciudad_ref)
             if lat is not None and lon is not None:
                 st.session_state.paradas.append({
                     "direccion": direccion.strip(),
                     "nota": nota.strip(),
+                    "tipo": tipo_parada,
                     "lat": lat,
                     "lon": lon,
                     "entregado": False,
@@ -465,20 +489,22 @@ else:
             st.rerun()
 
     for i, p in enumerate(st.session_state.paradas):
+        tipo_actual = p.get("tipo", "Entrega")
+        color_tipo = "#7DD3FC" if tipo_actual == "Recolección" else "#29C5FF"
         with st.container(border=True):
             if p["entregado"]:
                 st.markdown(
-                    f'<span class="node-done">✓</span> <s style="color:#94A3B8;">{p["direccion"]}</s>',
+                    f'<span class="node-done">✓</span> <s style="color:#94A3B8;">{p["direccion"]}</s> <span style="color:#64748B;font-size:0.78rem;">· {tipo_actual}</span>',
                     unsafe_allow_html=True,
                 )
             else:
                 st.markdown(
-                    f'<span class="node-badge">{i+1}</span> <b style="color:#FFFFFF;">{p["direccion"]}</b>',
+                    f'<span class="node-badge">{i+1}</span> <b style="color:#FFFFFF;">{p["direccion"]}</b> <span style="color:{color_tipo};font-size:0.78rem;font-weight:700;">· {tipo_actual}</span>',
                     unsafe_allow_html=True,
                 )
             if p["nota"]:
                 st.markdown(
-                    f'<span style="color:#CBD5E1;font-size:0.85rem;">📦 {p["nota"]}</span>',
+                    f'<span style="color:#CBD5E1;font-size:0.85rem;">📝 {p["nota"]}</span>',
                     unsafe_allow_html=True,
                 )
 
