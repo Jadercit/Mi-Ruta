@@ -149,6 +149,12 @@ if "paradas" not in st.session_state:
     st.session_state.paradas = []
 if "origen" not in st.session_state:
     st.session_state.origen = None
+if "dir_parada_input" not in st.session_state:
+    st.session_state.dir_parada_input = ""
+if "obs_parada_input" not in st.session_state:
+    st.session_state.obs_parada_input = ""
+if "enfocar_proxima_parada" not in st.session_state:
+    st.session_state.enfocar_proxima_parada = False
 
 
 # ==============================================================================
@@ -171,10 +177,13 @@ st.markdown(
     ".metrics-bar{background:linear-gradient(135deg,#091626 0%,#12263F 100%);color:#E2E8F0;border:1.5px solid #29C5FF;border-radius:14px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-around;font-size:0.85rem;font-weight:700;}"
     ".metrics-bar span b{color:#29C5FF;}"
     '[data-testid="stForm"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:18px!important;padding:14px!important;}'
-    '[data-testid="stForm"] .stTextInput input,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div{background-color:#0E1B2D!important;color:#E2E8F0!important;border:1.5px solid #25466E!important;border-radius:12px!important;min-height:42px!important;}'
+    '[data-testid="stForm"] .stTextInput input,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div > div{background-color:#0E1B2D!important;background:#0E1B2D!important;color:#E2E8F0!important;border:1.5px solid #25466E!important;border-radius:12px!important;min-height:42px!important;}'
+    '[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div > div{border:none!important;min-height:unset!important;}'
     '[data-testid="stForm"] .stTextInput input:focus,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div:focus-within{border-color:#29C5FF!important;box-shadow:0 0 0 1px rgba(41,197,255,0.35)!important;}'
     '[data-testid="stForm"] .stTextInput input::placeholder{color:#8FA3BD!important;opacity:1!important;}'
     '[data-testid="stForm"] .stSelectbox span,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] svg{color:#E2E8F0!important;fill:#29C5FF!important;}'
+    'div[data-baseweb="popover"] ul,div[data-baseweb="popover"] li,div[role="listbox"]{background-color:#0E1B2D!important;color:#E2E8F0!important;border-color:#25466E!important;}'
+    'div[data-baseweb="popover"] li:hover,li[aria-selected="true"]{background-color:#152A46!important;color:#29C5FF!important;}'
     ".dir-lupa-wrap{display:flex;align-items:center;gap:8px;color:#29C5FF;font-size:0.78rem;font-weight:700;margin-bottom:4px;padding-left:2px;}"
     'div[data-testid="stVerticalBlockBorderWrapper"],div[data-testid="stVerticalBlockBorderWrapper"] > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div > div{border:1.5px solid #29C5FF!important;border-color:#29C5FF!important;}'
     'div[data-testid="stVerticalBlockBorderWrapper"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:16px!important;padding-top:6px!important;padding-bottom:6px!important;color:#F8FAFC!important;box-shadow:0 0 18px rgba(41,197,255,0.25)!important;}'
@@ -370,7 +379,7 @@ with st.container(border=True):
 # ==============================================================================
 # SECCIÓN 3: CASILLAS DE DIRECCIONES Y OPTIMIZACIÓN DE RUTAS
 # ==============================================================================
-with st.form("agregar_parada", clear_on_submit=True):
+with st.form("agregar_parada", clear_on_submit=False):
     col_dir, col_nota = st.columns([1.35, 1])
     with col_dir:
         st.markdown(
@@ -379,8 +388,9 @@ with st.form("agregar_parada", clear_on_submit=True):
         )
         direccion = st.text_input(
             "Dirección",
-            placeholder="Escribe para agregar parada...",
+            placeholder="Agregar parada",
             label_visibility="collapsed",
+            key="dir_parada_input",
         )
     with col_nota:
         st.markdown(
@@ -391,6 +401,7 @@ with st.form("agregar_parada", clear_on_submit=True):
             "Observaciones de la entrega",
             placeholder="Observaciones de la entrega",
             label_visibility="collapsed",
+            key="obs_parada_input",
         )
 
     col_tipo, col_btn = st.columns([1, 1.25])
@@ -402,7 +413,7 @@ with st.form("agregar_parada", clear_on_submit=True):
         )
     with col_btn:
         agregar = st.form_submit_button(
-            "➕ Agregar parada", type="primary", use_container_width=True
+            "✓ Aceptar", type="primary", use_container_width=True
         )
 
     if agregar and direccion:
@@ -423,12 +434,25 @@ with st.form("agregar_parada", clear_on_submit=True):
                     "lon": lon,
                     "entregado": False,
                 })
+                st.session_state.dir_parada_input = ""
+                st.session_state.obs_parada_input = ""
+                st.session_state.enfocar_proxima_parada = True
                 st.rerun()
             else:
                 st.error(
                     "No encontré esa dirección. Prueba con el barrio o un"
                     " punto de referencia cercano."
                 )
+
+if st.session_state.enfocar_proxima_parada:
+    st.session_state.enfocar_proxima_parada = False
+    st.markdown(
+        "<script>"
+        "const inputs = window.parent.document.querySelectorAll('[data-testid=\"stForm\"] input[type=\"text\"]');"
+        "if (inputs.length > 0) { inputs[0].focus(); }"
+        "</script>",
+        unsafe_allow_html=True,
+    )
 
 if not st.session_state.paradas:
     empty_html = (
