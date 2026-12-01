@@ -1,14 +1,3 @@
-import base64
-import re
-import folium
-from folium.plugins import PolyLineTextPath
-from geopy.geocoders import Nominatim
-import requests
-import streamlit as st
-from streamlit_folium import st_folium
-from streamlit_js_eval import get_geolocation
-
-
 # ==============================================================================
 # UTILIDADES, IDENTIDAD VECTORIAL Y ESTADO INICIAL
 # ==============================================================================
@@ -16,8 +5,7 @@ ICONO_MARCA_SVG = '<svg width="42" height="42" viewBox="0 0 64 64" fill="none" x
 
 PIN_AZUL_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#0B2239" stroke="#29C5FF" stroke-width="2"/><circle cx="12" cy="9" r="3" fill="#29C5FF"/></svg>'
 
-# Separador inspirado en la Opción 3: línea luminosa fina con ondas suaves y brillo sutil
-SEPARADOR_FUTURISTA_HTML = '<div class="futuristic-divider"><svg width="100%" height="22" viewBox="0 0 500 22" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="op3Main" x1="0" y1="11" x2="500" y2="11" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0"/><stop offset="18%" stop-color="#29C5FF" stop-opacity="0.45"/><stop offset="50%" stop-color="#7DD3FC" stop-opacity="1"/><stop offset="82%" stop-color="#29C5FF" stop-opacity="0.45"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0"/></linearGradient><linearGradient id="op3Glow" x1="100" y1="11" x2="400" y2="11" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0"/><stop offset="50%" stop-color="#29C5FF" stop-opacity="0.32"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0"/></linearGradient></defs><line x1="120" y1="11" x2="380" y2="11" stroke="url(#op3Glow)" stroke-width="7" stroke-linecap="round"/><path d="M110 11C155 7.5 185 14.5 250 11C315 7.5 345 14.5 390 11" stroke="#29C5FF" stroke-width="0.9" stroke-opacity="0.55" fill="none"/><path d="M140 11C180 13.5 215 8.5 250 11C285 13.5 320 8.5 360 11" stroke="#7DD3FC" stroke-width="0.7" stroke-opacity="0.4" fill="none"/><line x1="65" y1="11" x2="435" y2="11" stroke="url(#op3Main)" stroke-width="1.6" stroke-linecap="round"/><line x1="78" y1="11" x2="96" y2="11" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/><line x1="404" y1="11" x2="422" y2="11" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/></svg></div>'
+SEPARADOR_FUTURISTA_HTML = '<div class="futuristic-divider"><svg width="100%" height="12" viewBox="0 0 500 12" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="op3Main" x1="0" y1="6" x2="500" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0"/><stop offset="18%" stop-color="#29C5FF" stop-opacity="0.45"/><stop offset="50%" stop-color="#7DD3FC" stop-opacity="1"/><stop offset="82%" stop-color="#29C5FF" stop-opacity="0.45"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0"/></linearGradient><linearGradient id="op3Glow" x1="100" y1="6" x2="400" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0"/><stop offset="50%" stop-color="#29C5FF" stop-opacity="0.32"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0"/></linearGradient></defs><line x1="120" y1="6" x2="380" y2="6" stroke="url(#op3Glow)" stroke-width="6" stroke-linecap="round"/><path d="M110 6C155 3.5 185 8.5 250 6C315 3.5 345 8.5 390 6" stroke="#29C5FF" stroke-width="0.9" stroke-opacity="0.55" fill="none"/><line x1="65" y1="6" x2="435" y2="6" stroke="url(#op3Main)" stroke-width="1.6" stroke-linecap="round"/><line x1="78" y1="6" x2="96" y2="6" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/><line x1="404" y1="6" x2="422" y2="6" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/></svg></div>'
 
 FAVICON_DATA_URI = (
     "data:image/svg+xml;base64,"
@@ -162,21 +150,22 @@ st.markdown(
     '.brand-title{color:#FFFFFF;font-size:1.25rem;font-weight:800;letter-spacing:0.8px;margin:0;line-height:1.15;}'
     '.brand-sub{color:#29C5FF;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;display:block;margin-top:2px;}'
     '.status-chip{background:rgba(41,197,255,0.14);color:#7DD3FC;border:1px solid #29C5FF;padding:5px 12px;border-radius:20px;font-size:0.78rem;font-weight:800;white-space:nowrap;}'
-    '.section-kicker{display:flex;align-items:center;gap:8px;color:#29C5FF;font-weight:800;font-size:0.84rem;letter-spacing:0.8px;margin-bottom:6px;}'
-    '.futuristic-divider{width:100%;margin:4px 0;line-height:0;}'
+    '.section-kicker{display:flex;align-items:center;gap:8px;color:#29C5FF;font-weight:800;font-size:0.84rem;letter-spacing:0.8px;margin-bottom:4px;}'
+    '.futuristic-divider{width:100%;margin:1px 0!important;line-height:0;}'
     '.gps-status-on{display:inline-flex;align-items:center;gap:6px;color:#10B981;font-size:0.84rem;font-weight:800;margin-top:2px;}'
     '.gps-status-off{display:inline-flex;align-items:center;gap:6px;color:#EF4444;font-size:0.84rem;font-weight:800;margin-top:2px;}'
     '.metrics-bar{background:linear-gradient(135deg,#091626 0%,#12263F 100%);color:#E2E8F0;border:1.5px solid #29C5FF;border-radius:14px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-around;font-size:0.85rem;font-weight:700;}'
     '.metrics-bar span b{color:#29C5FF;}'
     '[data-testid="stForm"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:18px!important;padding:14px!important;}'
     'div[data-testid="stVerticalBlockBorderWrapper"],div[data-testid="stVerticalBlockBorderWrapper"] > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div{border-color:#29C5FF!important;}'
-    'div[data-testid="stVerticalBlockBorderWrapper"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:16px!important;color:#F8FAFC!important;box-shadow:0 0 14px rgba(41,197,255,0.14)!important;}'
+    'div[data-testid="stVerticalBlockBorderWrapper"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:16px!important;padding-top:6px!important;padding-bottom:6px!important;color:#F8FAFC!important;box-shadow:0 0 18px rgba(41,197,255,0.22)!important;}'
     'div[data-testid="stElementContainer"]:has(iframe[title*="streamlit_js_eval"]),div:has(> iframe[title*="streamlit_js_eval"]){display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;}'
     'iframe[title*="streamlit_js_eval"]{display:none!important;height:0!important;min-height:0!important;width:0!important;border:none!important;background:transparent!important;}'
     '.map-frame-wrap{border:1.5px solid #29C5FF;border-radius:16px;overflow:hidden;background:#091626;box-shadow:0 0 16px rgba(41,197,255,0.2);margin-bottom:10px;line-height:0;}'
     '.map-frame-wrap iframe{border-radius:14px!important;display:block!important;}'
     '.stTextInput input{background-color:#F8FAFC!important;color:#0F172A!important;border:1.5px solid #29C5FF!important;border-radius:12px!important;}'
     '.stTextInput input::placeholder{color:#64748B!important;opacity:1!important;}'
+    '.stRadio{margin-bottom:0!important;}'
     '.stRadio div[role="radiogroup"]{background:transparent!important;gap:10px!important;}'
     '.stRadio label{background:transparent!important;color:#E2E8F0!important;}'
     '.stRadio label p{color:#E2E8F0!important;font-weight:600!important;}'
