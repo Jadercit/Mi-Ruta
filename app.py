@@ -19,6 +19,14 @@ PIN_AZUL_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmln
 
 LUPA_FUTURISTA_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10.5" cy="10.5" r="6.5" stroke="#29C5FF" stroke-width="2"/><circle cx="10.5" cy="10.5" r="2.2" fill="#29C5FF" fill-opacity="0.35"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round"/><path d="M7.5 8.5C8.2 7.4 9.3 6.8 10.6 6.8" stroke="#E0F7FF" stroke-width="1.4" stroke-linecap="round"/></svg>'
 
+CANASTILLA_FUTURISTA_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 7H19" stroke="#29C5FF" stroke-width="2" stroke-linecap="round"/><path d="M9 7V5.5C9 4.67 9.67 4 10.5 4H13.5C14.33 4 15 4.67 15 5.5V7" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round"/><path d="M6.8 7L8 19.2C8.1 20.1 8.86 20.8 9.77 20.8H14.23C15.14 20.8 15.9 20.1 16 19.2L17.2 7" fill="#081626" stroke="#29C5FF" stroke-width="1.8" stroke-linejoin="round"/><line x1="10.5" y1="10.5" x2="10.5" y2="17" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/><line x1="13.5" y1="10.5" x2="13.5" y2="17" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/></svg>'
+
+CARRO_FUTURISTA_SVG = '<svg width="22" height="16" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12.5L5.2 8.2C5.8 7.1 6.9 6.5 8.1 6.5H16.5C18.3 6.5 19.8 7.4 21 8.8L25.2 10.5C25.8 10.8 26.2 11.4 26.2 12.1V13.5C26.2 14.3 25.5 15 24.7 15H22.5M12.5 15H15.5M5.5 15H3.5C2.7 15 2 14.3 2 13.5C2 12.9 2.4 12.5 3 12.5Z" stroke="#29C5FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 8.8H16.2L18.6 10.5H6.6L7.5 8.8Z" fill="#29C5FF" fill-opacity="0.25" stroke="#7DD3FC" stroke-width="1.1" stroke-linejoin="round"/><circle cx="8.8" cy="15" r="2.4" fill="#081626" stroke="#7DD3FC" stroke-width="1.7"/><circle cx="19.2" cy="15" r="2.4" fill="#081626" stroke="#7DD3FC" stroke-width="1.7"/><circle cx="25.2" cy="11.5" r="1.1" fill="#E0F7FF"/></svg>'
+
+CHECK_FUTURISTA_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="6" fill="#062E24" stroke="#34D399" stroke-width="1.9"/><path d="M7.8 12.3L10.6 15.1L16.3 9.2" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+UNDO_FUTURISTA_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="6" fill="#0B1E33" stroke="#29C5FF" stroke-width="1.8"/><path d="M9.5 9.5L7 12L9.5 14.5" stroke="#7DD3FC" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 12H14.5C16.16 12 17.5 13.34 17.5 15" stroke="#29C5FF" stroke-width="1.9" stroke-linecap="round"/></svg>'
+
 SEPARADOR_FUTURISTA_HTML = '<div class="futuristic-divider"><svg width="100%" height="12" viewBox="0 0 500 12" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="op3Main" x1="0" y1="6" x2="500" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0"/><stop offset="18%" stop-color="#29C5FF" stop-opacity="0.45"/><stop offset="50%" stop-color="#7DD3FC" stop-opacity="1"/><stop offset="82%" stop-color="#29C5FF" stop-opacity="0.45"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0"/></linearGradient><linearGradient id="op3Glow" x1="100" y1="6" x2="400" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0"/><stop offset="50%" stop-color="#29C5FF" stop-opacity="0.32"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0"/></linearGradient></defs><line x1="120" y1="6" x2="380" y2="6" stroke="url(#op3Glow)" stroke-width="6" stroke-linecap="round"/><path d="M110 6C155 3.5 185 8.5 250 6C315 3.5 345 8.5 390 6" stroke="#29C5FF" stroke-width="0.9" stroke-opacity="0.55" fill="none"/><line x1="65" y1="6" x2="435" y2="6" stroke="url(#op3Main)" stroke-width="1.6" stroke-linecap="round"/><line x1="78" y1="6" x2="96" y2="6" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/><line x1="404" y1="6" x2="422" y2="6" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/></svg></div>'
 
 FAVICON_DATA_URI = (
@@ -201,9 +209,17 @@ st.markdown(
     ".stRadio label{background:transparent!important;color:#E2E8F0!important;}"
     ".stRadio label p{color:#E2E8F0!important;font-weight:600!important;}"
     ".stButton > button,.stLinkButton > a{border-radius:12px!important;font-weight:700!important;height:44px!important;}"
-    'button[kind="primary"]{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#FFFFFF!important;border:none!important;}'
-    '[data-testid="stFormSubmitButton"] button{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#34D399!important;font-weight:800!important;letter-spacing:0.3px!important;text-shadow:0 0 10px rgba(52,211,153,0.35)!important;border:none!important;}'
-    '[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p,[data-testid="stFormSubmitButton"] button span{color:#34D399!important;font-weight:800!important;background:transparent!important;}'
+    ".stButton > button,.stButton > button *,.stButton > button p,.stLinkButton > a,.stLinkButton > a *,.stLinkButton > a p{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;color:#E2E8F0!important;border:1.5px solid #29C5FF!important;}"
+    ".stButton > button *,.stButton > button p,.stLinkButton > a *,.stLinkButton > a p{border:none!important;background:transparent!important;}"
+    ".stButton > button:hover,.stLinkButton > a:hover{background:linear-gradient(180deg,#0D223A 0%,#183556 100%)!important;border-color:#7DD3FC!important;box-shadow:0 0 12px rgba(41,197,255,0.28)!important;}"
+    'button[kind="primary"],button[kind="primary"] *,button[kind="primary"] p{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#FFFFFF!important;border:none!important;}'
+    'button[kind="primary"] *,button[kind="primary"] p{background:transparent!important;}'
+    '[data-testid="stFormSubmitButton"] button,[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p,[data-testid="stFormSubmitButton"] button span{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#34D399!important;font-weight:800!important;letter-spacing:0.3px!important;text-shadow:0 0 10px rgba(52,211,153,0.35)!important;border:none!important;}'
+    '[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p,[data-testid="stFormSubmitButton"] button span{background:transparent!important;}'
+    ".action-pill-row{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:-44px;position:relative;z-index:2;pointer-events:none;}"
+    ".action-pill-label{color:#E2E8F0;font-size:0.86rem;font-weight:800;letter-spacing:0.2px;}"
+    ".action-pill-ok{color:#34D399;font-size:0.84rem;font-weight:800;letter-spacing:0.2px;}"
+    ".action-pill-del{color:#FCA5A5;font-size:0.84rem;font-weight:800;letter-spacing:0.2px;}"
     ".futuristic-empty{background:linear-gradient(180deg,#091626 0%,#12263F 100%);border:1.5px solid #29C5FF;border-radius:18px;padding:20px 16px;text-align:center;margin-top:10px;}"
     ".futuristic-empty p{color:#CBD5E1;font-size:0.9rem;margin-top:10px;margin-bottom:0;}"
     ".futuristic-empty strong{color:#29C5FF;}"
@@ -510,11 +526,19 @@ else:
                 else:
                     st.warning(msg)
         with col_limp:
-            if st.button("🗑️ Limpiar", use_container_width=True):
+            st.markdown(
+                f'<div class="action-pill-row">{CANASTILLA_FUTURISTA_SVG}<span class="action-pill-label">Limpiar</span></div>',
+                unsafe_allow_html=True,
+            )
+            if st.button(" ", key="btn_limpiar_parcial", use_container_width=True):
                 st.session_state.paradas = []
                 st.rerun()
     else:
-        if st.button("🗑️ Limpiar todo", use_container_width=True):
+        st.markdown(
+            f'<div class="action-pill-row">{CANASTILLA_FUTURISTA_SVG}<span class="action-pill-label">Limpiar todo</span></div>',
+            unsafe_allow_html=True,
+        )
+        if st.button(" ", key="btn_limpiar_todo", use_container_width=True):
             st.session_state.paradas = []
             st.rerun()
 
@@ -544,15 +568,30 @@ else:
             )
             c_ir, c_ok, c_del = st.columns([1.4, 1, 1])
             with c_ir:
-                st.link_button("🚗 Ir", waze_url, use_container_width=True)
+                st.markdown(
+                    f'<div class="action-pill-row">{CARRO_FUTURISTA_SVG}<span class="action-pill-label">Ir</span></div>',
+                    unsafe_allow_html=True,
+                )
+                st.link_button(" ", waze_url, use_container_width=True)
             with c_ok:
-                texto_btn = "↩️" if p["entregado"] else "✅"
-                if st.button(texto_btn, key=f"btn_{i}", use_container_width=True):
+                icono_estado = (
+                    UNDO_FUTURISTA_SVG if p["entregado"] else CHECK_FUTURISTA_SVG
+                )
+                etiqueta_estado = "Deshacer" if p["entregado"] else "OK"
+                st.markdown(
+                    f'<div class="action-pill-row">{icono_estado}<span class="action-pill-ok">{etiqueta_estado}</span></div>',
+                    unsafe_allow_html=True,
+                )
+                if st.button(" ", key=f"btn_{i}", use_container_width=True):
                     st.session_state.paradas[i]["entregado"] = not p[
                         "entregado"
                     ]
                     st.rerun()
             with c_del:
-                if st.button("🗑️", key=f"del_{i}", use_container_width=True):
+                st.markdown(
+                    f'<div class="action-pill-row">{CANASTILLA_FUTURISTA_SVG}<span class="action-pill-del">Borrar</span></div>',
+                    unsafe_allow_html=True,
+                )
+                if st.button(" ", key=f"del_{i}", use_container_width=True):
                     st.session_state.paradas.pop(i)
                     st.rerun()
