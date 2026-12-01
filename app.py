@@ -16,7 +16,8 @@ ICONO_MARCA_SVG = '<svg width="42" height="42" viewBox="0 0 64 64" fill="none" x
 
 PIN_AZUL_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#0B2239" stroke="#29C5FF" stroke-width="2"/><circle cx="12" cy="9" r="3" fill="#29C5FF"/></svg>'
 
-SEPARADOR_FUTURISTA_HTML = '<div class="futuristic-divider"><svg width="100%" height="14" viewBox="0 0 400 14" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="divGrad" x1="0" y1="7" x2="400" y2="7" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0.05"/><stop offset="25%" stop-color="#29C5FF" stop-opacity="0.55"/><stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.95"/><stop offset="75%" stop-color="#29C5FF" stop-opacity="0.55"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0.05"/></linearGradient></defs><line x1="8" y1="7" x2="392" y2="7" stroke="url(#divGrad)" stroke-width="1.5"/><path d="M90 7C145 4.5 255 9.5 310 7" stroke="#29C5FF" stroke-width="0.9" stroke-opacity="0.65"/><circle cx="200" cy="7" r="2.2" fill="#7DD3FC"/></svg></div>'
+# Separador inspirado en la Opción 3: línea luminosa fina con ondas suaves y brillo sutil
+SEPARADOR_FUTURISTA_HTML = '<div class="futuristic-divider"><svg width="100%" height="22" viewBox="0 0 500 22" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="op3Main" x1="0" y1="11" x2="500" y2="11" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0"/><stop offset="18%" stop-color="#29C5FF" stop-opacity="0.45"/><stop offset="50%" stop-color="#7DD3FC" stop-opacity="1"/><stop offset="82%" stop-color="#29C5FF" stop-opacity="0.45"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0"/></linearGradient><linearGradient id="op3Glow" x1="100" y1="11" x2="400" y2="11" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0"/><stop offset="50%" stop-color="#29C5FF" stop-opacity="0.32"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0"/></linearGradient></defs><line x1="120" y1="11" x2="380" y2="11" stroke="url(#op3Glow)" stroke-width="7" stroke-linecap="round"/><path d="M110 11C155 7.5 185 14.5 250 11C315 7.5 345 14.5 390 11" stroke="#29C5FF" stroke-width="0.9" stroke-opacity="0.55" fill="none"/><path d="M140 11C180 13.5 215 8.5 250 11C285 13.5 320 8.5 360 11" stroke="#7DD3FC" stroke-width="0.7" stroke-opacity="0.4" fill="none"/><line x1="65" y1="11" x2="435" y2="11" stroke="url(#op3Main)" stroke-width="1.6" stroke-linecap="round"/><line x1="78" y1="11" x2="96" y2="11" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/><line x1="404" y1="11" x2="422" y2="11" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/></svg></div>'
 
 FAVICON_DATA_URI = (
     "data:image/svg+xml;base64,"
@@ -51,7 +52,7 @@ def limpiar_direccion_co(dir_texto: str) -> str:
 @st.cache_data(show_spinner=False, ttl=3600)
 def geocodificar_direccion(direccion: str, ciudad: str):
     """Busca coordenadas usando Nominatim con respaldo de dirección normalizada."""
-    geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v9", timeout=10)
+    geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v11", timeout=10)
     candidatas = [
         f"{direccion.strip()}, {ciudad.strip()}",
         f"{limpiar_direccion_co(direccion)}, {ciudad.strip()}",
@@ -156,21 +157,22 @@ st.markdown(
     '.stApp{background-color:#0B1320!important;background-image:radial-gradient(circle at 15% 15%,rgba(41,197,255,0.09) 0%,transparent 45%),radial-gradient(circle at 85% 85%,rgba(41,197,255,0.06) 0%,transparent 45%);color:#F8FAFC!important;}'
     '.block-container{padding-top:0.65rem!important;padding-bottom:1.5rem!important;padding-left:0.9rem!important;padding-right:0.9rem!important;max-width:520px;}'
     'header[data-testid="stHeader"]{display:none;}'
-    '.brand-header{background:linear-gradient(135deg,#091626 0%,#12263F 100%);padding:12px 16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border:1.5px solid #29C5FF;box-shadow:0 0 18px rgba(41,197,255,0.22);position:relative;overflow:hidden;}'
-    '.brand-header::after{content:"";position:absolute;bottom:0;left:14px;right:14px;height:2px;background:linear-gradient(90deg,#29C5FF 0%,#7DD3FC 50%,#29C5FF 100%);}'
+    '.brand-header{background:linear-gradient(135deg,#091626 0%,#12263F 100%);padding:12px 16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border:1.5px solid #29C5FF;box-shadow:0 0 18px rgba(41,197,255,0.22);}'
     '.brand-left{display:flex;align-items:center;gap:12px;}'
     '.brand-title{color:#FFFFFF;font-size:1.25rem;font-weight:800;letter-spacing:0.8px;margin:0;line-height:1.15;}'
     '.brand-sub{color:#29C5FF;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;display:block;margin-top:2px;}'
     '.status-chip{background:rgba(41,197,255,0.14);color:#7DD3FC;border:1px solid #29C5FF;padding:5px 12px;border-radius:20px;font-size:0.78rem;font-weight:800;white-space:nowrap;}'
     '.section-kicker{display:flex;align-items:center;gap:8px;color:#29C5FF;font-weight:800;font-size:0.84rem;letter-spacing:0.8px;margin-bottom:6px;}'
-    '.futuristic-divider{width:100%;margin:6px 0;line-height:0;}'
-    '.gps-status-on{display:inline-flex;align-items:center;gap:6px;color:#10B981;font-size:0.84rem;font-weight:800;margin-top:4px;}'
-    '.gps-status-off{display:inline-flex;align-items:center;gap:6px;color:#EF4444;font-size:0.84rem;font-weight:800;margin-top:4px;}'
+    '.futuristic-divider{width:100%;margin:4px 0;line-height:0;}'
+    '.gps-status-on{display:inline-flex;align-items:center;gap:6px;color:#10B981;font-size:0.84rem;font-weight:800;margin-top:2px;}'
+    '.gps-status-off{display:inline-flex;align-items:center;gap:6px;color:#EF4444;font-size:0.84rem;font-weight:800;margin-top:2px;}'
     '.metrics-bar{background:linear-gradient(135deg,#091626 0%,#12263F 100%);color:#E2E8F0;border:1.5px solid #29C5FF;border-radius:14px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-around;font-size:0.85rem;font-weight:700;}'
     '.metrics-bar span b{color:#29C5FF;}'
     '[data-testid="stForm"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:18px!important;padding:14px!important;}'
-    '[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stVerticalBlockBorderWrapper"] > div{border-color:#29C5FF!important;}'
-    '[data-testid="stVerticalBlockBorderWrapper"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:16px!important;color:#F8FAFC!important;box-shadow:0 0 14px rgba(41,197,255,0.14)!important;}'
+    'div[data-testid="stVerticalBlockBorderWrapper"],div[data-testid="stVerticalBlockBorderWrapper"] > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div{border-color:#29C5FF!important;}'
+    'div[data-testid="stVerticalBlockBorderWrapper"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:16px!important;color:#F8FAFC!important;box-shadow:0 0 14px rgba(41,197,255,0.14)!important;}'
+    'div[data-testid="stElementContainer"]:has(iframe[title*="streamlit_js_eval"]),div:has(> iframe[title*="streamlit_js_eval"]){display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;}'
+    'iframe[title*="streamlit_js_eval"]{display:none!important;height:0!important;min-height:0!important;width:0!important;border:none!important;background:transparent!important;}'
     '.map-frame-wrap{border:1.5px solid #29C5FF;border-radius:16px;overflow:hidden;background:#091626;box-shadow:0 0 16px rgba(41,197,255,0.2);margin-bottom:10px;line-height:0;}'
     '.map-frame-wrap iframe{border-radius:14px!important;display:block!important;}'
     '.stTextInput input{background-color:#F8FAFC!important;color:#0F172A!important;border:1.5px solid #29C5FF!important;border-radius:12px!important;}'
@@ -281,4 +283,219 @@ elif len(st.session_state.paradas) > 0:
         st.session_state.paradas[0]["lat"],
         st.session_state.paradas[0]["lon"],
     ]
-    zoom = 1
+    zoom = 12
+
+mapa = folium.Map(
+    location=centro,
+    zoom_start=zoom,
+    tiles="OpenStreetMap",
+    zoom_control=False,
+)
+
+puntos_clave = []
+if st.session_state.origen is not None:
+    orig = st.session_state.origen
+    punto_azul_html = (
+        '<div style="width:18px;height:18px;border-radius:50%;'
+        'background:radial-gradient(circle,#E0F7FF 0%,#29C5FF 55%,#0284C7 100%);'
+        'border:2.5px solid #FFFFFF;'
+        'box-shadow:0 0 0 5px rgba(41,197,255,0.28),0 0 12px #29C5FF;"></div>'
+    )
+    folium.Marker(
+        [orig["lat"], orig["lon"]],
+        popup=f"<b>INICIO:</b> {orig['direccion']}",
+        icon=folium.DivIcon(
+            html=punto_azul_html, icon_size=(18, 18), icon_anchor=(9, 9)
+        ),
+    ).add_to(mapa)
+    puntos_clave.append([orig["lat"], orig["lon"]])
+
+for i, p in enumerate(st.session_state.paradas):
+    borde = "#10B981" if p["entregado"] else "#29C5FF"
+    fondo = "#064E3B" if p["entregado"] else "#091626"
+    icon_html = (
+        f'<div style="background-color:{fondo};color:{borde};border:2px solid {borde};'
+        f'border-radius:8px;width:26px;height:26px;display:flex;align-items:center;'
+        f'justify-content:center;font-weight:800;font-size:12px;'
+        f'box-shadow:0 0 8px rgba(41,197,255,0.35);">{i+1}</div>'
+    )
+    folium.Marker(
+        [p["lat"], p["lon"]],
+        popup=f"<b>{i+1}. {p['direccion']}</b><br>{p['nota']}",
+        icon=folium.DivIcon(
+            html=icon_html, icon_size=(26, 26), icon_anchor=(13, 13)
+        ),
+    ).add_to(mapa)
+    puntos_clave.append([p["lat"], p["lon"]])
+
+trazo_calles, km_total, min_total = obtener_trazo_calles(puntos_clave)
+if len(trazo_calles) >= 2:
+    folium.PolyLine(
+        trazo_calles, color="#29C5FF", weight=6, opacity=0.22
+    ).add_to(mapa)
+    linea_ruta = folium.PolyLine(
+        trazo_calles, color="#0284C7", weight=4, opacity=0.95
+    ).add_to(mapa)
+    PolyLineTextPath(
+        linea_ruta,
+        "  ➤  ",
+        repeat=True,
+        offset=6,
+        attributes={
+            "fill": "#7DD3FC",
+            "font-weight": "bold",
+            "font-size": "12",
+        },
+    ).add_to(mapa)
+
+if km_total is not None and min_total is not None:
+    st.markdown(
+        f'<div class="metrics-bar"><span>📏 Distancia: <b>{km_total} km</b></span><span>⏱️ Tiempo est.: <b>{min_total} min</b></span></div>',
+        unsafe_allow_html=True,
+    )
+
+st.markdown('<div class="map-frame-wrap">', unsafe_allow_html=True)
+st_folium(mapa, height=270, use_container_width=True, returned_objects=[])
+st.markdown("</div>", unsafe_allow_html=True)
+
+
+# ==============================================================================
+# SECCIÓN 3: CASILLAS DE DIRECCIONES Y OPTIMIZACIÓN DE RUTAS
+# ==============================================================================
+with st.form("agregar_parada", clear_on_submit=True):
+    col_dir, col_nota = st.columns([1.45, 1])
+    with col_dir:
+        direccion = st.text_input(
+            "Dirección",
+            placeholder="🔍 Dirección (ej: Calle 80 # 15-20)",
+            label_visibility="collapsed",
+        )
+    with col_nota:
+        nota = st.text_input(
+            "Nota",
+            placeholder="📦 Nota del paquete",
+            label_visibility="collapsed",
+        )
+
+    col_ciu, col_btn = st.columns([1, 1.3])
+    with col_ciu:
+        ciudad = st.text_input(
+            "Ciudad", value="Bogotá, Colombia", label_visibility="collapsed"
+        )
+    with col_btn:
+        agregar = st.form_submit_button(
+            "➕ Agregar parada", type="primary", use_container_width=True
+        )
+
+    if agregar and direccion:
+        with st.spinner("Localizando coordenada..."):
+            lat, lon = geocodificar_direccion(direccion, ciudad)
+            if lat is not None and lon is not None:
+                st.session_state.paradas.append({
+                    "direccion": direccion.strip(),
+                    "nota": nota.strip(),
+                    "lat": lat,
+                    "lon": lon,
+                    "entregado": False,
+                })
+                st.rerun()
+            else:
+                st.error(
+                    "No encontré esa dirección. Prueba con el barrio o un"
+                    " punto de referencia cercano."
+                )
+
+if not st.session_state.paradas:
+    empty_html = (
+        '<div class="futuristic-empty">'
+        '<svg width="180" height="82" viewBox="0 0 220 100" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<line x1="20" y1="22" x2="200" y2="22" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="4 4"/>'
+        '<line x1="20" y1="52" x2="200" y2="52" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="4 4"/>'
+        '<line x1="20" y1="82" x2="200" y2="82" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="4 4"/>'
+        '<path d="M 28 80 C 72 80, 62 48, 110 48 C 158 48, 148 20, 192 20" stroke="#29C5FF" stroke-width="4" stroke-linecap="round"/>'
+        '<polyline points="82,53 90,51 86,59" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<rect x="20" y="72" width="14" height="14" rx="4" fill="#091626" stroke="#29C5FF" stroke-width="2.5"/>'
+        '<rect x="103" y="41" width="14" height="14" rx="4" fill="#091626" stroke="#29C5FF" stroke-width="2.5"/>'
+        '<polygon points="194,10 204,24 194,21 184,24" fill="#29C5FF"/>'
+        "</svg>"
+        "<p><strong>Sistema de ruta listo</strong><br>Ingresa tus primeras paradas arriba para trazar el recorrido desde tu punto de partida.</p>"
+        "</div>"
+    )
+    st.markdown(empty_html, unsafe_allow_html=True)
+else:
+    pendientes = [p for p in st.session_state.paradas if not p["entregado"]]
+    if len(pendientes) >= 2:
+        col_opt, col_limp = st.columns([1.6, 1])
+        with col_opt:
+            if st.button(
+                "⚡ OPTIMIZAR MI RUTA", type="primary", use_container_width=True
+            ):
+                entregadas = [
+                    p for p in st.session_state.paradas if p["entregado"]
+                ]
+                if entregadas:
+                    ultima = entregadas[-1]
+                    punto_inicio = (ultima["lat"], ultima["lon"])
+                elif st.session_state.origen is not None:
+                    punto_inicio = (
+                        st.session_state.origen["lat"],
+                        st.session_state.origen["lon"],
+                    )
+                else:
+                    punto_inicio = None
+
+                with st.spinner("Calculando mejor orden..."):
+                    pendientes_opt, ok, msg = optimizar_orden_osrm(
+                        punto_inicio, pendientes
+                    )
+                if ok:
+                    st.session_state.paradas = entregadas + pendientes_opt
+                    st.toast(msg, icon="⚡")
+                    st.rerun()
+                else:
+                    st.warning(msg)
+        with col_limp:
+            if st.button("🗑️ Limpiar", use_container_width=True):
+                st.session_state.paradas = []
+                st.rerun()
+    else:
+        if st.button("🗑️ Limpiar todo", use_container_width=True):
+            st.session_state.paradas = []
+            st.rerun()
+
+    for i, p in enumerate(st.session_state.paradas):
+        with st.container(border=True):
+            if p["entregado"]:
+                st.markdown(
+                    f'<span class="node-done">✓</span> <s style="color:#94A3B8;">{p["direccion"]}</s>',
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.markdown(
+                    f'<span class="node-badge">{i+1}</span> <b style="color:#FFFFFF;">{p["direccion"]}</b>',
+                    unsafe_allow_html=True,
+                )
+            if p["nota"]:
+                st.markdown(
+                    f'<span style="color:#CBD5E1;font-size:0.85rem;">📦 {p["nota"]}</span>',
+                    unsafe_allow_html=True,
+                )
+
+            waze_host = "waze.com"
+            waze_url = (
+                f"https://{waze_host}/ul?ll={p['lat']},{p['lon']}&navigate=yes"
+            )
+            c_ir, c_ok, c_del = st.columns([1.4, 1, 1])
+            with c_ir:
+                st.link_button("🚗 Ir", waze_url, use_container_width=True)
+            with c_ok:
+                texto_btn = "↩️" if p["entregado"] else "✅"
+                if st.button(texto_btn, key=f"btn_{i}", use_container_width=True):
+                    st.session_state.paradas[i]["entregado"] = not p[
+                        "entregado"
+                    ]
+                    st.rerun()
+            with c_del:
+                if st.button("🗑️", key=f"del_{i}", use_container_width=True):
+                    st.session_state.paradas.pop(i)
+                    st.rerun()
