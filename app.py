@@ -8,6 +8,8 @@ import requests
 import streamlit as st
 from streamlit_folium import st_folium
 from streamlit_js_eval import get_geolocation
+
+
 # ==============================================================================
 # UTILIDADES, IDENTIDAD VECTORIAL Y ESTADO INICIAL
 # ==============================================================================
@@ -50,7 +52,7 @@ def limpiar_direccion_co(dir_texto: str) -> str:
 @st.cache_data(show_spinner=False, ttl=3600)
 def geocodificar_direccion(direccion: str, ciudad: str):
     """Busca coordenadas usando Nominatim con respaldo de dirección normalizada."""
-    geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v11", timeout=10)
+    geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v12", timeout=10)
     candidatas = [
         f"{direccion.strip()}, {ciudad.strip()}",
         f"{limpiar_direccion_co(direccion)}, {ciudad.strip()}",
@@ -171,8 +173,8 @@ st.markdown(
     'div[data-testid="stVerticalBlockBorderWrapper"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:16px!important;padding-top:6px!important;padding-bottom:6px!important;color:#F8FAFC!important;box-shadow:0 0 18px rgba(41,197,255,0.22)!important;}'
     'div[data-testid="stElementContainer"]:has(iframe[title*="streamlit_js_eval"]),div:has(> iframe[title*="streamlit_js_eval"]){display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;}'
     'iframe[title*="streamlit_js_eval"]{display:none!important;height:0!important;min-height:0!important;width:0!important;border:none!important;background:transparent!important;}'
-    '.map-frame-wrap{border:1.5px solid #29C5FF;border-radius:16px;overflow:hidden;background:#091626;box-shadow:0 0 16px rgba(41,197,255,0.2);margin-bottom:10px;line-height:0;}'
-    '.map-frame-wrap iframe{border-radius:14px!important;display:block!important;}'
+    '.map-frame-wrap{border:1.5px solid #29C5FF!important;border-top:1.5px solid #29C5FF!important;border-radius:16px!important;overflow:hidden!important;background:#091626!important;box-shadow:0 0 18px rgba(41,197,255,0.22)!important;margin-top:4px!important;margin-bottom:10px!important;padding:0!important;line-height:0!important;}'
+    '.map-frame-wrap > div,.map-frame-wrap iframe{border:none!important;border-top:none!important;border-radius:14px!important;display:block!important;margin:0!important;}'
     '.stTextInput input{background-color:#F8FAFC!important;color:#0F172A!important;border:1.5px solid #29C5FF!important;border-radius:12px!important;}'
     '.stTextInput input::placeholder{color:#64748B!important;opacity:1!important;}'
     '.stRadio{margin-bottom:0!important;}'
