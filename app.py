@@ -1,6 +1,6 @@
+import re
 import folium
 from geopy.geocoders import Nominatim
-import re
 import requests
 import streamlit as st
 from streamlit_folium import st_folium
@@ -13,6 +13,130 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+
+# ==============================================================================
+# UTILIDADES Y ESTADO INICIAL
+# ==============================================================================
+def limpiar_direccion_co(dir_texto: str) -> str:
+    """Normaliza abreviaturas comunes en Colombia para mejorar la búsqueda en Nominatim."""
+    limpia = re.sub(r"\s+", " ", dir_texto.strip()).replace("#", " ")
+    reemplazos = {
+        r"\bcra\.?\b": "Carrera",
+        r"\bkr\.?\b": "Carrera",
+        r"\bcl\.?\b": "Calle",
+        r"\bcll\.?\b": "Calle",
+        r"\bav\.?\b": "Avenida",
+        r"\bdg\.?\b": "Diagonal",
+        r"\btv\.?\b": "Transversal",
+    }
+    for patron, cambio in reemplazos.items():
+        limpia = re.sub(patron, cambio, limpia, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", limpia).strip()
+
+
+@st.cache_data(show_spinner=False, ttl=3600)
+def geocodificar_direccion(direccion: str, ciudad: str):
+    """Busca coordenadas usando Nominatim con respaldo de dirección normalizada."""
+    geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v6", timeout=10)
+    candidatas = [
+        f"{direccion.strip()}, {ciudad.strip()}",
+        f"{limpiar_direccion_co(direccion)}, {ciudad.strip()}",
+    ]
+    vistas = set()
+    for consulta in candidatas:
+        if consulta in vistas:
+            continue
+        vistas.add(consulta)
+        try:
+            ubicacion = geolocator.geocode(consulta)
+            if ubicacion:
+                return ubicacion.latitude, ubicacion.longitude
+        except Exception:
+            continue
+    return None, None
+
+
+def obtener_trazo_calles(puntos_lat_lon: list):
+    """Consulta OSRM /route para obtener geometría real por calles, distancia (km) y duración (min)."""
+    if len(puntos_lat_lon) < 2:
+        return puntos_lat_lon, None, None
+
+    coords = ";".join(f"{lon},{lat}" for lat, lon in puntos_lat_lon)
+    host_osrm = "router.project-osrm.org"
+    url = (
+        f"http://{host_osrm}/route/v1/driving/{coords}"
+        "?overview=full&geometries=geojson"
+    )
+    try:
+        resp = requests.get(url, timeout=10).json()
+        if resp.get("code") == "Ok" and resp.get("routes"):
+            ruta = resp["routes"][0]
+            geom = ruta["geometry"]["coordinates"]
+            trazo_lat_lon = [[lat, lon] for lon, lat in geom]
+            km = round(ruta["distance"] / 1000, 1)
+            minutos = max(1, round(ruta["duration"] / 60))
+            return trazo_lat_lon, km, minutos
+    except Exception:
+        pass
+
+    return puntos_lat_lon, None, None
+
+
+def optimizar_orden_osrm(inicio_lat_lon, paradas_pendientes: list):
+    """Optimiza el orden de paradas pendientes desde un punto de inicio usando OSRM /trip."""
+    if len(paradas_pendientes) < 2:
+        return (
+            paradas_pendientes,
+            False,
+            "Se necesitan al menos 2 paradas pendientes.",
+        )
+
+    puntos_calc = []
+    tiene_inicio = inicio_lat_lon is not None
+    if tiene_inicio:
+        puntos_calc.append(f"{inicio_lat_lon[1]},{inicio_lat_lon[0]}")
+    for p in paradas_pendientes:
+        puntos_calc.append(f"{p['lon']},{p['lat']}")
+
+    coords = ";".join(puntos_calc)
+    host_osrm = "router.project-osrm.org"
+    url = (
+        f"http://{host_osrm}/trip/v1/driving/{coords}"
+        "?source=first&roundtrip=false"
+    )
+    try:
+        respuesta = requests.get(url, timeout=10).json()
+        if respuesta.get("code") == "Ok":
+            waypoints = respuesta["waypoints"]
+            wp_paradas = waypoints[1:] if tiene_inicio else waypoints
+            orden_nuevo = sorted(
+                range(len(wp_paradas)),
+                key=lambda i: wp_paradas[i]["waypoint_index"],
+            )
+            reordenadas = [paradas_pendientes[i] for i in orden_nuevo]
+            return reordenadas, True, "¡Ruta optimizada en paradas pendientes!"
+        return (
+            paradas_pendientes,
+            False,
+            "No se pudo optimizar ahora. Intenta de nuevo.",
+        )
+    except Exception:
+        return (
+            paradas_pendientes,
+            False,
+            "Error de conexión con el servidor de rutas.",
+        )
+
+
+if "paradas" not in st.session_state:
+    st.session_state.paradas = []
+if "origen" not in st.session_state:
+    st.session_state.origen = None
+
+
+# ==============================================================================
+# SECCIÓN 1: IMAGEN VISUAL (ESTILOS, ENCABEZADO Y PUNTO DE PARTIDA)
+# ==============================================================================
 st.markdown(
     """
 <style>
@@ -82,118 +206,9 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-
-def limpiar_direccion_co(dir_texto: str) -> str:
-    """Normaliza abreviaturas comunes en Colombia para mejorar la búsqueda en Nominatim."""
-    limpia = dir_texto.strip()
-    limpia = re.sub(r"\s+", " ", limpia)
-    limpia = limpia.replace("#", " ")
-    reemplazos = {
-        r"\bcra\.?\b": "Carrera",
-        r"\bkr\.?\b": "Carrera",
-        r"\bcl\.?\b": "Calle",
-        r"\bcll\.?\b": "Calle",
-        r"\bav\.?\b": "Avenida",
-        r"\bdg\.?\b": "Diagonal",
-        r"\btv\.?\b": "Transversal",
-    }
-    for patron, cambio in reemplazos.items():
-        limpia = re.sub(patron, cambio, limpia, flags=re.IGNORECASE)
-    return re.sub(r"\s+", " ", limpia).strip()
-
-
-@st.cache_data(show_spinner=False, ttl=3600)
-def geocodificar_direccion(direccion: str, ciudad: str):
-    """Busca coordenadas usando Nominatim con respaldo de dirección normalizada."""
-    geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v6", timeout=10)
-    candidatas = [
-        f"{direccion.strip()}, {ciudad.strip()}",
-        f"{limpiar_direccion_co(direccion)}, {ciudad.strip()}",
-    ]
-    vistas = set()
-    for consulta in candidatas:
-        if consulta in vistas:
-            continue
-        vistas.add(consulta)
-        try:
-            ubicacion = geolocator.geocode(consulta)
-            if ubicacion:
-                return ubicacion.latitude, ubicacion.longitude
-        except Exception:
-            continue
-    return None, None
-
-
-def obtener_trazo_calles(puntos_lat_lon: list):
-    """Consulta OSRM /route para obtener geometría real por calles, distancia (km) y duración (min)."""
-    if len(puntos_lat_lon) < 2:
-        return puntos_lat_lon, None, None
-
-    coords = ";".join(f"{lon},{lat}" for lat, lon in puntos_lat_lon)
-    host_osrm = "router.project-osrm.org"
-    url = (
-        f"http://{host_osrm}/route/v1/driving/{coords}"
-        "?overview=full&geometries=geojson"
-    )
-    try:
-        resp = requests.get(url, timeout=10).json()
-        if resp.get("code") == "Ok" and resp.get("routes"):
-            ruta = resp["routes"][0]
-            geom = ruta["geometry"]["coordinates"]  # [lon, lat]
-            trazo_lat_lon = [[lat, lon] for lon, lat in geom]
-            km = round(ruta["distance"] / 1000, 1)
-            minutos = max(1, round(ruta["duration"] / 60))
-            return trazo_lat_lon, km, minutos
-    except Exception:
-        pass
-
-    return puntos_lat_lon, None, None
-
-
-def optimizar_orden_osrm(inicio_lat_lon, paradas_pendientes: list):
-    """Optimiza el orden de paradas pendientes desde un punto de inicio usando OSRM /trip."""
-    if len(paradas_pendientes) < 2:
-        return paradas_pendientes, False, "Se necesitan al menos 2 paradas pendientes."
-
-    puntos_calc = []
-    tiene_inicio = inicio_lat_lon is not None
-    if tiene_inicio:
-        puntos_calc.append(f"{inicio_lat_lon[1]},{inicio_lat_lon[0]}")
-    for p in paradas_pendientes:
-        puntos_calc.append(f"{p['lon']},{p['lat']}")
-
-    coords = ";".join(puntos_calc)
-    host_osrm = "router.project-osrm.org"
-    url = (
-        f"http://{host_osrm}/trip/v1/driving/{coords}"
-        "?source=first&roundtrip=false"
-    )
-    try:
-        respuesta = requests.get(url, timeout=10).json()
-        if respuesta.get("code") == "Ok":
-            waypoints = respuesta["waypoints"]
-            wp_paradas = waypoints[1:] if tiene_inicio else waypoints
-            orden_nuevo = sorted(
-                range(len(wp_paradas)),
-                key=lambda i: wp_paradas[i]["waypoint_index"],
-            )
-            reordenadas = [paradas_pendientes[i] for i in orden_nuevo]
-            return reordenadas, True, "¡Ruta optimizada en paradas pendientes!"
-        return paradas_pendientes, False, "No se pudo optimizar ahora. Intenta de nuevo."
-    except Exception:
-        return paradas_pendientes, False, "Error de conexión con el servidor de rutas."
-
-
-# --- ESTADO INICIAL ---
-if "paradas" not in st.session_state:
-    st.session_state.paradas = []
-if "origen" not in st.session_state:
-    st.session_state.origen = None
-
 total = len(st.session_state.paradas)
 completadas = sum(1 for p in st.session_state.paradas if p["entregado"])
 
-# --- ENCABEZADO ---
 st.markdown(
     f"""
 <div class="brand-header">
@@ -216,7 +231,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# --- SECCIÓN 1: PUNTO DE PARTIDA ---
 with st.container(border=True):
     st.markdown(
         "<span style='color:#38BDF8; font-weight:800; font-size:0.85rem;'>🚩 PUNTO DE PARTIDA</span>",
@@ -259,7 +273,9 @@ with st.container(border=True):
             if st.button("Fijar inicio", use_container_width=True):
                 if dir_salida:
                     with st.spinner("Ubicando salida..."):
-                        lat_o, lon_o = geocodificar_direccion(dir_salida, "Colombia")
+                        lat_o, lon_o = geocodificar_direccion(
+                            dir_salida, "Colombia"
+                        )
                     if lat_o is not None and lon_o is not None:
                         st.session_state.origen = {
                             "direccion": dir_salida,
@@ -275,7 +291,10 @@ with st.container(border=True):
                 unsafe_allow_html=True,
             )
 
-# --- SECCIÓN 2: MAPA Y PARADAS ---
+
+# ==============================================================================
+# SECCIÓN 2: TODO LO RELACIONADO CON EL MAPA
+# ==============================================================================
 centro = [4.6533, -74.0836]
 zoom = 11
 
@@ -283,7 +302,10 @@ if st.session_state.origen is not None:
     centro = [st.session_state.origen["lat"], st.session_state.origen["lon"]]
     zoom = 13
 elif len(st.session_state.paradas) > 0:
-    centro = [st.session_state.paradas[0]["lat"], st.session_state.paradas[0]["lon"]]
+    centro = [
+        st.session_state.paradas[0]["lat"],
+        st.session_state.paradas[0]["lon"],
+    ]
     zoom = 12
 
 mapa = folium.Map(
@@ -327,7 +349,9 @@ for i, p in enumerate(st.session_state.paradas):
 
 trazo_calles, km_total, min_total = obtener_trazo_calles(puntos_clave)
 if len(trazo_calles) >= 2:
-    folium.PolyLine(trazo_calles, color="#0284C7", weight=4, opacity=0.92).add_to(mapa)
+    folium.PolyLine(
+        trazo_calles, color="#0284C7", weight=4, opacity=0.92
+    ).add_to(mapa)
 
 if km_total is not None and min_total is not None:
     st.markdown(
@@ -342,7 +366,10 @@ if km_total is not None and min_total is not None:
 
 st_folium(mapa, height=270, use_container_width=True, returned_objects=[])
 
-# --- FORMULARIO AGREGAR PARADA ---
+
+# ==============================================================================
+# SECCIÓN 3: CASILLAS DE DIRECCIONES Y OPTIMIZACIÓN DE RUTAS
+# ==============================================================================
 with st.form("agregar_parada", clear_on_submit=True):
     col_dir, col_nota = st.columns([1.45, 1])
     with col_dir:
@@ -382,10 +409,10 @@ with st.form("agregar_parada", clear_on_submit=True):
                 st.rerun()
             else:
                 st.error(
-                    "No encontré esa dirección. Prueba con el barrio o un punto de referencia cercano."
+                    "No encontré esa dirección. Prueba con el barrio o un"
+                    " punto de referencia cercano."
                 )
 
-# --- LISTA Y ACCIONES ---
 if not st.session_state.paradas:
     st.markdown(
         """
@@ -412,7 +439,9 @@ else:
             if st.button(
                 "⚡ OPTIMIZAR MI RUTA", type="primary", use_container_width=True
             ):
-                entregadas = [p for p in st.session_state.paradas if p["entregado"]]
+                entregadas = [
+                    p for p in st.session_state.paradas if p["entregado"]
+                ]
                 if entregadas:
                     ultima = entregadas[-1]
                     punto_inicio = (ultima["lat"], ultima["lon"])
@@ -447,17 +476,20 @@ else:
         with st.container(border=True):
             if p["entregado"]:
                 st.markdown(
-                    f"<span class='node-done'>✓</span> <s style='color:#94A3B8;'>{p['direccion']}</s>",
+                    f"<span class='node-done'>✓</span> <s"
+                    f" style='color:#94A3B8;'>{p['direccion']}</s>",
                     unsafe_allow_html=True,
                 )
             else:
                 st.markdown(
-                    f"<span class='node-badge'>{i+1}</span> <b style='color:#FFFFFF;'>{p['direccion']}</b>",
+                    f"<span class='node-badge'>{i+1}</span> <b"
+                    f" style='color:#FFFFFF;'>{p['direccion']}</b>",
                     unsafe_allow_html=True,
                 )
             if p["nota"]:
                 st.markdown(
-                    f"<span style='color:#CBD5E1; font-size:0.85rem;'>📦 {p['nota']}</span>",
+                    "<span style='color:#CBD5E1; font-size:0.85rem;'>📦"
+                    f" {p['nota']}</span>",
                     unsafe_allow_html=True,
                 )
 
@@ -471,10 +503,11 @@ else:
             with c_ok:
                 texto_btn = "↩️" if p["entregado"] else "✅"
                 if st.button(texto_btn, key=f"btn_{i}", use_container_width=True):
-                    st.session_state.paradas[i]["entregado"] = not p["entregado"]
+                    st.session_state.paradas[i]["entregado"] = not p[
+                        "entregado"
+                    ]
                     st.rerun()
             with c_del:
                 if st.button("🗑️", key=f"del_{i}", use_container_width=True):
                     st.session_state.paradas.pop(i)
                     st.rerun()
-      
