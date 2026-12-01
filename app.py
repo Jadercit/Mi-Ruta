@@ -21,6 +21,13 @@ LUPA_FUTURISTA_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none
 
 OBS_FUTURISTA_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="#081626" stroke="#29C5FF" stroke-width="1.8"/><line x1="7.5" y1="9" x2="16.5" y2="9" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/><line x1="7.5" y1="12.5" x2="14" y2="12.5" stroke="#29C5FF" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.8" cy="15.8" r="1.6" fill="#29C5FF"/></svg>'
 
+CARRO_FUTURISTA_SVG = '<svg width="22" height="15" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12.5L5.2 8.2C5.8 7.1 6.9 6.5 8.1 6.5H16.5C18.3 6.5 19.8 7.4 21 8.8L25.2 10.5C25.8 10.8 26.2 11.4 26.2 12.1V13.5C26.2 14.3 25.5 15 24.7 15H22.5M12.5 15H15.5M5.5 15H3.5C2.7 15 2 14.3 2 13.5C2 12.9 2.4 12.5 3 12.5Z" stroke="#29C5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 8.8H16.2L18.6 10.5H6.6L7.5 8.8Z" fill="#29C5FF" fill-opacity="0.25" stroke="#7DD3FC" stroke-width="1.1" stroke-linejoin="round"/><circle cx="8.8" cy="15" r="2.4" fill="#081626" stroke="#7DD3FC" stroke-width="1.7"/><circle cx="19.2" cy="15" r="2.4" fill="#081626" stroke="#7DD3FC" stroke-width="1.7"/><circle cx="25.2" cy="11.5" r="1.1" fill="#E0F7FF"/></svg>'
+
+CARRO_FUTURISTA_DATA_URI = (
+    "data:image/svg+xml;base64,"
+    + base64.b64encode(CARRO_FUTURISTA_SVG.encode("utf-8")).decode("utf-8")
+)
+
 SEPARADOR_FUTURISTA_HTML = '<div class="futuristic-divider"><svg width="100%" height="12" viewBox="0 0 500 12" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="op3Main" x1="0" y1="6" x2="500" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0"/><stop offset="18%" stop-color="#29C5FF" stop-opacity="0.45"/><stop offset="50%" stop-color="#7DD3FC" stop-opacity="1"/><stop offset="82%" stop-color="#29C5FF" stop-opacity="0.45"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0"/></linearGradient><linearGradient id="op3Glow" x1="100" y1="6" x2="400" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#29C5FF" stop-opacity="0"/><stop offset="50%" stop-color="#29C5FF" stop-opacity="0.32"/><stop offset="100%" stop-color="#29C5FF" stop-opacity="0"/></linearGradient></defs><line x1="120" y1="6" x2="380" y2="6" stroke="url(#op3Glow)" stroke-width="6" stroke-linecap="round"/><path d="M110 6C155 3.5 185 8.5 250 6C315 3.5 345 8.5 390 6" stroke="#29C5FF" stroke-width="0.9" stroke-opacity="0.55" fill="none"/><line x1="65" y1="6" x2="435" y2="6" stroke="url(#op3Main)" stroke-width="1.6" stroke-linecap="round"/><line x1="78" y1="6" x2="96" y2="6" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/><line x1="404" y1="6" x2="422" y2="6" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/></svg></div>'
 
 FAVICON_DATA_URI = (
@@ -176,7 +183,7 @@ st.markdown(
     ".futuristic-divider{width:100%;margin:1px 0!important;line-height:0;}"
     ".gps-status-on{display:inline-flex;align-items:center;gap:6px;color:#10B981;font-size:0.84rem;font-weight:800;margin-top:2px;}"
     ".gps-status-off{display:inline-flex;align-items:center;gap:6px;color:#EF4444;font-size:0.84rem;font-weight:800;margin-top:2px;}"
-    ".metrics-bar{background:linear-gradient(135deg,#091626 0%,#12263F 100%);color:#E2E8F0;border:1.5px solid #29C5FF;border-radius:14px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-around;font-size:0.85rem;font-weight:700;}"
+    ".metrics-bar{background:linear-gradient(135deg,#091626 0%,#12263F 100%);color:#E2E8F0;border:1.5px solid #29C5FF;border-radius:14px;padding:10px 14px;margin-top:8px;margin-bottom:10px;display:flex;justify-content:space-around;font-size:0.85rem;font-weight:700;}"
     ".metrics-bar span b{color:#29C5FF;}"
     '[data-testid="stForm"]{background:linear-gradient(180deg,#091626 0%,#12263F 100%)!important;border:1.5px solid #29C5FF!important;border-radius:18px!important;padding:14px!important;}'
     '[data-testid="stForm"] .stTextInput input{background-color:#0E1B2D!important;background:#0E1B2D!important;color:#E2E8F0!important;border:1.5px solid #25466E!important;border-radius:12px!important;min-height:42px!important;}'
@@ -212,6 +219,9 @@ st.markdown(
     'button[kind="primary"] *,button[kind="primary"] p{background:transparent!important;}'
     '[data-testid="stFormSubmitButton"] button,[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p,[data-testid="stFormSubmitButton"] button span{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#34D399!important;font-weight:800!important;letter-spacing:0.3px!important;text-shadow:0 0 10px rgba(52,211,153,0.35)!important;border:none!important;}'
     '[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p,[data-testid="stFormSubmitButton"] button span{background:transparent!important;}'
+    f'.btn-ir-futurista a::before{{content:"";display:inline-block;width:22px;height:15px;margin-right:5px;vertical-align:middle;background-image:url("{CARRO_FUTURISTA_DATA_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;}}'
+    ".btn-ok-verde button,.btn-ok-verde button *,.btn-ok-verde button p{color:#34D399!important;}"
+    ".btn-fail-rojo button,.btn-fail-rojo button *,.btn-fail-rojo button p{color:#FB7185!important;}"
     ".obs-line{display:inline-flex;align-items:center;gap:6px;color:#CBD5E1;font-size:0.85rem;margin-top:2px;margin-bottom:6px;}"
     ".futuristic-empty{background:linear-gradient(180deg,#091626 0%,#12263F 100%);border:1.5px solid #29C5FF;border-radius:18px;padding:20px 16px;text-align:center;margin-top:10px;}"
     ".futuristic-empty p{color:#CBD5E1;font-size:0.9rem;margin-top:10px;margin-bottom:0;}"
@@ -392,12 +402,6 @@ if len(trazo_calles) >= 2:
         },
     ).add_to(mapa)
 
-if km_total is not None and min_total is not None:
-    st.markdown(
-        f'<div class="metrics-bar"><span>📏 Distancia: <b>{km_total} km</b></span><span>⏱️ Tiempo est.: <b>{min_total} min</b></span></div>',
-        unsafe_allow_html=True,
-    )
-
 with st.container(border=True):
     st_folium(mapa, height=270, use_container_width=True, returned_objects=[])
 
@@ -554,6 +558,12 @@ else:
             st.session_state.paradas = []
             st.rerun()
 
+    if km_total is not None and min_total is not None:
+        st.markdown(
+            f'<div class="metrics-bar"><span>📏 Distancia: <b>{km_total} km</b></span><span>⏱️ Tiempo est.: <b>{min_total} min</b></span></div>',
+            unsafe_allow_html=True,
+        )
+
     for i, p in enumerate(st.session_state.paradas):
         tipo_actual = p.get("tipo", "Entrega")
         es_recoleccion = tipo_actual == "Recolección"
@@ -589,9 +599,14 @@ else:
             )
             c_ir, c_ok, c_fail, c_del = st.columns([1.15, 0.95, 1.15, 0.95])
             with c_ir:
-                st.link_button("⚡ Ir", waze_url, use_container_width=True)
+                st.markdown(
+                    '<div class="btn-ir-futurista">', unsafe_allow_html=True
+                )
+                st.link_button("Ir", waze_url, use_container_width=True)
+                st.markdown("</div>", unsafe_allow_html=True)
             with c_ok:
                 texto_btn = "↩ Deshacer" if p["entregado"] else "✓ OK"
+                st.markdown('<div class="btn-ok-verde">', unsafe_allow_html=True)
                 if st.button(texto_btn, key=f"btn_{i}", use_container_width=True):
                     nuevo_entregado = not p["entregado"]
                     st.session_state.paradas[i]["entregado"] = nuevo_entregado
@@ -612,9 +627,13 @@ else:
                         )
                         st.session_state.scroll_target_idx = siguiente_idx
                     st.rerun()
+                st.markdown("</div>", unsafe_allow_html=True)
             with c_fail:
                 texto_fail = (
                     "↩ Reintentar" if p.get("fallido") else "✕ Fallido"
+                )
+                st.markdown(
+                    '<div class="btn-fail-rojo">', unsafe_allow_html=True
                 )
                 if st.button(texto_fail, key=f"fail_{i}", use_container_width=True):
                     nuevo_fallido = not p.get("fallido", False)
@@ -636,6 +655,7 @@ else:
                         )
                         st.session_state.scroll_target_idx = siguiente_idx
                     st.rerun()
+                st.markdown("</div>", unsafe_allow_html=True)
             with c_del:
                 if st.button("♲ Borrar", key=f"del_{i}", use_container_width=True):
                     st.session_state.paradas.pop(i)
