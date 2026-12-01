@@ -204,8 +204,8 @@ st.markdown(
     ".stRadio label p{color:#E2E8F0!important;font-weight:600!important;}"
     ".stButton > button,.stLinkButton > a{border-radius:12px!important;font-weight:700!important;height:44px!important;}"
     'button[kind="primary"]{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#FFFFFF!important;border:none!important;}'
-    '[data-testid="stFormSubmitButton"] button,[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#34D399!important;font-weight:800!important;border:none!important;}'
-    ".aceptar-check{color:#34D399!important;font-weight:900!important;margin-right:4px;}"
+    '[data-testid="stFormSubmitButton"] button{background:linear-gradient(90deg,#0284C7 0%,#29C5FF 100%)!important;color:#34D399!important;font-weight:800!important;letter-spacing:0.3px!important;text-shadow:0 0 10px rgba(52,211,153,0.35)!important;border:none!important;}'
+    '[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p,[data-testid="stFormSubmitButton"] button span{color:#34D399!important;font-weight:800!important;background:transparent!important;}'
     ".futuristic-empty{background:linear-gradient(180deg,#091626 0%,#12263F 100%);border:1.5px solid #29C5FF;border-radius:18px;padding:20px 16px;text-align:center;margin-top:10px;}"
     ".futuristic-empty p{color:#CBD5E1;font-size:0.9rem;margin-top:10px;margin-bottom:0;}"
     ".futuristic-empty strong{color:#29C5FF;}"
@@ -459,19 +459,6 @@ if st.session_state.enfocar_proxima_parada:
         "</script>",
         unsafe_allow_html=True,
     )
-
-st.markdown(
-    "<script>"
-    "const doc = window.parent.document;"
-    "const btns = doc.querySelectorAll('[data-testid=\"stFormSubmitButton\"] button');"
-    "btns.forEach((btn) => {"
-    "  if (btn.textContent && btn.textContent.includes('✓')) {"
-    "    btn.innerHTML = '<span style=\"color:#34D399;font-weight:900;font-size:1.05rem;margin-right:5px;\">✓</span><span style=\"color:#34D399;font-weight:800;\">Aceptar</span>';"
-    "  }"
-    "});"
-    "</script>",
-    unsafe_allow_html=True,
-)
 
 if not st.session_state.paradas:
     empty_html = (
