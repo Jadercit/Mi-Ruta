@@ -308,14 +308,18 @@ st.markdown(
     ".metrics-bar{background:linear-gradient(135deg,#080E26 0%,#141E4A 55%,#261552 100%);color:#F8FAFC;border:1.5px solid #9333EA;border-radius:14px;padding:10px 14px;margin-top:8px;margin-bottom:10px;display:flex;justify-content:space-around;align-items:center;font-size:0.85rem;font-weight:700;box-shadow:0 0 16px rgba(147,51,234,0.24);}"
     ".metric-item{display:inline-flex;align-items:center;gap:6px;}"
     ".metrics-bar span b{color:#E9D5FF;}"
-    '[data-testid="stForm"]{background:linear-gradient(180deg,#080E26 0%,#111B42 55%,#211247 100%)!important;border:1.5px solid #A855F7!important;border-radius:18px!important;padding:14px!important;box-shadow:0 0 20px rgba(168,85,247,0.22)!important;}'
-    '[data-testid="stForm"] .stTextInput input{background-color:#0B1230!important;background:#0B1230!important;color:#F8FAFC!important;border:1.5px solid #3B82F6!important;border-radius:12px!important;min-height:42px!important;}'
-    '[data-testid="stForm"] .stTextInput input:focus{border-color:#D8B4FE!important;box-shadow:0 0 0 2px rgba(168,85,247,0.38)!important;}'
-    '[data-testid="stForm"] .stTextInput input::placeholder{color:#94A3D3!important;opacity:1!important;}'
-    '[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div > div{background-color:#0B1230!important;background:#0B1230!important;color:#F8FAFC!important;border-radius:12px!important;min-height:42px!important;}'
-    '[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div{border:1.5px solid #A855F7!important;}'
-    '[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] > div > div{border:none!important;min-height:unset!important;}'
-    '[data-testid="stForm"] .stSelectbox span,[data-testid="stForm"] .stSelectbox div[data-baseweb="select"] svg{color:#F3E8FF!important;fill:#C084FC!important;}'
+    ".caja-parada-shell{background:linear-gradient(180deg,#080E26 0%,#111B42 55%,#211247 100%);border:1.5px solid #A855F7;border-radius:18px;padding:14px;margin-top:6px;margin-bottom:10px;box-shadow:0 0 20px rgba(168,85,247,0.22);}"
+    ".caja-parada-shell .stTextInput input{background-color:#0B1230!important;background:#0B1230!important;color:#F8FAFC!important;border:1.5px solid #3B82F6!important;border-radius:12px!important;min-height:42px!important;}"
+    ".caja-parada-shell .stTextInput input:focus{border-color:#D8B4FE!important;box-shadow:0 0 0 2px rgba(168,85,247,0.38)!important;}"
+    ".caja-parada-shell .stTextInput input::placeholder{color:#94A3D3!important;opacity:1!important;}"
+    ".sugerencias-box{background:rgba(11,18,48,0.95);border:1.5px solid #A855F7;border-radius:12px;padding:8px 10px;margin-top:6px;box-shadow:0 0 14px rgba(168,85,247,0.22);}"
+    ".sugerencias-title{color:#E9D5FF;font-size:0.72rem;font-weight:700;margin-bottom:4px;}"
+    ".caja-parada-shell .stSelectbox div[data-baseweb='select'] > div,.caja-parada-shell .stSelectbox div[data-baseweb='select'] > div > div{background-color:#080E26!important;background:#080E26!important;color:#F8FAFC!important;border-radius:10px!important;min-height:38px!important;}"
+    ".caja-parada-shell .stSelectbox div[data-baseweb='select'] > div{border:1.5px solid #818CF8!important;}"
+    ".caja-parada-shell .stSelectbox div[data-baseweb='select'] > div > div{border:none!important;min-height:unset!important;}"
+    ".caja-parada-shell .stSelectbox span,.caja-parada-shell .stSelectbox div[data-baseweb='select'] svg{color:#F3E8FF!important;fill:#C084FC!important;}"
+    ".caja-parada-shell .stRadio > div[role='radiogroup']{background:linear-gradient(135deg,#0B1230 0%,#161F4D 60%,#23134B 100%)!important;border:1.5px solid #7E22CE!important;border-radius:12px!important;padding:8px 12px!important;gap:14px!important;}"
+    ".caja-parada-shell .stRadio label,.caja-parada-shell .stRadio label *,.caja-parada-shell .stRadio label p,.caja-parada-shell .stRadio label span{background:transparent!important;background-color:transparent!important;color:#F3E8FF!important;}"
     'div[data-baseweb="popover"] > div,div[data-baseweb="popover"] ul,div[role="listbox"]{background-color:#0B1230!important;background:#0B1230!important;border:1.5px solid #A855F7!important;border-radius:12px!important;}'
     'div[data-baseweb="popover"] li,div[role="option"],div[role="option"] *,div[data-baseweb="popover"] li *{color:#F8FAFC!important;background-color:transparent!important;}'
     'div[data-baseweb="popover"] li:hover,div[data-baseweb="popover"] li:hover *,div[role="option"]:hover,div[role="option"]:hover *{background-color:#1E1B4B!important;color:#E9D5FF!important;}'
@@ -328,12 +332,12 @@ st.markdown(
     'div[data-testid="stVerticalBlockBorderWrapper"]:has(iframe){background:linear-gradient(180deg,#080E26 0%,#121C45 60%,#1F1142 100%)!important;border:1.5px solid #A855F7!important;border-radius:16px!important;padding:6px!important;box-shadow:0 0 20px rgba(168,85,247,0.26)!important;overflow:hidden!important;}'
     'div[data-testid="stVerticalBlockBorderWrapper"]:has(iframe) > div:first-child{border:none!important;border-top:none!important;padding:0!important;}'
     'div[data-testid="stVerticalBlockBorderWrapper"]:has(iframe) iframe{border:none!important;border-top:none!important;border-radius:12px!important;display:block!important;}'
-    ".stTextInput input{background-color:#F8FAFC!important;color:#080E26!important;border:1.5px solid #A855F7!important;border-radius:12px!important;}"
-    ".stTextInput input::placeholder{color:#5B5E8A!important;opacity:1!important;}"
+    ".stTextInput input{background-color:#0B1230!important;color:#F8FAFC!important;border:1.5px solid #A855F7!important;border-radius:12px!important;}"
+    ".stTextInput input::placeholder{color:#94A3D3!important;opacity:1!important;}"
     ".stRadio{margin-bottom:0!important;}"
-    '.stRadio div[role="radiogroup"]{background:transparent!important;gap:10px!important;}'
+    '.stRadio div[role="radiogroup"]{background:transparent!important;gap:10px!important;flex-wrap:nowrap!important;}'
     ".stRadio label{background:transparent!important;color:#F8FAFC!important;}"
-    ".stRadio label p{color:#F8FAFC!important;font-weight:600!important;}"
+    ".stRadio label p{color:#F8FAFC!important;font-weight:700!important;white-space:nowrap!important;}"
     'div[data-testid="stHorizontalBlock"]{align-items:center!important;}'
     ".stButton > button,.stLinkButton > a{border-radius:12px!important;font-weight:700!important;height:42px!important;min-height:42px!important;padding:0 8px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;}"
     ".stButton > button,.stLinkButton > a{background:linear-gradient(135deg,#09102B 0%,#162354 55%,#271454 100%)!important;color:#F8FAFC!important;border:1.5px solid #818CF8!important;}"
@@ -534,112 +538,122 @@ with st.container(border=True):
 # SECCIÓN 3: CASILLAS DE DIRECCIONES Y OPTIMIZACIÓN DE RUTAS
 # ==============================================================================
 form_ronda = st.session_state.id_parada_form
+ciudad_ref = "Colombia" if st.session_state.origen else "Bogotá, Colombia"
 
-with st.form("agregar_parada", clear_on_submit=False):
-    col_dir, col_nota = st.columns([1.35, 1])
-    with col_dir:
-        st.markdown(
-            f'<div class="dir-lupa-wrap">{LUPA_FUTURISTA_SVG}<span>Dirección</span></div>',
-            unsafe_allow_html=True,
-        )
-        direccion = st.text_input(
-            "Dirección",
-            placeholder="Ej: carrera 29 # 79-40",
-            label_visibility="collapsed",
-            key=f"dir_parada_input_{form_ronda}",
-        )
-    with col_nota:
-        st.markdown(
-            '<div class="dir-lupa-wrap"><span>Observaciones de la entrega</span></div>',
-            unsafe_allow_html=True,
-        )
-        nota = st.text_input(
-            "Observaciones de la entrega",
-            placeholder="Observaciones de la entrega",
-            label_visibility="collapsed",
-            key=f"obs_parada_input_{form_ronda}",
-        )
+st.markdown('<div class="caja-parada-shell">', unsafe_allow_html=True)
 
-    col_tipo, col_buscar = st.columns([1, 1.25])
-    with col_tipo:
-        tipo_parada = st.selectbox(
-            "Tipo de parada",
-            ["Entrega", "Recolección"],
-            label_visibility="collapsed",
-            key=f"tipo_parada_input_{form_ronda}",
-        )
-    with col_buscar:
-        buscar_opc = st.form_submit_button(
-            "🔎 Buscar opciones", use_container_width=True
-        )
-
-    if buscar_opc and direccion.strip():
-        ciudad_ref = (
-            "Colombia" if st.session_state.origen else "Bogotá, Colombia"
-        )
-        with st.spinner("Buscando posibles direcciones..."):
-            st.session_state.opciones_dir = buscar_opciones_direccion(
-                direccion, ciudad_ref
-            )
-        if not st.session_state.opciones_dir:
-            st.warning(
-                "No se encontraron coincidencias claras. Intenta incluir barrio o ciudad."
-            )
-
-    opcion_elegida = None
-    if st.session_state.opciones_dir:
-        etiquetas = [op["label"] for op in st.session_state.opciones_dir]
-        seleccion = st.selectbox(
-            "Elige la dirección correcta de la lista:",
-            etiquetas,
-            key=f"select_opc_{form_ronda}",
-        )
-        opcion_elegida = next(
-            (op for op in st.session_state.opciones_dir if op["label"] == seleccion),
-            None,
-        )
-
-    agregar = st.form_submit_button(
-        "✓ Aceptar", type="primary", use_container_width=True
+col_dir, col_nota = st.columns([1.35, 1])
+with col_dir:
+    st.markdown(
+        f'<div class="dir-lupa-wrap">{LUPA_FUTURISTA_SVG}<span>Dirección</span></div>',
+        unsafe_allow_html=True,
+    )
+    direccion = st.text_input(
+        "Dirección",
+        placeholder="Agregar parada",
+        label_visibility="collapsed",
+        key=f"dir_parada_input_{form_ronda}",
     )
 
-    if agregar and direccion.strip():
-        if opcion_elegida is not None:
-            lat, lon = opcion_elegida["lat"], opcion_elegida["lon"]
-            dir_guardada = opcion_elegida["label"]
-        else:
-            ciudad_ref = (
-                "Colombia" if st.session_state.origen else "Bogotá, Colombia"
+    opcion_elegida = None
+    dir_limpia_actual = direccion.strip()
+    if len(dir_limpia_actual) >= 4:
+        sugerencias = buscar_opciones_direccion(dir_limpia_actual, ciudad_ref)
+        if sugerencias:
+            st.markdown(
+                '<div class="sugerencias-box"><div class="sugerencias-title">Posibles direcciones</div>',
+                unsafe_allow_html=True,
             )
-            with st.spinner("Localizando coordenada..."):
-                lat, lon = geocodificar_direccion(direccion, ciudad_ref)
-            dir_guardada = direccion.strip()
+            etiquetas = [op["label"] for op in sugerencias]
+            seleccion = st.selectbox(
+                "Posibles direcciones",
+                etiquetas,
+                label_visibility="collapsed",
+                key=f"select_opc_{form_ronda}_{len(dir_limpia_actual)}",
+            )
+            st.markdown("</div>", unsafe_allow_html=True)
+            opcion_elegida = next(
+                (op for op in sugerencias if op["label"] == seleccion),
+                None,
+            )
 
-        if lat is not None and lon is not None:
-            st.session_state.paradas.append({
-                "direccion": dir_guardada,
-                "nota": nota.strip(),
-                "tipo": tipo_parada,
-                "lat": lat,
-                "lon": lon,
-                "entregado": False,
-                "fallido": False,
-            })
-            st.session_state.opciones_dir = []
-            st.session_state.id_parada_form += 1
-            st.session_state.enfocar_proxima_parada = True
-            st.rerun()
-        else:
-            st.error(
-                "No encontré esa dirección. Prueba con el barrio o un punto de referencia cercano."
-            )
+with col_nota:
+    st.markdown(
+        '<div class="dir-lupa-wrap"><span>Observaciones de la entrega</span></div>',
+        unsafe_allow_html=True,
+    )
+    nota = st.text_input(
+        "Observaciones de la entrega",
+        placeholder="Observaciones de la entrega",
+        label_visibility="collapsed",
+        key=f"obs_parada_input_{form_ronda}",
+    )
+
+col_tipo, col_limpiar_caja = st.columns([1.45, 0.85])
+with col_tipo:
+    tipo_parada = st.radio(
+        "Tipo de parada",
+        ["Entrega", "Recolección"],
+        horizontal=True,
+        label_visibility="collapsed",
+        key=f"tipo_parada_radio_{form_ronda}",
+    )
+with col_limpiar_caja:
+    limpiar_caja = st.button(
+        "♲ Limpiar",
+        use_container_width=True,
+        key=f"btn_limpiar_caja_{form_ronda}",
+    )
+
+if limpiar_caja:
+    st.session_state.opciones_dir = []
+    st.session_state.id_parada_form += 1
+    st.session_state.enfocar_proxima_parada = True
+    st.rerun()
+
+agregar = st.button(
+    "✓ Aceptar",
+    type="primary",
+    use_container_width=True,
+    key=f"btn_aceptar_parada_{form_ronda}",
+)
+
+if agregar and direccion.strip():
+    if opcion_elegida is not None:
+        lat, lon = opcion_elegida["lat"], opcion_elegida["lon"]
+        dir_guardada = opcion_elegida["label"]
+    else:
+        with st.spinner("Localizando coordenada..."):
+            lat, lon = geocodificar_direccion(direccion, ciudad_ref)
+        dir_guardada = direccion.strip()
+
+    if lat is not None and lon is not None:
+        st.session_state.paradas.append({
+            "direccion": dir_guardada,
+            "nota": nota.strip(),
+            "tipo": tipo_parada,
+            "lat": lat,
+            "lon": lon,
+            "entregado": False,
+            "fallido": False,
+        })
+        st.session_state.opciones_dir = []
+        st.session_state.id_parada_form += 1
+        st.session_state.enfocar_proxima_parada = True
+        st.rerun()
+    else:
+        st.error(
+            "No encontré esa dirección. Prueba con el barrio o un punto de referencia cercano."
+        )
+
+st.markdown("</div>", unsafe_allow_html=True)
 
 if st.session_state.enfocar_proxima_parada:
     st.session_state.enfocar_proxima_parada = False
     st.markdown(
         "<script>"
-        "const inputs = window.parent.document.querySelectorAll('[data-testid=\"stForm\"] input[type=\"text\"]');"
-        "if (inputs.length > 0) { inputs[0].focus(); }"
+        "const inputs = window.parent.document.querySelectorAll('input[type=\"text\"]');"
+        "if (inputs.length > 0) { inputs[inputs.length - 1].focus(); }"
         "</script>",
         unsafe_allow_html=True,
     )
@@ -833,3 +847,4 @@ if st.session_state.scroll_target_idx is not None:
         f"</script>",
         unsafe_allow_html=True,
     )
+
