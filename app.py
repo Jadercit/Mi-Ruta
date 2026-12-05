@@ -472,6 +472,33 @@ for i, p in enumerate(st.session_state.paradas):
     ).add_to(mapa)
     puntos_clave.append([p["lat"], p["lon"]])
 
+@st.cache_data(show_spinner=False, ttl=3600)
+def obtener_trazo_calles(puntos_lat_lon: list):
+    """Obtiene el trazo por calles usando OSRM con respaldo en línea recta."""
+    if not puntos_lat_lon or len(puntos_lat_lon) < 2:
+        return puntos_lat_lon or [], 0.0, 0.0
+
+    coords_str = ";".join(f"{lon},{lat}" for lat, lon in puntos_lat_lon)
+    url = f"https://router.project-osrm.org/route/v1/driving/{coords_str}"
+    try:
+        resp = requests.get(
+            url,
+            params={"overview": "full", "geometries": "geojson"},
+            timeout=10,
+        ).json()
+        routes = resp.get("routes", [])
+        if routes:
+            geom = routes[0]["geometry"]["coordinates"]
+            trazo = [[lat, lon] for lon, lat in geom]
+            km = round(routes[0]["distance"] / 1000.0, 1)
+            mins = round(routes[0]["duration"] / 60.0)
+            return trazo, km, mins
+    except Exception:
+        pass
+
+    return puntos_lat_lon, 0.0, 0.0
+
+
 trazo_calles, km_total, min_total = obtener_trazo_calles(puntos_clave)
 if len(trazo_calles) >= 2:
     folium.PolyLine(
@@ -494,8 +521,6 @@ if len(trazo_calles) >= 2:
 
 with st.container(border=True):
     st_folium(mapa, height=270, use_container_width=True, returned_objects=[])
-
-
 # ==============================================================================
 # SECCIÓN 3: CASILLAS DE DIRECCIONES Y OPTIMIZACIÓN DE RUTAS
 # ==============================================================================
