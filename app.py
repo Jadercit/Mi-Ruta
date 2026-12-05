@@ -11,305 +11,173 @@ from streamlit_folium import st_folium
 from streamlit_js_eval import get_geolocation
 
 # ==============================================================================
-# UTILIDADES, IDENTIDAD VECTORIAL Y ESTADO INICIAL
+# SECCIÓN 1: IMAGEN VISUAL (ESTILOS FUTURISTAS, ENCABEZADO Y PUNTO DE PARTIDA)
 # ==============================================================================
-ICONO_MARCA_SVG = '<svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="60" height="60" rx="15" fill="#080E26" stroke="#C084FC" stroke-width="2"/><path d="M18 46C34 46 44 41 44 34C44 28 24 29 24 23C24 18 35 17 45 17" stroke="#A855F7" stroke-width="2.6" stroke-linecap="round"/><polyline points="28,43 32,45 28,47" fill="none" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="35,28 39,30 35,32" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18" cy="48" rx="5.5" ry="2" stroke="#60A5FA" stroke-width="1.3"/><path d="M18 28C13.6 28 10 31.5 10 35.8C10 41.2 18 47.5 18 47.5C18 47.5 26 41.2 26 35.8C26 31.5 22.4 28 18 28Z" fill="#0E173B" stroke="#C084FC" stroke-width="2.2"/><circle cx="18" cy="35.5" r="3" fill="#E9D5FF"/><ellipse cx="46" cy="24" rx="5.5" ry="2" stroke="#60A5FA" stroke-width="1.3"/><path d="M46 7C42.1 7 39 10.1 39 13.9C39 18.7 46 24 46 24C46 24 53 18.7 53 13.9C53 10.1 49.9 7 46 7Z" fill="#0E173B" stroke="#60A5FA" stroke-width="2.2"/><circle cx="46" cy="13.8" r="2.8" fill="#E9D5FF"/></svg>'
-
-PIN_AZUL_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#0D1638" stroke="#C084FC" stroke-width="2"/><circle cx="12" cy="9" r="3" fill="#E9D5FF"/></svg>'
-
-LUPA_FUTURISTA_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10.5" cy="10.5" r="6.5" stroke="#C084FC" stroke-width="2"/><circle cx="10.5" cy="10.5" r="2.2" fill="#A855F7" fill-opacity="0.38"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#E9D5FF" stroke-width="2.2" stroke-linecap="round"/><path d="M7.5 8.5C8.2 7.4 9.3 6.8 10.6 6.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/></svg>'
-
-OBS_FUTURISTA_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="#080E26" stroke="#818CF8" stroke-width="1.8"/><line x1="7.5" y1="9" x2="16.5" y2="9" stroke="#E9D5FF" stroke-width="1.6" stroke-linecap="round"/><line x1="7.5" y1="12.5" x2="14" y2="12.5" stroke="#C084FC" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.8" cy="15.8" r="1.6" fill="#C084FC"/></svg>'
-
-DISTANCIA_RUTA_SVG = '<svg width="20" height="18" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="5.2" cy="16.5" r="3" fill="#080E26" stroke="#60A5FA" stroke-width="1.8"/><circle cx="5.2" cy="16.5" r="1.1" fill="#E9D5FF"/><path d="M7.8 15.2C11.5 13.5 8.5 8.2 14.5 6.2" stroke="#C084FC" stroke-width="1.8" stroke-linecap="round"/><polyline points="11.5,14.8 13.3,14.2 12.4,15.9" fill="none" stroke="#E9D5FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.8 2C16.6 2 14.8 3.8 14.8 6C14.8 8.8 18.8 12.2 18.8 12.2C18.8 12.2 22.8 8.8 22.8 6C22.8 3.8 21 2 18.8 2Z" fill="#2B0A14" stroke="#FB7185" stroke-width="1.7"/><circle cx="18.8" cy="6" r="1.5" fill="#FB7185"/></svg>'
-
-TIEMPO_RUTA_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="13" r="8" fill="#080E26" stroke="#C084FC" stroke-width="1.9"/><path d="M10 3H14" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"/><path d="M12 3V5" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13L15.4 9.8" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="1.5" fill="#C084FC"/><path d="M6.2 7.2L7.8 8.8" stroke="#60A5FA" stroke-width="1.7" stroke-linecap="round"/></svg>'
-
-CARRO_FUTURISTA_SVG = '<svg width="22" height="15" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12.5L5.2 8.2C5.8 7.1 6.9 6.5 8.1 6.5H16.5C18.3 6.5 19.8 7.4 21 8.8L25.2 10.5C25.8 10.8 26.2 11.4 26.2 12.1V13.5C26.2 14.3 25.5 15 24.7 15H22.5M12.5 15H15.5M5.5 15H3.5C2.7 15 2 14.3 2 13.5C2 12.9 2.4 12.5 3 12.5Z" stroke="#E9D5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 8.8H16.2L18.6 10.5H6.6L7.5 8.8Z" fill="#A855F7" fill-opacity="0.32" stroke="#C084FC" stroke-width="1.1" stroke-linejoin="round"/><circle cx="8.8" cy="15" r="2.4" fill="#080E26" stroke="#C084FC" stroke-width="1.7"/><circle cx="19.2" cy="15" r="2.4" fill="#080E26" stroke="#C084FC" stroke-width="1.7"/><circle cx="25.2" cy="11.5" r="1.1" fill="#FFFFFF"/></svg>'
-
-CARRO_FUTURISTA_DATA_URI = (
-    "data:image/svg+xml;base64,"
-    + base64.b64encode(CARRO_FUTURISTA_SVG.encode("utf-8")).decode("utf-8")
+st.markdown(
+    "<style>"
+    ".stApp{background-color:#070B1E!important;background-image:radial-gradient(circle at 18% 14%,rgba(37,99,235,0.22) 0%,transparent 48%),radial-gradient(circle at 82% 22%,rgba(168,85,247,0.20) 0%,transparent 46%),radial-gradient(circle at 50% 90%,rgba(99,102,241,0.14) 0%,transparent 50%);color:#F8FAFC!important;}"
+    ".block-container{padding-top:0.65rem!important;padding-bottom:1.5rem!important;padding-left:0.9rem!important;padding-right:0.9rem!important;max-width:520px;}"
+    'header[data-testid="stHeader"]{display:none;}'
+    ".brand-header{background:linear-gradient(135deg,#080E26 0%,#141E4A 52%,#2A1659 100%);padding:12px 16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border:1.5px solid #A855F7;box-shadow:0 0 22px rgba(168,85,247,0.28),0 0 12px rgba(59,130,246,0.22);}"
+    ".brand-left{display:flex;align-items:center;gap:12px;}"
+    ".brand-title{color:#FFFFFF;font-size:1.25rem;font-weight:800;letter-spacing:0.8px;margin:0;line-height:1.15;text-shadow:0 0 12px rgba(233,213,255,0.25);}"
+    ".brand-sub{color:#D8B4FE;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;display:block;margin-top:2px;}"
+    ".status-chip{background:linear-gradient(135deg,rgba(37,99,235,0.28) 0%,rgba(168,85,247,0.28) 100%);color:#F3E8FF;border:1px solid #C084FC;padding:5px 12px;border-radius:20px;font-size:0.78rem;font-weight:800;white-space:nowrap;box-shadow:0 0 10px rgba(168,85,247,0.25);}"
+    ".section-kicker{display:flex;align-items:center;gap:8px;color:#E9D5FF;font-weight:800;font-size:0.84rem;letter-spacing:0.8px;margin-bottom:4px;}"
+    ".futuristic-divider{width:100%;margin:1px 0!important;line-height:0;}"
+    ".gps-status-on{display:inline-flex;align-items:center;gap:6px;color:#34D399;font-size:0.84rem;font-weight:800;margin-top:2px;}"
+    ".gps-status-off{display:inline-flex;align-items:center;gap:6px;color:#FB7185;font-size:0.84rem;font-weight:800;margin-top:2px;}"
+    ".metrics-bar{background:linear-gradient(135deg,#080E26 0%,#141E4A 55%,#261552 100%);color:#F8FAFC;border:1.5px solid #9333EA;border-radius:14px;padding:10px 14px;margin-top:8px;margin-bottom:10px;display:flex;justify-content:space-around;align-items:center;font-size:0.85rem;font-weight:700;box-shadow:0 0 16px rgba(147,51,234,0.24);}"
+    ".metric-item{display:inline-flex;align-items:center;gap:6px;}"
+    ".metrics-bar span b{color:#E9D5FF;}"
+    ".caja-parada-shell{background:linear-gradient(180deg,#080E26 0%,#111B42 55%,#211247 100%);border:1.5px solid #A855F7;border-radius:18px;padding:14px;margin-top:6px;margin-bottom:10px;box-shadow:0 0 20px rgba(168,85,247,0.22);}"
+    ".caja-parada-shell .stTextInput input{background-color:#070E24!important;background:#070E24!important;color:#F8FAFC!important;border:1.5px solid #A855F7!important;border-radius:14px!important;min-height:42px!important;}"
+    ".caja-parada-shell .stTextInput input:focus{border-color:#E9D5FF!important;box-shadow:0 0 0 2px rgba(168,85,247,0.42)!important;}"
+    ".caja-parada-shell .stTextInput input::placeholder{color:#94A3D3!important;opacity:1!important;}"
+    ".lista-sugerencias-item{margin-top:5px;}"
+    ".lista-sugerencias-item .stButton > button{background:linear-gradient(135deg,#070D24 0%,#121B46 100%)!important;color:#F8FAFC!important;border:1.5px solid #A855F7!important;border-radius:14px!important;min-height:42px!important;height:auto!important;padding:8px 12px!important;justify-content:flex-start!important;text-align:left!important;}"
+    ".lista-sugerencias-item .stButton > button:hover,.lista-sugerencias-item .stButton > button:focus{background:linear-gradient(90deg,#2E1065 0%,#4C1D95 55%,#5B21B6 100%)!important;border-color:#E9D5FF!important;box-shadow:0 0 14px rgba(168,85,247,0.45)!important;}"
+    ".lista-sugerencias-item .stButton > button p{white-space:normal!important;text-align:left!important;font-size:0.84rem!important;font-weight:700!important;color:#FFFFFF!important;}"
+    ".caja-parada-shell .stRadio > div[role='radiogroup']{background:linear-gradient(135deg,#0B1230 0%,#161F4D 60%,#23134B 100%)!important;border:1.5px solid #7E22CE!important;border-radius:12px!important;padding:8px 12px!important;gap:14px!important;}"
+    ".caja-parada-shell .stRadio label,.caja-parada-shell .stRadio label *,.caja-parada-shell .stRadio label p,.caja-parada-shell .stRadio label span{background:transparent!important;background-color:transparent!important;color:#F3E8FF!important;}"
+    'div[data-baseweb="popover"] > div,div[data-baseweb="popover"] ul,div[role="listbox"]{background-color:#0B1230!important;background:#0B1230!important;border:1.5px solid #A855F7!important;border-radius:12px!important;}'
+    'div[data-baseweb="popover"] li,div[role="option"],div[role="option"] *,div[data-baseweb="popover"] li *{color:#F8FAFC!important;background-color:transparent!important;}'
+    'div[data-baseweb="popover"] li:hover,div[data-baseweb="popover"] li:hover *,div[role="option"]:hover,div[role="option"]:hover *{background-color:#1E1B4B!important;color:#E9D5FF!important;}'
+    'div[role="option"][aria-selected="true"],div[role="option"][aria-selected="true"] *,li[aria-selected="true"],li[aria-selected="true"] *{background-color:#2E1065!important;color:#F3E8FF!important;font-weight:700!important;}'
+    ".dir-lupa-wrap{display:flex;align-items:center;gap:8px;color:#E9D5FF;font-size:0.78rem;font-weight:700;margin-bottom:4px;padding-left:2px;}"
+    'div[data-testid="stVerticalBlockBorderWrapper"],div[data-testid="stVerticalBlockBorderWrapper"] > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div,div[data-testid="stVerticalBlockBorderWrapper"] > div > div > div{border:1.5px solid #7E22CE!important;border-color:#7E22CE!important;}'
+    'div[data-testid="stVerticalBlockBorderWrapper"]{background:linear-gradient(180deg,#080E26 0%,#121C45 60%,#1F1142 100%)!important;border:1.5px solid #9333EA!important;border-radius:16px!important;padding-top:6px!important;padding-bottom:6px!important;color:#F8FAFC!important;box-shadow:0 0 18px rgba(147,51,234,0.24),0 0 10px rgba(37,99,235,0.16)!important;}'
+    'div[data-testid="stElementContainer"]:has(iframe[title*="streamlit_js_eval"]),div:has(> iframe[title*="streamlit_js_eval"]){display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;}'
+    'iframe[title*="streamlit_js_eval"]{display:none!important;height:0!important;min-height:0!important;width:0!important;border:none!important;background:transparent!important;}'
+    'div[data-testid="stVerticalBlockBorderWrapper"]:has(iframe){background:linear-gradient(180deg,#080E26 0%,#121C45 60%,#1F1142 100%)!important;border:1.5px solid #A855F7!important;border-radius:16px!important;padding:6px!important;box-shadow:0 0 20px rgba(168,85,247,0.26)!important;overflow:hidden!important;}'
+    'div[data-testid="stVerticalBlockBorderWrapper"]:has(iframe) > div:first-child{border:none!important;border-top:none!important;padding:0!important;}'
+    'div[data-testid="stVerticalBlockBorderWrapper"]:has(iframe) iframe{border:none!important;border-top:none!important;border-radius:12px!important;display:block!important;}'
+    ".stTextInput input{background-color:#0B1230!important;color:#F8FAFC!important;border:1.5px solid #A855F7!important;border-radius:12px!important;}"
+    ".stTextInput input::placeholder{color:#94A3D3!important;opacity:1!important;}"
+    ".stRadio{margin-bottom:0!important;}"
+    '.stRadio div[role="radiogroup"]{background:transparent!important;gap:10px!important;flex-wrap:nowrap!important;}'
+    ".stRadio label{background:transparent!important;color:#F8FAFC!important;}"
+    ".stRadio label p{color:#F8FAFC!important;font-weight:700!important;white-space:nowrap!important;}"
+    '.stRadio div[role="radiogroup"] label > div:first-child{background-color:#080E26!important;border-color:#60A5FA!important;box-shadow:0 0 8px rgba(59,130,246,0.35)!important;}'
+    '.stRadio div[role="radiogroup"] label:has(input:checked) > div:first-child,.stRadio div[role="radiogroup"] [role="radio"][aria-checked="true"] > div:first-child{background:radial-gradient(circle,#7DD3FC 0%,#2563EB 65%,#1D4ED8 100%)!important;border-color:#93C5FD!important;box-shadow:0 0 10px rgba(56,189,248,0.85),0 0 18px rgba(37,99,235,0.65)!important;}'
+    '.stRadio div[role="radiogroup"] label:has(input:checked) > div:first-child > div,.stRadio div[role="radiogroup"] [role="radio"][aria-checked="true"] > div:first-child > div{background-color:#E0F2FE!important;box-shadow:0 0 6px #7DD3FC!important;}'
+    'div[data-testid="stHorizontalBlock"]{align-items:center!important;}'
+    ".stButton > button,.stLinkButton > a{border-radius:12px!important;font-weight:700!important;height:42px!important;min-height:42px!important;padding:0 8px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;}"
+    ".stButton > button,.stLinkButton > a{background:linear-gradient(135deg,#09102B 0%,#162354 55%,#271454 100%)!important;color:#F8FAFC!important;border:1.5px solid #818CF8!important;}"
+    ".stButton > button *,.stButton > button p,.stLinkButton > a *,.stLinkButton > a p{border:none!important;background:transparent!important;font-size:0.8rem!important;font-weight:800!important;white-space:nowrap!important;}"
+    ".stButton > button:hover,.stLinkButton > a:hover{background:linear-gradient(135deg,#111D4A 0%,#1E2F70 55%,#381B78 100%)!important;border-color:#E9D5FF!important;box-shadow:0 0 14px rgba(168,85,247,0.35)!important;}"
+    'button[kind="primary"],button[kind="primary"] *,button[kind="primary"] p{background:linear-gradient(90deg,#2563EB 0%,#7E22CE 55%,#C084FC 100%)!important;color:#FFFFFF!important;border:none!important;}'
+    'button[kind="primary"] *,button[kind="primary"] p{background:transparent!important;}'
+    '[data-testid="stFormSubmitButton"] button,[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p,[data-testid="stFormSubmitButton"] button span{background:linear-gradient(90deg,#1D4ED8 0%,#7E22CE 55%,#A855F7 100%)!important;color:#FFFFFF!important;font-weight:800!important;letter-spacing:0.3px!important;text-shadow:0 0 10px rgba(233,213,255,0.45)!important;border:none!important;}'
+    '[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p,[data-testid="stFormSubmitButton"] button span{background:transparent!important;}'
+    f'.btn-ir-futurista a::before{{content:"";display:inline-block;width:22px;height:15px;margin-right:5px;vertical-align:middle;background-image:url("{CARRO_FUTURISTA_DATA_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;}}'
+    "div[data-testid='stElementContainer']:has(.btn-ok-verde) + div[data-testid='stElementContainer'] button,div[data-testid='stElementContainer']:has(.btn-ok-verde) + div[data-testid='stElementContainer'] button *,div[data-testid='stElementContainer']:has(.btn-ok-verde) + div[data-testid='stElementContainer'] button p{color:#34D399!important;}"
+    "div[data-testid='stElementContainer']:has(.btn-fail-rojo) + div[data-testid='stElementContainer'] button,div[data-testid='stElementContainer']:has(.btn-fail-rojo) + div[data-testid='stElementContainer'] button *,div[data-testid='stElementContainer']:has(.btn-fail-rojo) + div[data-testid='stElementContainer'] button p{color:#FB7185!important;}"
+    ".obs-line{display:inline-flex;align-items:center;gap:6px;color:#E2E8F0;font-size:0.85rem;margin-top:2px;margin-bottom:6px;}"
+    ".futuristic-empty{background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#211247 100%);border:1.5px solid #A855F7;border-radius:18px;padding:20px 16px;text-align:center;margin-top:10px;box-shadow:0 0 20px rgba(168,85,247,0.22);}"
+    ".futuristic-empty p{color:#E2E8F0;font-size:0.9rem;margin-top:10px;margin-bottom:0;}"
+    ".futuristic-empty strong{color:#E9D5FF;}"
+    ".node-badge{display:inline-flex;align-items:center;justify-content:center;background:#080E26;color:#E9D5FF;border:1.5px solid #C084FC;width:26px;height:26px;border-radius:8px;font-size:0.82rem;font-weight:800;margin-right:8px;}"
+    ".node-badge-rec{display:inline-flex;align-items:center;justify-content:center;background:#1C1406;color:#FBBF24;border:1.5px solid #F59E0B;width:26px;height:26px;border-radius:8px;font-size:0.82rem;font-weight:800;margin-right:8px;}"
+    ".node-done{display:inline-flex;align-items:center;justify-content:center;background:#10B981;color:#FFFFFF;width:26px;height:26px;border-radius:8px;font-size:0.82rem;font-weight:800;margin-right:8px;}"
+    ".node-fail{display:inline-flex;align-items:center;justify-content:center;background:#9F1239;color:#FFE4E6;border:1.5px solid #FB7185;width:26px;height:26px;border-radius:8px;font-size:0.82rem;font-weight:800;margin-right:8px;}"
+    ".sec4-wrap{margin-top:12px;}"
+    ".sec4-btn-finalizar .stButton > button{background:linear-gradient(90deg,#1D4ED8 0%,#7E22CE 55%,#C084FC 100%)!important;color:#FFFFFF!important;border:1.5px solid #E9D5FF!important;border-radius:14px!important;height:48px!important;min-height:48px!important;box-shadow:0 0 20px rgba(168,85,247,0.42),0 0 12px rgba(37,99,235,0.35)!important;}"
+    ".sec4-btn-finalizar .stButton > button p{font-size:0.95rem!important;font-weight:800!important;letter-spacing:0.6px!important;color:#FFFFFF!important;text-shadow:0 0 10px rgba(233,213,255,0.45)!important;}"
+    ".resumen-futurista-card{position:relative;overflow:hidden;background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:18px 16px;margin-top:12px;box-shadow:0 0 24px rgba(168,85,247,0.34),0 0 14px rgba(37,99,235,0.22);}"
+    ".resumen-content{position:relative;z-index:2;}"
+    ".confeti-lluvia-capa{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;}"
+    ".confeti-pieza{position:absolute;top:-16px;border-radius:3px;opacity:0.92;animation:lluviaConfetiFuturista 3.2s linear infinite;}"
+    "@keyframes lluviaConfetiFuturista{0%{transform:translateY(-16px) rotate(0deg) translateX(0px);opacity:1;}50%{transform:translateY(95px) rotate(180deg) translateX(8px);opacity:0.95;}100%{transform:translateY(215px) rotate(360deg) translateX(-6px);opacity:0;}}"
+    ".resumen-titulo{color:#E9D5FF;font-size:1.05rem;font-weight:800;text-align:center;margin:0 0 4px 0;text-shadow:0 0 12px rgba(192,132,252,0.55);}"
+    ".resumen-sub{color:#CBD5E1;font-size:0.78rem;text-align:center;margin-bottom:14px;}"
+    ".resumen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}"
+    ".resumen-box{background:rgba(8,14,38,0.85);border:1px solid rgba(192,132,252,0.45);border-radius:12px;padding:10px 8px;text-align:center;}"
+    ".resumen-box-label{display:block;font-size:0.7rem;color:#CBD5E1;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;}"
+    ".resumen-entregas-val{display:block;font-size:1.25rem;font-weight:800;color:#39FF14;text-shadow:0 0 10px rgba(57,255,20,0.65);}"
+    ".resumen-fallidas-val{display:block;font-size:1.25rem;font-weight:800;color:#FB7185;text-shadow:0 0 10px rgba(251,113,133,0.45);}"
+    ".resumen-tiempo-val{display:block;font-size:1.1rem;font-weight:800;color:#E9D5FF;text-shadow:0 0 10px rgba(192,132,252,0.45);}"
+    "</style>",
+    unsafe_allow_html=True,
 )
 
-SEPARADOR_FUTURISTA_HTML = '<div class="futuristic-divider"><svg width="100%" height="12" viewBox="0 0 500 12" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="op3Main" x1="0" y1="6" x2="500" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6" stop-opacity="0"/><stop offset="18%" stop-color="#60A5FA" stop-opacity="0.5"/><stop offset="50%" stop-color="#E9D5FF" stop-opacity="1"/><stop offset="82%" stop-color="#C084FC" stop-opacity="0.55"/><stop offset="100%" stop-color="#9333EA" stop-opacity="0"/></linearGradient><linearGradient id="op3Glow" x1="100" y1="6" x2="400" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2563EB" stop-opacity="0"/><stop offset="50%" stop-color="#A855F7" stop-opacity="0.38"/><stop offset="100%" stop-color="#2563EB" stop-opacity="0"/></linearGradient></defs><line x1="120" y1="6" x2="380" y2="6" stroke="url(#op3Glow)" stroke-width="6" stroke-linecap="round"/><path d="M110 6C155 3.5 185 8.5 250 6C315 3.5 345 8.5 390 6" stroke="#C084FC" stroke-width="0.9" stroke-opacity="0.6" fill="none"/><line x1="65" y1="6" x2="435" y2="6" stroke="url(#op3Main)" stroke-width="1.6" stroke-linecap="round"/><line x1="78" y1="6" x2="96" y2="6" stroke="#E9D5FF" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/><line x1="404" y1="6" x2="422" y2="6" stroke="#E9D5FF" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/></svg></div>'
+total = len(st.session_state.paradas)
+completadas = sum(1 for p in st.session_state.paradas if p["entregado"])
 
-FAVICON_DATA_URI = (
-    "data:image/svg+xml;base64,"
-    + base64.b64encode(ICONO_MARCA_SVG.encode("utf-8")).decode("utf-8")
+header_html = (
+    '<div class="brand-header">'
+    '<div class="brand-left">'
+    f"{ICONO_MARCA_SVG}"
+    '<div><div class="brand-title">MI RUTA</div><span class="brand-sub">Smart Logistics</span></div>'
+    "</div>"
+    f'<div class="status-chip">{completadas} / {total} ENTREGAS</div>'
+    "</div>"
 )
+st.markdown(header_html, unsafe_allow_html=True)
 
-st.set_page_config(
-    page_title="Mi Ruta · Smart Logistics",
-    page_icon=FAVICON_DATA_URI,
-    layout="centered",
-    initial_sidebar_state="collapsed",
-)
-
-
-def limpiar_direccion_co(dir_texto: str) -> str:
-    """Normaliza abreviaturas comunes en Colombia para mejorar la búsqueda."""
-    limpia = re.sub(r"\s+", " ", dir_texto.strip()).replace("#", " ")
-    reemplazos = {
-        r"\bcra\.?\b": "Carrera",
-        r"\bkr\.?\b": "Carrera",
-        r"\bcl\.?\b": "Calle",
-        r"\bcll\.?\b": "Calle",
-        r"\bav\.?\b": "Avenida",
-        r"\bdg\.?\b": "Diagonal",
-        r"\btv\.?\b": "Transversal",
-    }
-    for patron, cambio in reemplazos.items():
-        limpia = re.sub(patron, cambio, limpia, flags=re.IGNORECASE)
-    return re.sub(r"\s+", " ", limpia).strip()
-
-
-def construir_cruce_co(dir_limpia: str) -> str:
-    """Convierte 'Carrera 29 79-40' en 'Carrera 29 & Calle 79' cuando aplica."""
-    return re.sub(
-        r"^(Calle|Carrera|Avenida|Diagonal|Transversal)\s+(\d+[A-Za-z]?)\s+(\d+[A-Za-z]?)(?:-\d+)?",
-        lambda m: (
-            f"{m.group(1)} {m.group(2)} & "
-            f"{'Carrera' if m.group(1).lower() in ['calle', 'diagonal'] else 'Calle'} {m.group(3)}"
-        ),
-        dir_limpia,
-        flags=re.IGNORECASE,
+with st.container(border=True):
+    st.markdown(
+        f'<div class="section-kicker">{PIN_AZUL_SVG}<span>PUNTO DE PARTIDA</span></div>',
+        unsafe_allow_html=True,
+    )
+    modo_inicio = st.radio(
+        "Modo inicio",
+        ["Mi ubicación actual", "Iniciar desde otra dirección"],
+        horizontal=True,
+        label_visibility="collapsed",
     )
 
+    st.markdown(SEPARADOR_FUTURISTA_HTML, unsafe_allow_html=True)
 
-@st.cache_data(show_spinner=False, ttl=60)
-def geocodificar_direccion(direccion: str, ciudad: str):
-    """Busca coordenadas en Colombia priorizando Nominatim y respaldo en Photon."""
-    limpia = limpiar_direccion_co(direccion)
-    ciudad_limpia = (
-        ciudad.strip() if ciudad and ciudad.strip() else "Bogotá, Colombia"
-    )
-    if "colombia" not in ciudad_limpia.lower():
-        ciudad_limpia = f"{ciudad_limpia}, Colombia"
-
-    geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v15", timeout=10)
-    cruce = construir_cruce_co(limpia)
-
-    candidatas = [
-        f"{limpia}, {ciudad_limpia}",
-        f"{direccion.strip()}, {ciudad_limpia}",
-        f"{cruce}, {ciudad_limpia}",
-    ]
-    vistas = set()
-    for q in candidatas:
-        if q in vistas:
-            continue
-        vistas.add(q)
-        try:
-            ubicacion = geolocator.geocode(q, country_codes="co")
-            if ubicacion:
-                return ubicacion.latitude, ubicacion.longitude
-        except Exception:
-            continue
-
-    try:
-        resp = requests.get(
-            "https://photon.komoot.io/api/",
-            params={
-                "q": f"{cruce}, {ciudad_limpia}",
-                "lat": 4.6533,
-                "lon": -74.0836,
-                "limit": 5,
-            },
-            timeout=8,
-        ).json()
-        for feat in resp.get("features", []):
-            props = feat.get("properties", {})
-            pais = (props.get("countrycode") or "").upper()
-            if pais and pais != "CO":
-                continue
-            lon, lat = feat["geometry"]["coordinates"]
-            return lat, lon
-    except Exception:
-        pass
-
-    return None, None
-
-
-@st.cache_data(show_spinner=False, ttl=120)
-def buscar_opciones_direccion(direccion: str, ciudad: str, limite: int = 5):
-    """Devuelve opciones candidatas con nomenclatura y coordenadas en Colombia."""
-    limpia = limpiar_direccion_co(direccion)
-    ciudad_limpia = (
-        ciudad.strip() if ciudad and ciudad.strip() else "Bogotá, Colombia"
-    )
-    if "colombia" not in ciudad_limpia.lower():
-        ciudad_limpia = f"{ciudad_limpia}, Colombia"
-
-    cruce = construir_cruce_co(limpia)
-    consultas = []
-    for base in [limpia, cruce, direccion.strip()]:
-        if base:
-            consultas.append(f"{base}, {ciudad_limpia}")
-
-    opciones = []
-    vistas_coords = set()
-
-    for q in consultas:
-        try:
-            resp = requests.get(
-                "https://photon.komoot.io/api/",
-                params={
-                    "q": q,
-                    "lat": 4.6533,
-                    "lon": -74.0836,
-                    "limit": limite,
-                },
-                timeout=8,
-            ).json()
-            for feat in resp.get("features", []):
-                props = feat.get("properties", {})
-                pais = (props.get("countrycode") or "").upper()
-                if pais and pais != "CO":
-                    continue
-                lon, lat = feat["geometry"]["coordinates"]
-                clave = (round(lat, 5), round(lon, 5))
-                if clave in vistas_coords:
-                    continue
-                vistas_coords.add(clave)
-
-                partes = [
-                    props.get("name") or props.get("street") or limpia,
-                    props.get("housenumber"),
-                    props.get("district") or props.get("suburb"),
-                    props.get("city") or props.get("county"),
-                ]
-                etiqueta = " · ".join([str(p).strip() for p in partes if p])
-                opciones.append({
-                    "label": etiqueta or q,
-                    "lat": lat,
-                    "lon": lon,
-                })
-                if len(opciones) >= limite:
-                    return opciones
-        except Exception:
-            continue
-
-    if not opciones:
-        lat, lon = geocodificar_direccion(direccion, ciudad_limpia)
-        if lat is not None and lon is not None:
-            opciones.append({
-                "label": f"{limpia} ({ciudad_limpia})",
-                "lat": lat,
-                "lon": lon,
-            })
-
-    return opciones
-
-
-@st.cache_data(show_spinner=False, ttl=3600)
-def obtener_trazo_calles(puntos_lat_lon: list):
-    """Obtiene el trazo por calles usando OSRM con respaldo en línea recta."""
-    if not puntos_lat_lon or len(puntos_lat_lon) < 2:
-        return puntos_lat_lon or [], 0.0, 0.0
-
-    coords_str = ";".join(f"{lon},{lat}" for lat, lon in puntos_lat_lon)
-    url = f"https://router.project-osrm.org/route/v1/driving/{coords_str}"
-    try:
-        resp = requests.get(
-            url,
-            params={"overview": "full", "geometries": "geojson"},
-            timeout=10,
-        ).json()
-        routes = resp.get("routes", [])
-        if routes:
-            geom = routes[0]["geometry"]["coordinates"]
-            trazo = [[lat, lon] for lon, lat in geom]
-            km = round(routes[0]["distance"] / 1000.0, 1)
-            mins = max(1, round(routes[0]["duration"] / 60.0))
-            return trazo, km, mins
-    except Exception:
-        pass
-
-    return puntos_lat_lon, None, None
-
-
-def optimizar_orden_osrm(inicio_lat_lon, paradas_pendientes: list):
-    """Optimiza el orden de paradas pendientes desde un punto de inicio usando OSRM /trip."""
-    if len(paradas_pendientes) < 2:
-        return (
-            paradas_pendientes,
-            False,
-            "Se necesitan al menos 2 paradas pendientes.",
-        )
-
-    puntos_calc = []
-    tiene_inicio = inicio_lat_lon is not None
-    if tiene_inicio:
-        puntos_calc.append(f"{inicio_lat_lon[1]},{inicio_lat_lon[0]}")
-    for p in paradas_pendientes:
-        puntos_calc.append(f"{p['lon']},{p['lat']}")
-
-    coords = ";".join(puntos_calc)
-    host_osrm = "router.project-osrm.org"
-    url = (
-        f"http://{host_osrm}/trip/v1/driving/{coords}"
-        "?source=first&roundtrip=false"
-    )
-    try:
-        respuesta = requests.get(url, timeout=10).json()
-        if respuesta.get("code") == "Ok":
-            waypoints = respuesta["waypoints"]
-            wp_paradas = waypoints[1:] if tiene_inicio else waypoints
-            orden_nuevo = sorted(
-                range(len(wp_paradas)),
-                key=lambda i: wp_paradas[i]["waypoint_index"],
+    if modo_inicio == "Mi ubicación actual":
+        loc = get_geolocation(component_key="gps_usuario")
+        if loc and "coords" in loc:
+            st.session_state.origen = {
+                "direccion": "Mi ubicación actual",
+                "lat": loc["coords"]["latitude"],
+                "lon": loc["coords"]["longitude"],
+            }
+            st.markdown(
+                '<span class="gps-status-on">● GPS conectado</span>',
+                unsafe_allow_html=True,
             )
-            reordenadas = [paradas_pendientes[i] for i in orden_nuevo]
-            return reordenadas, True, "¡Ruta optimizada en paradas pendientes!"
-        return (
-            paradas_pendientes,
-            False,
-            "No se pudo optimizar ahora. Intenta de nuevo.",
-        )
-    except Exception:
-        return (
-            paradas_pendientes,
-            False,
-            "Error de conexión con el servidor de rutas.",
-        )
-
-
-def _seleccionar_sugerencia_dir(
-    input_key: str,
-    texto_elegido: str,
-    lat: float,
-    lon: float,
-    sug_oculta_key: str,
-):
-    """Callback seguro (antes de instanciar widgets) para pasar la opción elegida a la caja principal."""
-    st.session_state[input_key] = texto_elegido
-    st.session_state.coord_seleccionada_dir = {
-        "label": texto_elegido,
-        "lat": lat,
-        "lon": lon,
-    }
-    st.session_state[sug_oculta_key] = True
-
-
-if "paradas" not in st.session_state:
-    st.session_state.paradas = []
-if "origen" not in st.session_state:
-    st.session_state.origen = None
-if "id_parada_form" not in st.session_state:
-    st.session_state.id_parada_form = 0
-if "enfocar_proxima_parada" not in st.session_state:
-    st.session_state.enfocar_proxima_parada = False
-if "scroll_target_idx" not in st.session_state:
-    st.session_state.scroll_target_idx = None
-if "opciones_dir" not in st.session_state:
-    st.session_state.opciones_dir = []
-if "coord_seleccionada_dir" not in st.session_state:
-    st.session_state.coord_seleccionada_dir = None
-if "ruta_finalizada" not in st.session_state:
-    st.session_state.ruta_finalizada = False
-if "rutas_guardadas" not in st.session_state:
-    st.session_state.rutas_guardadas = []
+        else:
+            st.session_state.origen = None
+            st.markdown(
+                '<span class="gps-status-off">● GPS desconectado</span>',
+                unsafe_allow_html=True,
+            )
+    else:
+        col_o1, col_o2 = st.columns([2, 1])
+        with col_o1:
+            dir_salida = st.text_input(
+                "Salida",
+                placeholder="Agregar punto de partida",
+                label_visibility="collapsed",
+                key="input_salida",
+            )
+        with col_o2:
+            if st.button("Fijar inicio", use_container_width=True):
+                if dir_salida:
+                    with st.spinner("Ubicando salida..."):
+                        lat_o, lon_o = geocodificar_direccion(
+                            dir_salida, "Colombia"
+                        )
+                    if lat_o is not None and lon_o is not None:
+                        st.session_state.origen = {
+                            "direccion": dir_salida,
+                            "lat": lat_o,
+                            "lon": lon_o,
+                        }
+                        st.rerun()
+                    else:
+                        st.error("No ubiqué esa dirección de salida.")
+        if st.session_state.origen:
+            st.markdown(
+                f'<span style="color:#E9D5FF;font-size:0.82rem;">Salida fijada: <b>{st.session_state.origen["direccion"]}</b></span>',
+                unsafe_allow_html=True,
+            )
+```[cite: 1, 2]
 
 
 # ==============================================================================
