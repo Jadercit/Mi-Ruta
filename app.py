@@ -903,9 +903,32 @@ if st.session_state.scroll_target_idx is not None:
 
 
 # ==============================================================================
-# SECCIÓN 4: FINALIZAR RUTA, RESUMEN FUTURISTA Y GUARDAR RUTA
+# SECCIÓN 4: FINALIZAR RUTA, MODAL SUPERPUESTO Y GUARDAR RUTA
 # ==============================================================================
 if st.session_state.paradas:
+    st.markdown(
+        "<style>"
+        ".sec4-wrap{margin-top:12px;}"
+        ".sec4-btn-finalizar .stButton > button{background:linear-gradient(90deg,#1D4ED8 0%,#7E22CE 55%,#C084FC 100%)!important;color:#FFFFFF!important;border:1.5px solid #E9D5FF!important;border-radius:14px!important;height:48px!important;min-height:48px!important;box-shadow:0 0 20px rgba(168,85,247,0.42),0 0 12px rgba(37,99,235,0.35)!important;}"
+        ".sec4-btn-finalizar .stButton > button p{font-size:0.95rem!important;font-weight:800!important;letter-spacing:0.6px!important;color:#FFFFFF!important;text-shadow:0 0 10px rgba(233,213,255,0.45)!important;}"
+        ".modal-overlay-futurista{position:fixed;inset:0;z-index:99999;background:rgba(4,7,18,0.72);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;}"
+        ".resumen-futurista-card{position:relative;overflow:hidden;width:100%;max-width:440px;background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:18px 16px;box-shadow:0 0 28px rgba(168,85,247,0.45),0 0 16px rgba(37,99,235,0.28);}"
+        ".resumen-content{position:relative;z-index:2;}"
+        ".confeti-lluvia-capa{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;}"
+        ".confeti-pieza{position:absolute;top:-16px;border-radius:3px;opacity:0.92;animation:lluviaConfetiFuturista 3.2s linear infinite;}"
+        "@keyframes lluviaConfetiFuturista{0%{transform:translateY(-16px) rotate(0deg) translateX(0px);opacity:1;}50%{transform:translateY(95px) rotate(180deg) translateX(8px);opacity:0.95;}100%{transform:translateY(215px) rotate(360deg) translateX(-6px);opacity:0;}}"
+        ".resumen-titulo{color:#E9D5FF;font-size:1.08rem;font-weight:800;text-align:center;margin:0 0 4px 0;text-shadow:0 0 12px rgba(192,132,252,0.55);}"
+        ".resumen-sub{color:#CBD5E1;font-size:0.78rem;text-align:center;margin-bottom:14px;}"
+        ".resumen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}"
+        ".resumen-box{background:rgba(8,14,38,0.85);border:1px solid rgba(192,132,252,0.45);border-radius:12px;padding:10px 8px;text-align:center;}"
+        ".resumen-box-label{display:block;font-size:0.7rem;color:#CBD5E1;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;}"
+        ".resumen-entregas-val{display:block;font-size:1.25rem;font-weight:800;color:#39FF14;text-shadow:0 0 10px rgba(57,255,20,0.65);}"
+        ".resumen-fallidas-val{display:block;font-size:1.25rem;font-weight:800;color:#FB7185;text-shadow:0 0 10px rgba(251,113,133,0.45);}"
+        ".resumen-tiempo-val{display:block;font-size:1.1rem;font-weight:800;color:#E9D5FF;text-shadow:0 0 10px rgba(192,132,252,0.45);}"
+        "</style>",
+        unsafe_allow_html=True,
+    )
+
     st.markdown('<div class="sec4-wrap">', unsafe_allow_html=True)
     st.markdown('<div class="sec4-btn-finalizar">', unsafe_allow_html=True)
     if st.button(
@@ -966,6 +989,7 @@ if st.session_state.paradas:
         )
 
         st.markdown(
+            '<div class="modal-overlay-futurista">'
             '<div class="resumen-futurista-card">'
             f'<div class="confeti-lluvia-capa">{piezas_html}</div>'
             '<div class="resumen-content">'
@@ -986,6 +1010,7 @@ if st.session_state.paradas:
             "</div>"
             "</div>"
             f'<div style="text-align:center;color:#CBD5E1;font-size:0.78rem;">Total paradas: <b style="color:#E9D5FF;">{len(st.session_state.paradas)}</b>{distancia_texto}</div>'
+            "</div>"
             "</div>"
             "</div>",
             unsafe_allow_html=True,
@@ -1017,6 +1042,11 @@ if st.session_state.paradas:
             })
             # Aquí podemos conectar luego la persistencia externa (JSON/CSV o nube)
             # para que quede guardada entre sesiones/días.
+            st.success(
+                f"Ruta guardada en sesión: {nombre_ruta}. (Listo para conectar el guardado persistente en el siguiente paso)."
+            )
+
+    st.markdown("</div>", unsafe_allow_html=True)
             st.success(
                 f"Ruta guardada en sesión: {nombre_ruta}. (Listo para conectar el guardado persistente en el siguiente paso)."
             )
