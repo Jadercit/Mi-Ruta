@@ -13,7 +13,7 @@ from streamlit_js_eval import get_geolocation
 # ==============================================================================
 # SECCIÓN 1: IMAGEN VISUAL (ESTILOS FUTURISTAS, ENCABEZADO Y PUNTO DE PARTIDA)
 # ==============================================================================
-st.markdown(
+_ESTILOS_SEC1 = (
     "<style>"
     ".stApp{background-color:#070B1E!important;background-image:radial-gradient(circle at 18% 14%,rgba(37,99,235,0.22) 0%,transparent 48%),radial-gradient(circle at 82% 22%,rgba(168,85,247,0.20) 0%,transparent 46%),radial-gradient(circle at 50% 90%,rgba(99,102,241,0.14) 0%,transparent 50%);color:#F8FAFC!important;}"
     ".block-container{padding-top:0.65rem!important;padding-bottom:1.5rem!important;padding-left:0.9rem!important;padding-right:0.9rem!important;max-width:520px;}"
@@ -70,7 +70,7 @@ st.markdown(
     'button[kind="primary"] *,button[kind="primary"] p{background:transparent!important;}'
     '[data-testid="stFormSubmitButton"] button,[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p,[data-testid="stFormSubmitButton"] button span{background:linear-gradient(90deg,#1D4ED8 0%,#7E22CE 55%,#A855F7 100%)!important;color:#FFFFFF!important;font-weight:800!important;letter-spacing:0.3px!important;text-shadow:0 0 10px rgba(233,213,255,0.45)!important;border:none!important;}'
     '[data-testid="stFormSubmitButton"] button *,[data-testid="stFormSubmitButton"] button p,[data-testid="stFormSubmitButton"] button span{background:transparent!important;}'
-    f'.btn-ir-futurista a::before{{content:"";display:inline-block;width:22px;height:15px;margin-right:5px;vertical-align:middle;background-image:url("{CARRO_FUTURISTA_DATA_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;}}'
+    '.btn-ir-futurista a::before{content:"";display:inline-block;width:22px;height:15px;margin-right:5px;vertical-align:middle;background-image:url("__CARRO_URI__");background-size:contain;background-repeat:no-repeat;background-position:center;}'
     "div[data-testid='stElementContainer']:has(.btn-ok-verde) + div[data-testid='stElementContainer'] button,div[data-testid='stElementContainer']:has(.btn-ok-verde) + div[data-testid='stElementContainer'] button *,div[data-testid='stElementContainer']:has(.btn-ok-verde) + div[data-testid='stElementContainer'] button p{color:#34D399!important;}"
     "div[data-testid='stElementContainer']:has(.btn-fail-rojo) + div[data-testid='stElementContainer'] button,div[data-testid='stElementContainer']:has(.btn-fail-rojo) + div[data-testid='stElementContainer'] button *,div[data-testid='stElementContainer']:has(.btn-fail-rojo) + div[data-testid='stElementContainer'] button p{color:#FB7185!important;}"
     ".obs-line{display:inline-flex;align-items:center;gap:6px;color:#E2E8F0;font-size:0.85rem;margin-top:2px;margin-bottom:6px;}"
@@ -97,9 +97,10 @@ st.markdown(
     ".resumen-entregas-val{display:block;font-size:1.25rem;font-weight:800;color:#39FF14;text-shadow:0 0 10px rgba(57,255,20,0.65);}"
     ".resumen-fallidas-val{display:block;font-size:1.25rem;font-weight:800;color:#FB7185;text-shadow:0 0 10px rgba(251,113,133,0.45);}"
     ".resumen-tiempo-val{display:block;font-size:1.1rem;font-weight:800;color:#E9D5FF;text-shadow:0 0 10px rgba(192,132,252,0.45);}"
-    "</style>",
-    unsafe_allow_html=True,
-)
+    "</style>"
+).replace("__CARRO_URI__", CARRO_FUTURISTA_DATA_URI)
+
+st.markdown(_ESTILOS_SEC1, unsafe_allow_html=True)
 
 total = len(st.session_state.paradas)
 completadas = sum(1 for p in st.session_state.paradas if p["entregado"])
