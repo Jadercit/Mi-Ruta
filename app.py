@@ -1107,7 +1107,7 @@ if st.session_state.paradas:
 
 
 # ==============================================================================
-# SECCIÓN 5: TRES LÍNEAS SIN FONDO EN EL ENCABEZADO SUPERIOR Y RUTAS GUARDADAS
+# SECCIÓN 5: TRES LÍNEAS SIN FONDO EN HEADER Y CAJÓN SUPERPUESTO DE RUTAS
 # ==============================================================================
 if "nombre_usuario_app" not in st.session_state:
     st.session_state.nombre_usuario_app = "Conductor"
@@ -1120,7 +1120,7 @@ if "nombre_ruta_actual" not in st.session_state:
 if "buscar_ruta_guardada" not in st.session_state:
     st.session_state.buscar_ruta_guardada = ""
 
-ICONO_TRES_LINEAS_LIMPIAS_SVG = (
+ICONO_TRES_LINEAS_HEADER_SVG = (
     '<svg width="22" height="18" viewBox="0 0 24 18" fill="none" '
     'xmlns="http://www.w3.org/2000/svg">'
     '<line x1="2" y1="3" x2="22" y2="3" stroke="#E9D5FF" stroke-width="2.4" stroke-linecap="round"/>'
@@ -1129,32 +1129,35 @@ ICONO_TRES_LINEAS_LIMPIAS_SVG = (
     '</svg>'
 )
 
-ICONO_TRES_LINEAS_LIMPIAS_URI = (
+ICONO_TRES_LINEAS_HEADER_URI = (
     "data:image/svg+xml;base64,"
-    + base64.b64encode(ICONO_TRES_LINEAS_LIMPIAS_SVG.encode("utf-8")).decode("utf-8")
+    + base64.b64encode(ICONO_TRES_LINEAS_HEADER_SVG.encode("utf-8")).decode("utf-8")
 )
 
 st.markdown(
     "<style>"
-    ".brand-header{padding-left:46px!important;position:relative!important;}"
-    ".sec5-header-trigger{position:fixed;top:24px;left:22px;z-index:9995;}"
-    ".sec5-header-trigger .stButton > button,"
-    ".sec5-header-trigger .stButton > button:hover,"
-    ".sec5-header-trigger .stButton > button:focus,"
-    ".sec5-header-trigger .stButton > button:active{"
-    "width:28px!important;height:24px!important;min-height:24px!important;"
+    ".brand-header{padding-left:44px!important;position:relative!important;}"
+    ".sec5-header-btn{position:fixed!important;top:22px!important;left:20px!important;z-index:10010!important;width:28px!important;height:24px!important;}"
+    ".sec5-header-btn .stButton,"
+    ".sec5-header-btn .stButton > button,"
+    ".sec5-header-btn .stButton > button:hover,"
+    ".sec5-header-btn .stButton > button:focus,"
+    ".sec5-header-btn .stButton > button:active{"
+    "width:28px!important;height:24px!important;min-width:28px!important;min-height:24px!important;"
     "padding:0!important;margin:0!important;"
     "background:transparent!important;background-color:transparent!important;background-image:none!important;"
     "border:none!important;outline:none!important;box-shadow:none!important;border-radius:0!important;}"
-    ".sec5-header-trigger .stButton > button p{font-size:0!important;color:transparent!important;margin:0!important;}"
-    f'.sec5-header-trigger .stButton > button p::before{{content:"";display:inline-block;width:22px;height:18px;background-image:url("{ICONO_TRES_LINEAS_LIMPIAS_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;filter:drop-shadow(0 0 6px rgba(192,132,252,0.5));}}'
-    ".sec5-drawer{background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:16px 14px;margin-top:10px;margin-bottom:14px;box-shadow:0 0 24px rgba(168,85,247,0.34),0 0 14px rgba(37,99,235,0.22);}"
-    ".sec5-user-banner{background:rgba(8,14,38,0.88);border:1px solid rgba(192,132,252,0.5);border-radius:14px;padding:10px 12px;margin-bottom:12px;}"
-    ".sec5-user-title{color:#E9D5FF;font-size:0.95rem;font-weight:800;letter-spacing:0.4px;}"
+    ".sec5-header-btn .stButton > button *{"
+    "font-size:0!important;line-height:0!important;color:transparent!important;}"
+    f'.sec5-header-btn .stButton > button p::before{{content:"";display:inline-block;width:22px;height:18px;background-image:url("{ICONO_TRES_LINEAS_HEADER_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;filter:drop-shadow(0 0 6px rgba(192,132,252,0.55));}}'
+    ".sec5-overlay-backdrop{position:fixed;inset:0;background:rgba(4,7,18,0.62);z-index:10000;pointer-events:none;}"
+    ".sec5-drawer-container{position:relative;z-index:10005;background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:16px 14px;margin-top:8px;margin-bottom:14px;box-shadow:0 0 28px rgba(168,85,247,0.42),0 0 16px rgba(37,99,235,0.28);}"
+    ".sec5-user-banner{background:rgba(8,14,38,0.9);border:1px solid rgba(192,132,252,0.52);border-radius:14px;padding:10px 12px;margin-bottom:12px;}"
+    ".sec5-user-title{color:#E9D5FF;font-size:0.96rem;font-weight:800;letter-spacing:0.4px;}"
     ".sec5-user-sub{color:#94A3D3;font-size:0.74rem;margin-top:2px;}"
     ".sec5-section-lbl{color:#E9D5FF;font-size:0.82rem;font-weight:800;letter-spacing:0.6px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;margin-top:6px;}"
     ".sec5-fecha-tag{color:#60A5FA;font-size:0.75rem;font-weight:700;}"
-    ".sec5-ruta-card{background:rgba(8,14,38,0.86);border:1px solid rgba(192,132,252,0.42);border-radius:14px;padding:10px 12px;margin-top:8px;}"
+    ".sec5-ruta-card{background:rgba(8,14,38,0.88);border:1px solid rgba(192,132,252,0.42);border-radius:14px;padding:10px 12px;margin-top:8px;}"
     ".sec5-ruta-nombre{color:#FFFFFF;font-size:0.88rem;font-weight:800;}"
     ".sec5-ruta-meta{color:#CBD5E1;font-size:0.75rem;margin-top:2px;margin-bottom:6px;}"
     "</style>",
@@ -1163,9 +1166,9 @@ st.markdown(
 
 fecha_hoy_app = datetime.datetime.now().strftime("%Y-%m-%d")
 
-# Solo las tres líneas sin fondo ubicadas a la izquierda dentro del encabezado
-st.markdown('<div class="sec5-header-trigger">', unsafe_allow_html=True)
-if st.button("menu_lineas_header", key="btn_tres_lineas_encabezado_sec5"):
+# Tres líneas limpias sin fondo ubicadas a la izquierda dentro del encabezado
+st.markdown('<div class="sec5-header-btn">', unsafe_allow_html=True)
+if st.button(" ", key="btn_tres_lineas_encabezado_sec5"):
     st.session_state.menu_rutas_abierto = not st.session_state.menu_rutas_abierto
     st.rerun()
 st.markdown("</div>", unsafe_allow_html=True)
@@ -1181,7 +1184,7 @@ if st.session_state.rutas_guardadas:
             ultima_ruta["nombre"] = nombre_limpio
             ultima_ruta["nombre_personalizado_aplicado"] = True
 
-# Panel desplegable de rutas guardadas
+# Panel superpuesto de usuario y rutas guardadas
 if st.session_state.menu_rutas_abierto:
     usuario_actual = (
         st.session_state.nombre_usuario_app.strip() or "Usuario"
@@ -1193,7 +1196,8 @@ if st.session_state.menu_rutas_abierto:
         else "Listo para vincular a correo de usuario"
     )
 
-    st.markdown('<div class="sec5-drawer">', unsafe_allow_html=True)
+    st.markdown('<div class="sec5-overlay-backdrop"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec5-drawer-container">', unsafe_allow_html=True)
     st.markdown(
         f'<div class="sec5-user-banner">'
         f'<div class="sec5-user-title">{usuario_actual} · Rutas guardadas</div>'
