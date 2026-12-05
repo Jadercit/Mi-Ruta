@@ -274,6 +274,23 @@ def optimizar_orden_osrm(inicio_lat_lon, paradas_pendientes: list):
         )
 
 
+def _seleccionar_sugerencia_dir(
+    input_key: str,
+    texto_elegido: str,
+    lat: float,
+    lon: float,
+    sug_oculta_key: str,
+):
+    """Callback seguro (antes de instanciar widgets) para pasar la opción elegida a la caja principal."""
+    st.session_state[input_key] = texto_elegido
+    st.session_state.coord_seleccionada_dir = {
+        "label": texto_elegido,
+        "lat": lat,
+        "lon": lon,
+    }
+    st.session_state[sug_oculta_key] = True
+
+
 if "paradas" not in st.session_state:
     st.session_state.paradas = []
 if "origen" not in st.session_state:
@@ -540,6 +557,13 @@ with st.container(border=True):
 form_ronda = st.session_state.id_parada_form
 ciudad_ref = "Colombia" if st.session_state.origen else "Bogotá, Colombia"
 dir_input_key = f"dir_parada_input_{form_ronda}"
+sug_oculta_key = f"sug_oculta_{form_ronda}"
+ultimo_dir_key = f"ultimo_dir_{form_ronda}"
+
+if sug_oculta_key not in st.session_state:
+    st.session_state[sug_oculta_key] = False
+if ultimo_dir_key not in st.session_state:
+    st.session_state[ultimo_dir_key] = ""
 
 st.markdown('<div class="caja-parada-shell">', unsafe_allow_html=True)
 
@@ -556,25 +580,32 @@ with col_dir:
         key=dir_input_key,
     )
 
-    dir_limpia_actual = direccion.strip()
-    if len(dir_limpia_actual) >= 4:
-        sugerencias = buscar_opciones_direccion(dir_limpia_actual, ciudad_ref)
+    dir_actual = direccion.strip()
+    if dir_actual != st.session_state[ultimo_dir_key]:
+        st.session_state[ultimo_dir_key] = dir_actual
+        sel_actual = st.session_state.coord_seleccionada_dir
+        if not sel_actual or sel_actual.get("label") != dir_actual:
+            st.session_state[sug_oculta_key] = False
+
+    if len(dir_actual) >= 4 and not st.session_state[sug_oculta_key]:
+        sugerencias = buscar_opciones_direccion(dir_actual, ciudad_ref)
         for idx_op, op in enumerate(sugerencias):
             st.markdown(
                 '<div class="lista-sugerencias-item">', unsafe_allow_html=True
             )
-            if st.button(
+            st.button(
                 op["label"],
-                key=f"opc_dir_{form_ronda}_{idx_op}_{dir_limpia_actual}",
+                key=f"opc_dir_{form_ronda}_{idx_op}_{dir_actual}",
                 use_container_width=True,
-            ):
-                st.session_state[dir_input_key] = op["label"]
-                st.session_state.coord_seleccionada_dir = {
-                    "label": op["label"],
-                    "lat": op["lat"],
-                    "lon": op["lon"],
-                }
-                st.rerun()
+                on_click=_seleccionar_sugerencia_dir,
+                args=(
+                    dir_input_key,
+                    op["label"],
+                    op["lat"],
+                    op["lon"],
+                    sug_oculta_key,
+                ),
+            )
             st.markdown("</div>", unsafe_allow_html=True)
 
 with col_nota:
