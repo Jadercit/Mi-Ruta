@@ -286,6 +286,8 @@ if "scroll_target_idx" not in st.session_state:
     st.session_state.scroll_target_idx = None
 if "opciones_dir" not in st.session_state:
     st.session_state.opciones_dir = []
+if "coord_seleccionada_dir" not in st.session_state:
+    st.session_state.coord_seleccionada_dir = None
 
 
 # ==============================================================================
@@ -309,15 +311,13 @@ st.markdown(
     ".metric-item{display:inline-flex;align-items:center;gap:6px;}"
     ".metrics-bar span b{color:#E9D5FF;}"
     ".caja-parada-shell{background:linear-gradient(180deg,#080E26 0%,#111B42 55%,#211247 100%);border:1.5px solid #A855F7;border-radius:18px;padding:14px;margin-top:6px;margin-bottom:10px;box-shadow:0 0 20px rgba(168,85,247,0.22);}"
-    ".caja-parada-shell .stTextInput input{background-color:#0B1230!important;background:#0B1230!important;color:#F8FAFC!important;border:1.5px solid #3B82F6!important;border-radius:12px!important;min-height:42px!important;}"
-    ".caja-parada-shell .stTextInput input:focus{border-color:#D8B4FE!important;box-shadow:0 0 0 2px rgba(168,85,247,0.38)!important;}"
+    ".caja-parada-shell .stTextInput input{background-color:#070E24!important;background:#070E24!important;color:#F8FAFC!important;border:1.5px solid #A855F7!important;border-radius:14px!important;min-height:42px!important;}"
+    ".caja-parada-shell .stTextInput input:focus{border-color:#E9D5FF!important;box-shadow:0 0 0 2px rgba(168,85,247,0.42)!important;}"
     ".caja-parada-shell .stTextInput input::placeholder{color:#94A3D3!important;opacity:1!important;}"
-    ".sugerencias-box{background:rgba(11,18,48,0.95);border:1.5px solid #A855F7;border-radius:12px;padding:8px 10px;margin-top:6px;box-shadow:0 0 14px rgba(168,85,247,0.22);}"
-    ".sugerencias-title{color:#E9D5FF;font-size:0.72rem;font-weight:700;margin-bottom:4px;}"
-    ".caja-parada-shell .stSelectbox div[data-baseweb='select'] > div,.caja-parada-shell .stSelectbox div[data-baseweb='select'] > div > div{background-color:#080E26!important;background:#080E26!important;color:#F8FAFC!important;border-radius:10px!important;min-height:38px!important;}"
-    ".caja-parada-shell .stSelectbox div[data-baseweb='select'] > div{border:1.5px solid #818CF8!important;}"
-    ".caja-parada-shell .stSelectbox div[data-baseweb='select'] > div > div{border:none!important;min-height:unset!important;}"
-    ".caja-parada-shell .stSelectbox span,.caja-parada-shell .stSelectbox div[data-baseweb='select'] svg{color:#F3E8FF!important;fill:#C084FC!important;}"
+    ".lista-sugerencias-item{margin-top:5px;}"
+    ".lista-sugerencias-item .stButton > button{background:linear-gradient(135deg,#070D24 0%,#121B46 100%)!important;color:#F8FAFC!important;border:1.5px solid #A855F7!important;border-radius:14px!important;min-height:42px!important;height:auto!important;padding:8px 12px!important;justify-content:flex-start!important;text-align:left!important;}"
+    ".lista-sugerencias-item .stButton > button:hover,.lista-sugerencias-item .stButton > button:focus{background:linear-gradient(90deg,#2E1065 0%,#4C1D95 55%,#5B21B6 100%)!important;border-color:#E9D5FF!important;box-shadow:0 0 14px rgba(168,85,247,0.45)!important;}"
+    ".lista-sugerencias-item .stButton > button p{white-space:normal!important;text-align:left!important;font-size:0.84rem!important;font-weight:700!important;color:#FFFFFF!important;}"
     ".caja-parada-shell .stRadio > div[role='radiogroup']{background:linear-gradient(135deg,#0B1230 0%,#161F4D 60%,#23134B 100%)!important;border:1.5px solid #7E22CE!important;border-radius:12px!important;padding:8px 12px!important;gap:14px!important;}"
     ".caja-parada-shell .stRadio label,.caja-parada-shell .stRadio label *,.caja-parada-shell .stRadio label p,.caja-parada-shell .stRadio label span{background:transparent!important;background-color:transparent!important;color:#F3E8FF!important;}"
     'div[data-baseweb="popover"] > div,div[data-baseweb="popover"] ul,div[role="listbox"]{background-color:#0B1230!important;background:#0B1230!important;border:1.5px solid #A855F7!important;border-radius:12px!important;}'
@@ -539,6 +539,7 @@ with st.container(border=True):
 # ==============================================================================
 form_ronda = st.session_state.id_parada_form
 ciudad_ref = "Colombia" if st.session_state.origen else "Bogotá, Colombia"
+dir_input_key = f"dir_parada_input_{form_ronda}"
 
 st.markdown('<div class="caja-parada-shell">', unsafe_allow_html=True)
 
@@ -552,30 +553,29 @@ with col_dir:
         "Dirección",
         placeholder="Agregar parada",
         label_visibility="collapsed",
-        key=f"dir_parada_input_{form_ronda}",
+        key=dir_input_key,
     )
 
-    opcion_elegida = None
     dir_limpia_actual = direccion.strip()
     if len(dir_limpia_actual) >= 4:
         sugerencias = buscar_opciones_direccion(dir_limpia_actual, ciudad_ref)
-        if sugerencias:
+        for idx_op, op in enumerate(sugerencias):
             st.markdown(
-                '<div class="sugerencias-box"><div class="sugerencias-title">Posibles direcciones</div>',
-                unsafe_allow_html=True,
+                '<div class="lista-sugerencias-item">', unsafe_allow_html=True
             )
-            etiquetas = [op["label"] for op in sugerencias]
-            seleccion = st.selectbox(
-                "Posibles direcciones",
-                etiquetas,
-                label_visibility="collapsed",
-                key=f"select_opc_{form_ronda}_{len(dir_limpia_actual)}",
-            )
+            if st.button(
+                op["label"],
+                key=f"opc_dir_{form_ronda}_{idx_op}_{dir_limpia_actual}",
+                use_container_width=True,
+            ):
+                st.session_state[dir_input_key] = op["label"]
+                st.session_state.coord_seleccionada_dir = {
+                    "label": op["label"],
+                    "lat": op["lat"],
+                    "lon": op["lon"],
+                }
+                st.rerun()
             st.markdown("</div>", unsafe_allow_html=True)
-            opcion_elegida = next(
-                (op for op in sugerencias if op["label"] == seleccion),
-                None,
-            )
 
 with col_nota:
     st.markdown(
@@ -607,6 +607,7 @@ with col_limpiar_caja:
 
 if limpiar_caja:
     st.session_state.opciones_dir = []
+    st.session_state.coord_seleccionada_dir = None
     st.session_state.id_parada_form += 1
     st.session_state.enfocar_proxima_parada = True
     st.rerun()
@@ -619,9 +620,10 @@ agregar = st.button(
 )
 
 if agregar and direccion.strip():
-    if opcion_elegida is not None:
-        lat, lon = opcion_elegida["lat"], opcion_elegida["lon"]
-        dir_guardada = opcion_elegida["label"]
+    sel_coord = st.session_state.coord_seleccionada_dir
+    if sel_coord is not None and sel_coord.get("label") == direccion.strip():
+        lat, lon = sel_coord["lat"], sel_coord["lon"]
+        dir_guardada = sel_coord["label"]
     else:
         with st.spinner("Localizando coordenada..."):
             lat, lon = geocodificar_direccion(direccion, ciudad_ref)
@@ -638,6 +640,7 @@ if agregar and direccion.strip():
             "fallido": False,
         })
         st.session_state.opciones_dir = []
+        st.session_state.coord_seleccionada_dir = None
         st.session_state.id_parada_form += 1
         st.session_state.enfocar_proxima_parada = True
         st.rerun()
@@ -847,4 +850,3 @@ if st.session_state.scroll_target_idx is not None:
         f"</script>",
         unsafe_allow_html=True,
     )
-
