@@ -1107,7 +1107,7 @@ if st.session_state.paradas:
 
 
 # ==============================================================================
-# SECCIÓN 5: TRES LÍNEAS SIN FONDO EN HEADER Y CAJÓN SUPERPUESTO DE RUTAS
+# SECCIÓN 5: TRES LÍNEAS SIN FONDO EN HEADER Y PANTALLA SUPERPUESTA DE RUTAS
 # ==============================================================================
 if "nombre_usuario_app" not in st.session_state:
     st.session_state.nombre_usuario_app = "Conductor"
@@ -1121,11 +1121,11 @@ if "buscar_ruta_guardada" not in st.session_state:
     st.session_state.buscar_ruta_guardada = ""
 
 ICONO_TRES_LINEAS_HEADER_SVG = (
-    '<svg width="22" height="18" viewBox="0 0 24 18" fill="none" '
+    '<svg width="24" height="18" viewBox="0 0 24 18" fill="none" '
     'xmlns="http://www.w3.org/2000/svg">'
-    '<line x1="2" y1="3" x2="22" y2="3" stroke="#E9D5FF" stroke-width="2.4" stroke-linecap="round"/>'
-    '<line x1="2" y1="9" x2="22" y2="9" stroke="#C084FC" stroke-width="2.4" stroke-linecap="round"/>'
-    '<line x1="2" y1="15" x2="15" y2="15" stroke="#60A5FA" stroke-width="2.4" stroke-linecap="round"/>'
+    '<line x1="1.5" y1="3" x2="22.5" y2="3" stroke="#E9D5FF" stroke-width="2.5" stroke-linecap="round"/>'
+    '<line x1="1.5" y1="9" x2="22.5" y2="9" stroke="#C084FC" stroke-width="2.5" stroke-linecap="round"/>'
+    '<line x1="1.5" y1="15" x2="15.5" y2="15" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>'
     '</svg>'
 )
 
@@ -1136,22 +1136,23 @@ ICONO_TRES_LINEAS_HEADER_URI = (
 
 st.markdown(
     "<style>"
-    ".brand-header{padding-left:44px!important;position:relative!important;}"
-    ".sec5-header-btn{position:fixed!important;top:22px!important;left:20px!important;z-index:10010!important;width:28px!important;height:24px!important;}"
+    ".brand-header{padding-left:46px!important;position:relative!important;}"
+    ".sec5-header-btn{position:fixed!important;top:24px!important;left:22px!important;z-index:10020!important;width:30px!important;height:24px!important;}"
+    ".sec5-header-btn > div,"
     ".sec5-header-btn .stButton,"
     ".sec5-header-btn .stButton > button,"
     ".sec5-header-btn .stButton > button:hover,"
     ".sec5-header-btn .stButton > button:focus,"
     ".sec5-header-btn .stButton > button:active{"
-    "width:28px!important;height:24px!important;min-width:28px!important;min-height:24px!important;"
+    "width:30px!important;height:24px!important;min-width:30px!important;min-height:24px!important;"
     "padding:0!important;margin:0!important;"
     "background:transparent!important;background-color:transparent!important;background-image:none!important;"
-    "border:none!important;outline:none!important;box-shadow:none!important;border-radius:0!important;}"
+    "border:none!important;border-color:transparent!important;outline:none!important;box-shadow:none!important;border-radius:0!important;}"
     ".sec5-header-btn .stButton > button *{"
-    "font-size:0!important;line-height:0!important;color:transparent!important;}"
-    f'.sec5-header-btn .stButton > button p::before{{content:"";display:inline-block;width:22px;height:18px;background-image:url("{ICONO_TRES_LINEAS_HEADER_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;filter:drop-shadow(0 0 6px rgba(192,132,252,0.55));}}'
-    ".sec5-overlay-backdrop{position:fixed;inset:0;background:rgba(4,7,18,0.62);z-index:10000;pointer-events:none;}"
-    ".sec5-drawer-container{position:relative;z-index:10005;background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:16px 14px;margin-top:8px;margin-bottom:14px;box-shadow:0 0 28px rgba(168,85,247,0.42),0 0 16px rgba(37,99,235,0.28);}"
+    "font-size:0!important;line-height:0!important;color:transparent!important;background:transparent!important;border:none!important;box-shadow:none!important;}"
+    f'.sec5-header-btn .stButton > button p::before{{content:"";display:inline-block;width:24px;height:18px;background-image:url("{ICONO_TRES_LINEAS_HEADER_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;filter:drop-shadow(0 0 7px rgba(192,132,252,0.65));}}'
+    ".sec5-overlay-backdrop{position:fixed!important;inset:0!important;background:rgba(4,7,18,0.72)!important;z-index:10005!important;pointer-events:none!important;}"
+    ".sec5-drawer-container{position:fixed!important;top:68px!important;left:16px!important;right:16px!important;max-height:78vh!important;overflow-y:auto!important;z-index:10015!important;background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%)!important;border:1.5px solid #C084FC!important;border-radius:18px!important;padding:16px 14px!important;box-shadow:0 0 32px rgba(168,85,247,0.48),0 0 18px rgba(37,99,235,0.32)!important;}"
     ".sec5-user-banner{background:rgba(8,14,38,0.9);border:1px solid rgba(192,132,252,0.52);border-radius:14px;padding:10px 12px;margin-bottom:12px;}"
     ".sec5-user-title{color:#E9D5FF;font-size:0.96rem;font-weight:800;letter-spacing:0.4px;}"
     ".sec5-user-sub{color:#94A3D3;font-size:0.74rem;margin-top:2px;}"
@@ -1184,7 +1185,7 @@ if st.session_state.rutas_guardadas:
             ultima_ruta["nombre"] = nombre_limpio
             ultima_ruta["nombre_personalizado_aplicado"] = True
 
-# Panel superpuesto de usuario y rutas guardadas
+# Pantalla superpuesta de usuario y rutas guardadas encima de la aplicación
 if st.session_state.menu_rutas_abierto:
     usuario_actual = (
         st.session_state.nombre_usuario_app.strip() or "Usuario"
