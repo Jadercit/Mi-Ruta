@@ -66,19 +66,43 @@ def limpiar_direccion_co(dir_texto: str) -> str:
 
 @st.cache_data(show_spinner=False, ttl=3600)
 def geocodificar_direccion(direccion: str, ciudad: str):
-    """Busca coordenadas usando Nominatim con respaldo de dirección normalizada."""
+    """Busca coordenadas gratis usando Photon y Nominatim con respaldo por cruce vial."""
+    limpia = limpiar_direccion_co(direccion)
+    consulta = f"{limpia}, {ciudad.strip()}"
+
+    try:
+        resp = requests.get(
+            "https://photon.komoot.io/api/",
+            params={"q": consulta, "lat": 4.6533, "lon": -74.0836, "limit": 1},
+            timeout=8,
+        ).json()
+        features = resp.get("features", [])
+        if features:
+            lon, lat = features[0]["geometry"]["coordinates"]
+            return lat, lon
+    except Exception:
+        pass
+
     geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v14", timeout=10)
+    cruce = re.sub(
+        r"^(Calle|Carrera|Avenida|Diagonal|Transversal)\s+(\d+[A-Za-z]?)\s+(\d+[A-Za-z]?)(?:-\d+)?",
+        lambda m: f"{m.group(1)} {m.group(2)} & {'Carrera' if m.group(1).lower() in ['calle', 'diagonal'] else 'Calle'} {m.group(3)}",
+        limpia,
+        flags=re.IGNORECASE,
+    )
+
     candidatas = [
         f"{direccion.strip()}, {ciudad.strip()}",
-        f"{limpiar_direccion_co(direccion)}, {ciudad.strip()}",
+        consulta,
+        f"{cruce}, {ciudad.strip()}",
     ]
     vistas = set()
-    for consulta in candidatas:
-        if consulta in vistas:
+    for q in candidatas:
+        if q in vistas:
             continue
-        vistas.add(consulta)
+        vistas.add(q)
         try:
-            ubicacion = geolocator.geocode(consulta)
+            ubicacion = geolocator.geocode(q)
             if ubicacion:
                 return ubicacion.latitude, ubicacion.longitude
         except Exception:
