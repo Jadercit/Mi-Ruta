@@ -132,6 +132,15 @@ if "opciones_dir" not in st.session_state:
 if "ultimo_texto_dir" not in st.session_state:
     st.session_state.ultimo_texto_dir = ""
 
+if "id_parada_form" not in st.session_state:
+    st.session_state.id_parada_form = 0
+if "opciones_dir" not in st.session_state:
+    st.session_state.opciones_dir = []
+if "ultimo_texto_dir" not in st.session_state:
+    st.session_state.ultimo_texto_dir = ""
+if "origen" not in st.session_state:
+    st.session_state.origen = None
+
 form_ronda = st.session_state.id_parada_form
 
 col_dir, col_nota = st.columns([1.35, 1])
