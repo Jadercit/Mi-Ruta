@@ -903,16 +903,49 @@ if st.session_state.scroll_target_idx is not None:
 
 
 # ==============================================================================
-# SECCIÓN 4: FINALIZAR RUTA, MODAL SUPERPUESTO Y GUARDAR RUTA
+# SECCIÓN 4: FINALIZAR RUTA, MODAL SUPERPUESTO Y GUARDAR Y CERRAR
 # ==============================================================================
+ICONO_FINALIZAR_SVG = (
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" '
+    'xmlns="http://www.w3.org/2000/svg">'
+    '<path d="M5 3V21" stroke="#E9D5FF" stroke-width="2.2" stroke-linecap="round"/>'
+    '<path d="M5 4H18L15.2 9L18 14H5" fill="#A855F7" fill-opacity="0.32" '
+    'stroke="#E9D5FF" stroke-width="1.9" stroke-linejoin="round"/>'
+    '<circle cx="11.5" cy="9" r="1.5" fill="#39FF14"/>'
+    '</svg>'
+)
+
+ICONO_GUARDAR_CERRAR_SVG = (
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" '
+    'xmlns="http://www.w3.org/2000/svg">'
+    '<path d="M5 4H16.5L20 7.5V19C20 20.1 19.1 21 18 21H6C4.9 21 4 20.1 4 19V5'
+    'C4 4.45 4.45 4 5 4Z" fill="#0B1230" stroke="#C084FC" stroke-width="1.9" '
+    'stroke-linejoin="round"/>'
+    '<path d="M8 4V9H15V4" stroke="#60A5FA" stroke-width="1.8" stroke-linejoin="round"/>'
+    '<path d="M8.5 15.5L11 18L15.8 13.2" stroke="#39FF14" stroke-width="2.1" '
+    'stroke-linecap="round" stroke-linejoin="round"/>'
+    '</svg>'
+)
+
+ICONO_FINALIZAR_DATA_URI = (
+    "data:image/svg+xml;base64,"
+    + base64.b64encode(ICONO_FINALIZAR_SVG.encode("utf-8")).decode("utf-8")
+)
+
+ICONO_GUARDAR_CERRAR_DATA_URI = (
+    "data:image/svg+xml;base64,"
+    + base64.b64encode(ICONO_GUARDAR_CERRAR_SVG.encode("utf-8")).decode("utf-8")
+)
+
 if st.session_state.paradas:
     st.markdown(
         "<style>"
         ".sec4-wrap{margin-top:12px;}"
         ".sec4-btn-finalizar .stButton > button{background:linear-gradient(90deg,#1D4ED8 0%,#7E22CE 55%,#C084FC 100%)!important;color:#FFFFFF!important;border:1.5px solid #E9D5FF!important;border-radius:14px!important;height:48px!important;min-height:48px!important;box-shadow:0 0 20px rgba(168,85,247,0.42),0 0 12px rgba(37,99,235,0.35)!important;}"
         ".sec4-btn-finalizar .stButton > button p{font-size:0.95rem!important;font-weight:800!important;letter-spacing:0.6px!important;color:#FFFFFF!important;text-shadow:0 0 10px rgba(233,213,255,0.45)!important;}"
+        f'.sec4-btn-finalizar .stButton > button p::before{{content:"";display:inline-block;width:18px;height:18px;margin-right:7px;vertical-align:-3px;background-image:url("{ICONO_FINALIZAR_DATA_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;}}'
         ".modal-overlay-futurista{position:fixed;inset:0;z-index:99999;background:rgba(4,7,18,0.72);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;}"
-        ".resumen-futurista-card{position:relative;overflow:hidden;width:100%;max-width:440px;background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:18px 16px;box-shadow:0 0 28px rgba(168,85,247,0.45),0 0 16px rgba(37,99,235,0.28);}"
+        ".resumen-futurista-card{position:relative;overflow:hidden;width:100%;max-width:440px;background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:18px 16px;margin-top:12px;box-shadow:0 0 28px rgba(168,85,247,0.45),0 0 16px rgba(37,99,235,0.28);}"
         ".resumen-content{position:relative;z-index:2;}"
         ".confeti-lluvia-capa{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;}"
         ".confeti-pieza{position:absolute;top:-16px;border-radius:3px;opacity:0.92;animation:lluviaConfetiFuturista 3.2s linear infinite;}"
@@ -925,6 +958,9 @@ if st.session_state.paradas:
         ".resumen-entregas-val{display:block;font-size:1.25rem;font-weight:800;color:#39FF14;text-shadow:0 0 10px rgba(57,255,20,0.65);}"
         ".resumen-fallidas-val{display:block;font-size:1.25rem;font-weight:800;color:#FB7185;text-shadow:0 0 10px rgba(251,113,133,0.45);}"
         ".resumen-tiempo-val{display:block;font-size:1.1rem;font-weight:800;color:#E9D5FF;text-shadow:0 0 10px rgba(192,132,252,0.45);}"
+        ".sec4-btn-guardar-cerrar .stButton > button{background:linear-gradient(135deg,#09102B 0%,#162354 55%,#2B145C 100%)!important;color:#FFFFFF!important;border:1.5px solid #C084FC!important;border-radius:14px!important;height:46px!important;min-height:46px!important;margin-top:8px!important;box-shadow:0 0 18px rgba(168,85,247,0.32)!important;}"
+        ".sec4-btn-guardar-cerrar .stButton > button p{font-size:0.9rem!important;font-weight:800!important;letter-spacing:0.4px!important;color:#FFFFFF!important;}"
+        f'.sec4-btn-guardar-cerrar .stButton > button p::before{{content:"";display:inline-block;width:18px;height:18px;margin-right:7px;vertical-align:-3px;background-image:url("{ICONO_GUARDAR_CERRAR_DATA_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;}}'
         "</style>",
         unsafe_allow_html=True,
     )
@@ -932,7 +968,7 @@ if st.session_state.paradas:
     st.markdown('<div class="sec4-wrap">', unsafe_allow_html=True)
     st.markdown('<div class="sec4-btn-finalizar">', unsafe_allow_html=True)
     if st.button(
-        "🏁 FINALIZAR RUTA",
+        "FINALIZAR RUTA",
         use_container_width=True,
         key="btn_finalizar_ruta_sec4",
     ):
@@ -1016,10 +1052,11 @@ if st.session_state.paradas:
             unsafe_allow_html=True,
         )
 
+        st.markdown('<div class="sec4-btn-guardar-cerrar">', unsafe_allow_html=True)
         if st.button(
-            "💾 Guardar ruta",
+            "Guardar y cerrar",
             use_container_width=True,
-            key="btn_guardar_ruta_sec4",
+            key="btn_guardar_cerrar_sec4",
         ):
             fecha_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
             nombre_ruta = (
@@ -1042,13 +1079,12 @@ if st.session_state.paradas:
             })
             # Aquí podemos conectar luego la persistencia externa (JSON/CSV o nube)
             # para que quede guardada entre sesiones/días.
-            st.success(
-                f"Ruta guardada en sesión: {nombre_ruta}. (Listo para conectar el guardado persistente en el siguiente paso)."
-            )
-
-    st.markdown("</div>", unsafe_allow_html=True)
-            st.success(
-                f"Ruta guardada en sesión: {nombre_ruta}. (Listo para conectar el guardado persistente en el siguiente paso)."
-            )
+            st.session_state.paradas = []
+            st.session_state.ruta_finalizada = False
+            st.session_state.coord_seleccionada_dir = None
+            st.session_state.id_parada_form += 1
+            st.toast(f"Ruta guardada: {nombre_ruta}", icon="✅")
+            st.rerun()
+        st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown("</div>", unsafe_allow_html=True)
