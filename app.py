@@ -802,18 +802,13 @@ else:
             waze_url = (
                 f"https://{waze_host}/ul?ll={p['lat']},{p['lon']}&navigate=yes"
             )
-            gmaps_url = (
-                f"https://www.google.com/maps/search/?api=1&query={p['lat']},{p['lon']}"
-            )
-            c_ir, c_gm, c_ok, c_fail, c_del = st.columns([1.0, 0.85, 0.9, 1.05, 0.85])
+            c_ir, c_ok, c_fail, c_del = st.columns([1.05, 0.9, 1.05, 0.85])
             with c_ir:
                 st.markdown(
                     '<div class="btn-ir-futurista">', unsafe_allow_html=True
                 )
                 st.link_button("Ir", waze_url, use_container_width=True)
                 st.markdown("</div>", unsafe_allow_html=True)
-            with c_gm:
-                st.link_button("Maps", gmaps_url, use_container_width=True)
             with c_ok:
                 texto_btn = "↩ Deshacer" if p["entregado"] else "✓ OK"
                 st.markdown('<div class="btn-ok-verde">', unsafe_allow_html=True)
