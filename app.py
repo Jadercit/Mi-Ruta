@@ -1107,7 +1107,7 @@ if st.session_state.paradas:
 
 
 # ==============================================================================
-# SECCIÓN 5: TRES LÍNEAS FLOTANTES, PERFIL DE USUARIO Y RUTAS GUARDADAS
+# SECCIÓN 5: TRES LÍNEAS SIN FONDO EN EL ENCABEZADO SUPERIOR Y RUTAS GUARDADAS
 # ==============================================================================
 if "nombre_usuario_app" not in st.session_state:
     st.session_state.nombre_usuario_app = "Conductor"
@@ -1120,28 +1120,35 @@ if "nombre_ruta_actual" not in st.session_state:
 if "buscar_ruta_guardada" not in st.session_state:
     st.session_state.buscar_ruta_guardada = ""
 
-ICONO_TRES_LINEAS_FLOTANTE_SVG = (
-    '<svg width="24" height="20" viewBox="0 0 24 20" fill="none" '
+ICONO_TRES_LINEAS_LIMPIAS_SVG = (
+    '<svg width="22" height="18" viewBox="0 0 24 18" fill="none" '
     'xmlns="http://www.w3.org/2000/svg">'
-    '<line x1="2" y1="3.5" x2="22" y2="3.5" stroke="#E9D5FF" stroke-width="2.5" stroke-linecap="round"/>'
-    '<line x1="2" y1="10" x2="22" y2="10" stroke="#C084FC" stroke-width="2.5" stroke-linecap="round"/>'
-    '<line x1="2" y1="16.5" x2="16" y2="16.5" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>'
+    '<line x1="2" y1="3" x2="22" y2="3" stroke="#E9D5FF" stroke-width="2.4" stroke-linecap="round"/>'
+    '<line x1="2" y1="9" x2="22" y2="9" stroke="#C084FC" stroke-width="2.4" stroke-linecap="round"/>'
+    '<line x1="2" y1="15" x2="15" y2="15" stroke="#60A5FA" stroke-width="2.4" stroke-linecap="round"/>'
     '</svg>'
 )
 
-ICONO_TRES_LINEAS_FLOTANTE_URI = (
+ICONO_TRES_LINEAS_LIMPIAS_URI = (
     "data:image/svg+xml;base64,"
-    + base64.b64encode(ICONO_TRES_LINEAS_FLOTANTE_SVG.encode("utf-8")).decode("utf-8")
+    + base64.b64encode(ICONO_TRES_LINEAS_LIMPIAS_SVG.encode("utf-8")).decode("utf-8")
 )
 
 st.markdown(
     "<style>"
-    ".sec5-top-float{position:fixed;top:14px;left:14px;z-index:9990;}"
-    ".sec5-btn-lineas .stButton > button{width:34px!important;height:32px!important;min-height:32px!important;padding:0!important;background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;border-radius:6px!important;}"
-    ".sec5-btn-lineas .stButton > button:hover,.sec5-btn-lineas .stButton > button:focus,.sec5-btn-lineas .stButton > button:active{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:0 0 12px rgba(192,132,252,0.55)!important;}"
-    ".sec5-btn-lineas .stButton > button p{font-size:0!important;color:transparent!important;margin:0!important;}"
-    f'.sec5-btn-lineas .stButton > button p::before{{content:"";display:inline-block;width:24px;height:20px;background-image:url("{ICONO_TRES_LINEAS_FLOTANTE_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;filter:drop-shadow(0 0 6px rgba(168,85,247,0.45));}}'
-    ".sec5-drawer{background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:16px 14px;margin-top:14px;margin-bottom:14px;box-shadow:0 0 24px rgba(168,85,247,0.34),0 0 14px rgba(37,99,235,0.22);}"
+    ".brand-header{padding-left:46px!important;position:relative!important;}"
+    ".sec5-header-trigger{position:fixed;top:24px;left:22px;z-index:9995;}"
+    ".sec5-header-trigger .stButton > button,"
+    ".sec5-header-trigger .stButton > button:hover,"
+    ".sec5-header-trigger .stButton > button:focus,"
+    ".sec5-header-trigger .stButton > button:active{"
+    "width:28px!important;height:24px!important;min-height:24px!important;"
+    "padding:0!important;margin:0!important;"
+    "background:transparent!important;background-color:transparent!important;background-image:none!important;"
+    "border:none!important;outline:none!important;box-shadow:none!important;border-radius:0!important;}"
+    ".sec5-header-trigger .stButton > button p{font-size:0!important;color:transparent!important;margin:0!important;}"
+    f'.sec5-header-trigger .stButton > button p::before{{content:"";display:inline-block;width:22px;height:18px;background-image:url("{ICONO_TRES_LINEAS_LIMPIAS_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;filter:drop-shadow(0 0 6px rgba(192,132,252,0.5));}}'
+    ".sec5-drawer{background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:16px 14px;margin-top:10px;margin-bottom:14px;box-shadow:0 0 24px rgba(168,85,247,0.34),0 0 14px rgba(37,99,235,0.22);}"
     ".sec5-user-banner{background:rgba(8,14,38,0.88);border:1px solid rgba(192,132,252,0.5);border-radius:14px;padding:10px 12px;margin-bottom:12px;}"
     ".sec5-user-title{color:#E9D5FF;font-size:0.95rem;font-weight:800;letter-spacing:0.4px;}"
     ".sec5-user-sub{color:#94A3D3;font-size:0.74rem;margin-top:2px;}"
@@ -1156,12 +1163,12 @@ st.markdown(
 
 fecha_hoy_app = datetime.datetime.now().strftime("%Y-%m-%d")
 
-# Tres líneas futuristas flotantes sin fondo ni círculo
-st.markdown('<div class="sec5-top-float"><div class="sec5-btn-lineas">', unsafe_allow_html=True)
-if st.button("Abrir rutas guardadas", key="btn_tres_lineas_flotante_sec5"):
+# Solo las tres líneas sin fondo ubicadas a la izquierda dentro del encabezado
+st.markdown('<div class="sec5-header-trigger">', unsafe_allow_html=True)
+if st.button("menu_lineas_header", key="btn_tres_lineas_encabezado_sec5"):
     st.session_state.menu_rutas_abierto = not st.session_state.menu_rutas_abierto
     st.rerun()
-st.markdown("</div></div>", unsafe_allow_html=True)
+st.markdown("</div>", unsafe_allow_html=True)
 
 # Sincroniza el nombre personalizado de la ruta al guardar desde Sección 4
 if st.session_state.rutas_guardadas:
@@ -1305,6 +1312,11 @@ if st.session_state.menu_rutas_abierto:
         "Cerrar panel",
         key="btn_cerrar_panel_sec5",
         use_container_width=True,
+    ):
+        st.session_state.menu_rutas_abierto = False
+        st.rerun()
+
+    st.markdown("</div>", unsafe_allow_html=True)
     ):
         st.session_state.menu_rutas_abierto = False
         st.rerun()
