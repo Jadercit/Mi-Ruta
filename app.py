@@ -903,7 +903,7 @@ if st.session_state.scroll_target_idx is not None:
 
 
 # ==============================================================================
-# SECCIÓN 4: FINALIZAR RUTA, MODAL SUPERPUESTO Y GUARDAR Y CERRAR
+# SECCIÓN 4: FINALIZAR RUTA, MODAL FUTURISTA OSCURO Y GUARDAR Y CERRAR
 # ==============================================================================
 ICONO_FINALIZAR_SVG = (
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" '
@@ -1043,9 +1043,11 @@ if st.session_state.paradas:
         ".sec4-btn-finalizar .stButton > button{background:linear-gradient(90deg,#1D4ED8 0%,#7E22CE 55%,#C084FC 100%)!important;color:#FFFFFF!important;border:1.5px solid #E9D5FF!important;border-radius:14px!important;height:48px!important;min-height:48px!important;box-shadow:0 0 20px rgba(168,85,247,0.42),0 0 12px rgba(37,99,235,0.35)!important;}"
         ".sec4-btn-finalizar .stButton > button p{font-size:0.95rem!important;font-weight:800!important;letter-spacing:0.6px!important;color:#FFFFFF!important;text-shadow:0 0 10px rgba(233,213,255,0.45)!important;}"
         f'.sec4-btn-finalizar .stButton > button p::before{{content:"";display:inline-block;width:18px;height:18px;margin-right:7px;vertical-align:-3px;background-image:url("{ICONO_FINALIZAR_DATA_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;}}'
-        'div[data-testid="stDialog"] > div > div{background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%)!important;border:1.5px solid #C084FC!important;border-radius:18px!important;color:#F8FAFC!important;box-shadow:0 0 28px rgba(168,85,247,0.45),0 0 16px rgba(37,99,235,0.28)!important;}'
-        'div[data-testid="stDialog"] button[aria-label="Close"]{color:#E9D5FF!important;}'
-        ".resumen-futurista-card{position:relative;overflow:hidden;width:100%;background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:18px 16px;margin-top:6px;margin-bottom:10px;box-shadow:0 0 24px rgba(168,85,247,0.38),0 0 14px rgba(37,99,235,0.24);}"
+        'div[data-testid="stDialog"],div[data-testid="stDialog"] > div,div[data-testid="stDialog"] > div > div{background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%)!important;background-color:#080E26!important;border:1.5px solid #C084FC!important;border-radius:18px!important;color:#F8FAFC!important;box-shadow:0 0 28px rgba(168,85,247,0.48),0 0 18px rgba(37,99,235,0.32)!important;}'
+        'div[data-testid="stDialog"] [data-testid="stHeader"],div[data-testid="stDialog"] header{background:transparent!important;color:#E9D5FF!important;}'
+        'div[data-testid="stDialog"] h1,div[data-testid="stDialog"] h2,div[data-testid="stDialog"] h3,div[data-testid="stDialog"] p,div[data-testid="stDialog"] span,div[data-testid="stDialog"] div{color:#F8FAFC;}'
+        'div[data-testid="stDialog"] button[aria-label="Close"]{color:#E9D5FF!important;background:rgba(18,28,69,0.85)!important;border:1px solid rgba(192,132,252,0.5)!important;border-radius:10px!important;}'
+        ".resumen-futurista-card{position:relative;overflow:hidden;width:100%;background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:18px 16px;margin-top:4px;margin-bottom:10px;box-shadow:0 0 24px rgba(168,85,247,0.38),0 0 14px rgba(37,99,235,0.24);}"
         ".resumen-content{position:relative;z-index:2;}"
         ".confeti-lluvia-capa{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;}"
         ".confeti-pieza{position:absolute;top:-16px;border-radius:3px;opacity:0.92;animation:lluviaConfetiFuturista 3.2s linear infinite;}"
@@ -1093,99 +1095,12 @@ if st.session_state.paradas:
             else ""
         )
 
-        if hasattr(st, "dialog"):
-            _mostrar_modal_cierre_ruta(
-                total_entregas=total_entregas,
-                total_fallidas=total_fallidas,
-                tiempo_resumen=tiempo_resumen,
-                distancia_texto=distancia_texto,
-                total_paradas=len(st.session_state.paradas),
-            )
-        else:
-            colores_confeti = [
-                "#39FF14",
-                "#C084FC",
-                "#60A5FA",
-                "#E9D5FF",
-                "#A855F7",
-                "#34D399",
-                "#818CF8",
-                "#39FF14",
-                "#C084FC",
-                "#60A5FA",
-                "#E9D5FF",
-                "#A855F7",
-                "#34D399",
-                "#818CF8",
-                "#39FF14",
-                "#C084FC",
-            ]
-            piezas_html = "".join(
-                f'<span class="confeti-pieza" style="'
-                f"left:{(idx * 6) + 2}%;"
-                f"width:{6 if idx % 2 == 0 else 8}px;"
-                f"height:{10 if idx % 3 == 0 else 6}px;"
-                f"background:{colores_confeti[idx % len(colores_confeti)]};"
-                f"box-shadow:0 0 8px {colores_confeti[idx % len(colores_confeti)]};"
-                f"animation-delay:{(idx % 7) * 0.28}s;"
-                f"animation-duration:{2.6 + (idx % 4) * 0.35}s;"
-                f'"></span>'
-                for idx in range(16)
-            )
-            st.markdown(
-                '<div class="resumen-futurista-card">'
-                f'<div class="confeti-lluvia-capa">{piezas_html}</div>'
-                '<div class="resumen-content">'
-                '<div class="resumen-titulo">Felicitaciones, has completado tu ruta.</div>'
-                '<div class="resumen-sub">Ruta finalizada · Resumen de recorrido</div>'
-                '<div class="resumen-grid">'
-                '<div class="resumen-box">'
-                '<span class="resumen-box-label">Entregas</span>'
-                f'<span class="resumen-entregas-val">{total_entregas}</span>'
-                "</div>"
-                '<div class="resumen-box">'
-                '<span class="resumen-box-label">Entregas fallidas</span>'
-                f'<span class="resumen-fallidas-val">{total_fallidas}</span>'
-                "</div>"
-                '<div class="resumen-box">'
-                '<span class="resumen-box-label">Tiempo recorrido</span>'
-                f'<span class="resumen-tiempo-val">{tiempo_resumen}</span>'
-                "</div>"
-                "</div>"
-                f'<div style="text-align:center;color:#CBD5E1;font-size:0.78rem;">Total paradas: <b style="color:#E9D5FF;">{len(st.session_state.paradas)}</b>{distancia_texto}</div>'
-                "</div>"
-                "</div>",
-                unsafe_allow_html=True,
-            )
-            st.markdown('<div class="sec4-btn-guardar-cerrar">', unsafe_allow_html=True)
-            if st.button(
-                "Guardar y cerrar",
-                use_container_width=True,
-                key="btn_guardar_cerrar_sec4_fallback",
-            ):
-                fecha_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-                nombre_ruta = f"Ruta {fecha_str} ({len(st.session_state.paradas)} paradas)"
-                st.session_state.rutas_guardadas.append({
-                    "nombre": nombre_ruta,
-                    "fecha": fecha_str,
-                    "origen": st.session_state.origen,
-                    "paradas": [
-                        {
-                            "direccion": p["direccion"],
-                            "nota": p.get("nota", ""),
-                            "tipo": p.get("tipo", "Entrega"),
-                            "lat": p["lat"],
-                            "lon": p["lon"],
-                        }
-                        for p in st.session_state.paradas
-                    ],
-                })
-                st.session_state.paradas = []
-                st.session_state.ruta_finalizada = False
-                st.session_state.coord_seleccionada_dir = None
-                st.session_state.id_parada_form += 1
-                st.toast(f"Ruta guardada: {nombre_ruta}", icon="✅")
-                st.rerun()
-            st.markdown("</div>", unsafe_allow_html=True)
+        _mostrar_modal_cierre_ruta(
+            total_entregas=total_entregas,
+            total_fallidas=total_fallidas,
+            tiempo_resumen=tiempo_resumen,
+            distancia_texto=distancia_texto,
+            total_paradas=len(st.session_state.paradas),
+        )
 
     st.markdown("</div>", unsafe_allow_html=True)
