@@ -127,73 +127,101 @@ def geocodificar_direccion(direccion: str, ciudad: str):
     return None, None
 
 
-@st.cache_data(show_spinner=False, ttl=300)
-def buscar_opciones_direccion(direccion: str, ciudad: str = "Bogotá, Colombia"):
-    """Devuelve una lista de opciones candidatas en Colombia con etiqueta, lat y lon."""
-    texto = direccion.strip()
-    if not texto:
-        return []
+if "opciones_dir" not in st.session_state:
+    st.session_state.opciones_dir = []
+if "ultimo_texto_dir" not in st.session_state:
+    st.session_state.ultimo_texto_dir = ""
 
-    limpia = limpiar_direccion_co(texto)
-    ciudad_limpia = ciudad.strip() if ciudad and ciudad.strip() else "Bogotá, Colombia"
-    if "colombia" not in ciudad_limpia.lower():
-        ciudad_limpia = f"{ciudad_limpia}, Colombia"
+form_ronda = st.session_state.id_parada_form
 
-    opciones = []
-    vistas_coords = set()
-
-    def _agregar_opcion(etiqueta: str, lat: float, lon: float):
-        clave = (round(lat, 5), round(lon, 5))
-        if clave in vistas_coords:
-            return
-        vistas_coords.add(clave)
-        opciones.append({
-            "label": f"{etiqueta} ({lat:.5f}, {lon:.5f})",
-            "lat": float(lat),
-            "lon": float(lon),
-        })
-
-    geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v17", timeout=10)
-    for consulta in [f"{texto}, {ciudad_limpia}", f"{limpia}, {ciudad_limpia}"]:
-        try:
-            resultados = geolocator.geocode(
-                consulta,
-                country_codes="co",
-                exactly_one=False,
-                limit=4,
+col_dir, col_nota = st.columns([1.35, 1])
+with col_dir:
+    st.markdown(
+        f'<div class="dir-lupa-wrap">{LUPA_FUTURISTA_SVG}<span>Dirección</span></div>',
+        unsafe_allow_html=True,
+    )
+    direccion = st.text_input(
+        "Dirección",
+        placeholder="Agregar parada",
+        label_visibility="collapsed",
+        key=f"dir_parada_input_{form_ronda}",
+    )
+    if direccion.strip() != st.session_state.ultimo_texto_dir:
+        st.session_state.ultimo_texto_dir = direccion.strip()
+        if len(direccion.strip()) >= 4:
+            ciudad_ref = "Colombia" if st.session_state.origen else "Bogotá, Colombia"
+            st.session_state.opciones_dir = buscar_opciones_direccion(
+                direccion, ciudad_ref
             )
-            if resultados:
-                for r in resultados:
-                    _agregar_opcion(r.address, r.latitude, r.longitude)
-        except Exception:
-            pass
+        else:
+            st.session_state.opciones_dir = []
 
-    try:
-        resp = requests.get(
-            "https://photon.komoot.io/api/",
-            params={
-                "q": f"{limpia}, {ciudad_limpia}",
-                "lat": 4.6533,
-                "lon": -74.0836,
-                "limit": 5,
-            },
-            timeout=8,
-        ).json()
-        for feat in resp.get("features", []):
-            props = feat.get("properties", {})
-            pais = (props.get("countrycode") or "").upper()
-            if pais and pais != "CO":
-                continue
-            coords = feat.get("geometry", {}).get("coordinates", [])
-            if len(coords) >= 2:
-                lon, lat = coords[0], coords[1]
-                nombre = props.get("name") or props.get("street") or limpia
-                barrio = props.get("district") or props.get("city") or ciudad_limpia
-                _agregar_opcion(f"{nombre}, {barrio}", lat, lon)
-    except Exception:
-        pass
+    opcion_elegida = None
+    if st.session_state.opciones_dir:
+        etiquetas = [op["label"] for op in st.session_state.opciones_dir]
+        seleccion = st.selectbox(
+            "Sugerencias con nomenclatura",
+            etiquetas,
+            label_visibility="collapsed",
+            key=f"select_opc_{form_ronda}",
+        )
+        opcion_elegida = next(
+            (op for op in st.session_state.opciones_dir if op["label"] == seleccion),
+            None,
+        )
 
-    return opciones[:6]
+with col_nota:
+    st.markdown(
+        '<div class="dir-lupa-wrap"><span>Observaciones de la entrega</span></div>',
+        unsafe_allow_html=True,
+    )
+    nota = st.text_input(
+        "Observaciones de la entrega",
+        placeholder="Observaciones de la entrega",
+        label_visibility="collapsed",
+        key=f"obs_parada_input_{form_ronda}",
+    )
+
+col_tipo, col_btn = st.columns([1, 1.35])
+with col_tipo:
+    tipo_parada = st.selectbox(
+        "Tipo de parada",
+        ["Entrega", "Recolección"],
+        label_visibility="collapsed",
+        key=f"tipo_parada_input_{form_ronda}",
+    )
+with col_btn:
+    agregar = st.button(
+        "✓ Aceptar", type="primary", use_container_width=True, key=f"btn_aceptar_{form_ronda}"
+    )
+
+if agregar and direccion.strip():
+    if opcion_elegida is not None:
+        lat, lon = opcion_elegida["lat"], opcion_elegida["lon"]
+    else:
+        ciudad_ref = "Colombia" if st.session_state.origen else "Bogotá, Colombia"
+        with st.spinner("Localizando coordenada..."):
+            lat, lon = geocodificar_direccion(direccion, ciudad_ref)
+
+    if lat is not None and lon is not None:
+        st.session_state.paradas.append({
+            "direccion": direccion.strip(),
+            "nota": nota.strip(),
+            "tipo": tipo_parada,
+            "lat": lat,
+            "lon": lon,
+            "entregado": False,
+            "fallido": False,
+        })
+        st.session_state.opciones_dir = []
+        st.session_state.ultimo_texto_dir = ""
+        st.session_state.id_parada_form += 1
+        st.session_state.enfocar_proxima_parada = True
+        st.rerun()
+    else:
+        st.error(
+            "No encontré esa dirección. Prueba con el barrio o un punto de referencia cercano."
+        )
 
 
 def optimizar_orden_osrm(inicio_lat_lon, paradas_pendientes: list):
