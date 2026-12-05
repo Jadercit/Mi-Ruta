@@ -451,7 +451,7 @@ with st.container(border=True):
         with col_o1:
             dir_salida = st.text_input(
                 "Salida",
-                placeholder="Ej: Calle 13 # 68-10, Bogotá",
+                placeholder="Agregar dirección de partida",
                 label_visibility="collapsed",
                 key="input_salida",
             )
