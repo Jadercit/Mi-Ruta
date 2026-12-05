@@ -177,7 +177,6 @@ with st.container(border=True):
                 f'<span style="color:#E9D5FF;font-size:0.82rem;">Salida fijada: <b>{st.session_state.origen["direccion"]}</b></span>',
                 unsafe_allow_html=True,
             )
-```[cite: 1, 2]
 
 
 # ==============================================================================
