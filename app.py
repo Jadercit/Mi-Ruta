@@ -64,20 +64,50 @@ def limpiar_direccion_co(dir_texto: str) -> str:
     return re.sub(r"\s+", " ", limpia).strip()
 
 
-@st.cache_data(show_spinner=False, ttl=3600)
+@st.cache_data(show_spinner=False, ttl=60)
 def geocodificar_direccion(direccion: str, ciudad: str):
-    """Busca coordenadas en Colombia filtrando país CO y evitando saltos a otros barrios."""
+    """Busca coordenadas en Colombia priorizando Nominatim y cruce vial."""
     limpia = limpiar_direccion_co(direccion)
     ciudad_limpia = ciudad.strip() if ciudad and ciudad.strip() else "Bogotá, Colombia"
     if "colombia" not in ciudad_limpia.lower():
         ciudad_limpia = f"{ciudad_limpia}, Colombia"
 
-    # 1. Photon filtrando resultados en Colombia (CO)
+    geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v15", timeout=10)
+
+    # Extrae cruce si tiene formato "Carrera 29 79-40" -> "Carrera 29 & Calle 79"
+    cruce = re.sub(
+        r"^(Calle|Carrera|Avenida|Diagonal|Transversal)\s+(\d+[A-Za-z]?)\s+(\d+[A-Za-z]?)(?:-\d+)?",
+        lambda m: (
+            f"{m.group(1)} {m.group(2)} & "
+            f"{'Carrera' if m.group(1).lower() in ['calle', 'diagonal'] else 'Calle'} {m.group(3)}"
+        ),
+        limpia,
+        flags=re.IGNORECASE,
+    )
+
+    candidatas = [
+        f"{limpia}, {ciudad_limpia}",
+        f"{direccion.strip()}, {ciudad_limpia}",
+        f"{cruce}, {ciudad_limpia}",
+    ]
+    vistas = set()
+    for q in candidatas:
+        if q in vistas:
+            continue
+        vistas.add(q)
+        try:
+            ubicacion = geolocator.geocode(q, country_codes="co")
+            if ubicacion:
+                return ubicacion.latitude, ubicacion.longitude
+        except Exception:
+            continue
+
+    # Respaldo con Photon filtrando solo resultados en Colombia
     try:
         resp = requests.get(
             "https://photon.komoot.io/api/",
             params={
-                "q": f"{limpia}, {ciudad_limpia}",
+                "q": f"{cruce}, {ciudad_limpia}",
                 "lat": 4.6533,
                 "lon": -74.0836,
                 "limit": 5,
@@ -94,34 +124,6 @@ def geocodificar_direccion(direccion: str, ciudad: str):
     except Exception:
         pass
 
-    # 2. Nominatim restringido a Colombia (country_codes="co")
-    geolocator = Nominatim(user_agent="mi_ruta_colombia_pro_v14", timeout=10)
-    cruce = re.sub(
-        r"^(Calle|Carrera|Avenida|Diagonal|Transversal)\s+(\d+[A-Za-z]?)\s+(\d+[A-Za-z]?)(?:-\d+)?",
-        lambda m: (
-            f"{m.group(1)} {m.group(2)} & "
-            f"{'Carrera' if m.group(1).lower() in ['calle', 'diagonal'] else 'Calle'} {m.group(3)}"
-        ),
-        limpia,
-        flags=re.IGNORECASE,
-    )
-
-    candidatas = [
-        f"{direccion.strip()}, {ciudad_limpia}",
-        f"{limpia}, {ciudad_limpia}",
-        f"{cruce}, {ciudad_limpia}",
-    ]
-    vistas = set()
-    for q in candidatas:
-        if q in vistas:
-            continue
-        vistas.add(q)
-        try:
-            ubicacion = geolocator.geocode(q, country_codes="co")
-            if ubicacion:
-                return ubicacion.latitude, ubicacion.longitude
-        except Exception:
-            continue
     return None, None
 
 
