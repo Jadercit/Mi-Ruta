@@ -1317,8 +1317,3 @@ if st.session_state.menu_rutas_abierto:
         st.rerun()
 
     st.markdown("</div>", unsafe_allow_html=True)
-    ):
-        st.session_state.menu_rutas_abierto = False
-        st.rerun()
-
-    st.markdown("</div>", unsafe_allow_html=True)
