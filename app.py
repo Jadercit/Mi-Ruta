@@ -903,7 +903,7 @@ if st.session_state.scroll_target_idx is not None:
 
 
 # ==============================================================================
-# SECCIÓN 4: FINALIZAR RUTA, MODAL SUPERPUESTO Y GUARDAR Y CERRAR
+# SECCIÓN 4: FINALIZAR RUTA, RESUMEN CON CONFETI Y GUARDAR Y CERRAR
 # ==============================================================================
 ICONO_FINALIZAR_SVG = (
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" '
@@ -944,8 +944,7 @@ if st.session_state.paradas:
         ".sec4-btn-finalizar .stButton > button{background:linear-gradient(90deg,#1D4ED8 0%,#7E22CE 55%,#C084FC 100%)!important;color:#FFFFFF!important;border:1.5px solid #E9D5FF!important;border-radius:14px!important;height:48px!important;min-height:48px!important;box-shadow:0 0 20px rgba(168,85,247,0.42),0 0 12px rgba(37,99,235,0.35)!important;}"
         ".sec4-btn-finalizar .stButton > button p{font-size:0.95rem!important;font-weight:800!important;letter-spacing:0.6px!important;color:#FFFFFF!important;text-shadow:0 0 10px rgba(233,213,255,0.45)!important;}"
         f'.sec4-btn-finalizar .stButton > button p::before{{content:"";display:inline-block;width:18px;height:18px;margin-right:7px;vertical-align:-3px;background-image:url("{ICONO_FINALIZAR_DATA_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;}}'
-        ".modal-overlay-futurista{position:fixed;inset:0;z-index:99999;background:rgba(4,7,18,0.72);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;}"
-        ".resumen-futurista-card{position:relative;overflow:hidden;width:100%;max-width:440px;background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:18px 16px;margin-top:12px;box-shadow:0 0 28px rgba(168,85,247,0.45),0 0 16px rgba(37,99,235,0.28);}"
+        ".resumen-futurista-card{position:relative;overflow:hidden;width:100%;background:linear-gradient(180deg,#080E26 0%,#121C45 55%,#22124A 100%);border:1.5px solid #C084FC;border-radius:18px;padding:18px 16px;margin-top:12px;margin-bottom:8px;box-shadow:0 0 24px rgba(168,85,247,0.38),0 0 14px rgba(37,99,235,0.24);}"
         ".resumen-content{position:relative;z-index:2;}"
         ".confeti-lluvia-capa{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;}"
         ".confeti-pieza{position:absolute;top:-16px;border-radius:3px;opacity:0.92;animation:lluviaConfetiFuturista 3.2s linear infinite;}"
@@ -958,8 +957,8 @@ if st.session_state.paradas:
         ".resumen-entregas-val{display:block;font-size:1.25rem;font-weight:800;color:#39FF14;text-shadow:0 0 10px rgba(57,255,20,0.65);}"
         ".resumen-fallidas-val{display:block;font-size:1.25rem;font-weight:800;color:#FB7185;text-shadow:0 0 10px rgba(251,113,133,0.45);}"
         ".resumen-tiempo-val{display:block;font-size:1.1rem;font-weight:800;color:#E9D5FF;text-shadow:0 0 10px rgba(192,132,252,0.45);}"
-        ".sec4-btn-guardar-cerrar .stButton > button{background:linear-gradient(135deg,#09102B 0%,#162354 55%,#2B145C 100%)!important;color:#FFFFFF!important;border:1.5px solid #C084FC!important;border-radius:14px!important;height:46px!important;min-height:46px!important;margin-top:8px!important;box-shadow:0 0 18px rgba(168,85,247,0.32)!important;}"
-        ".sec4-btn-guardar-cerrar .stButton > button p{font-size:0.9rem!important;font-weight:800!important;letter-spacing:0.4px!important;color:#FFFFFF!important;}"
+        ".sec4-btn-guardar-cerrar .stButton > button{background:linear-gradient(90deg,#1D4ED8 0%,#7E22CE 55%,#A855F7 100%)!important;color:#FFFFFF!important;border:1.5px solid #E9D5FF!important;border-radius:14px!important;height:46px!important;min-height:46px!important;box-shadow:0 0 18px rgba(168,85,247,0.36)!important;}"
+        ".sec4-btn-guardar-cerrar .stButton > button p{font-size:0.92rem!important;font-weight:800!important;letter-spacing:0.4px!important;color:#FFFFFF!important;}"
         f'.sec4-btn-guardar-cerrar .stButton > button p::before{{content:"";display:inline-block;width:18px;height:18px;margin-right:7px;vertical-align:-3px;background-image:url("{ICONO_GUARDAR_CERRAR_DATA_URI}");background-size:contain;background-repeat:no-repeat;background-position:center;}}'
         "</style>",
         unsafe_allow_html=True,
@@ -1025,7 +1024,6 @@ if st.session_state.paradas:
         )
 
         st.markdown(
-            '<div class="modal-overlay-futurista">'
             '<div class="resumen-futurista-card">'
             f'<div class="confeti-lluvia-capa">{piezas_html}</div>'
             '<div class="resumen-content">'
@@ -1046,7 +1044,6 @@ if st.session_state.paradas:
             "</div>"
             "</div>"
             f'<div style="text-align:center;color:#CBD5E1;font-size:0.78rem;">Total paradas: <b style="color:#E9D5FF;">{len(st.session_state.paradas)}</b>{distancia_texto}</div>'
-            "</div>"
             "</div>"
             "</div>",
             unsafe_allow_html=True,
@@ -1077,8 +1074,6 @@ if st.session_state.paradas:
                     for p in st.session_state.paradas
                 ],
             })
-            # Aquí podemos conectar luego la persistencia externa (JSON/CSV o nube)
-            # para que quede guardada entre sesiones/días.
             st.session_state.paradas = []
             st.session_state.ruta_finalizada = False
             st.session_state.coord_seleccionada_dir = None
