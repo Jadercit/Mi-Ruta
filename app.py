@@ -13,17 +13,7 @@ from streamlit_js_eval import get_geolocation
 # ==============================================================================
 # UTILIDADES, IDENTIDAD VECTORIAL Y ESTADO INICIAL
 # ==============================================================================
-with open("icono_ruta.webp", "rb") as _img_f:
-    _ICONO_RUTA_B64 = base64.b64encode(_img_f.read()).decode("utf-8")
-
-ICONO_MARCA_SVG = (
-    '<div style="width:44px;height:44px;border-radius:12px;overflow:hidden;'
-    'border:1.5px solid #38BDF8;box-shadow:0 0 12px rgba(56,189,248,0.35);'
-    'background:#050A18;display:flex;align-items:center;justify-content:center;">'
-    f'<img src="data:image/webp;base64,{_ICONO_RUTA_B64}" '
-    'style="width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;transform:scale(1.08);" />'
-    '</div>'
-)
+ICONO_MARCA_SVG = '<svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="60" height="60" rx="15" fill="#060D24" stroke="#38BDF8" stroke-width="2"/><path d="M18 46C34 46 44 41 44 34C44 28 24 29 24 23C24 18 35 17 45 17" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/><polyline points="28,43 32,45 28,47" fill="none" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="35,28 39,30 35,32" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18" cy="48" rx="5.5" ry="2" stroke="#60A5FA" stroke-width="1.3"/><path d="M18 28C13.6 28 10 31.5 10 35.8C10 41.2 18 47.5 18 47.5C18 47.5 26 41.2 26 35.8C26 31.5 22.4 28 18 28Z" fill="#0A1636" stroke="#38BDF8" stroke-width="2.2"/><circle cx="18" cy="35.5" r="3" fill="#E0F2FE"/><ellipse cx="46" cy="24" rx="5.5" ry="2" stroke="#60A5FA" stroke-width="1.3"/><path d="M46 7C42.1 7 39 10.1 39 13.9C39 18.7 46 24 46 24C46 24 53 18.7 53 13.9C53 10.1 49.9 7 46 7Z" fill="#0A1636" stroke="#60A5FA" stroke-width="2.2"/><circle cx="46" cy="13.8" r="2.8" fill="#E0F2FE"/></svg>'
 
 PIN_AZUL_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#0A1636" stroke="#38BDF8" stroke-width="2"/><circle cx="12" cy="9" r="3" fill="#BAE6FD"/></svg>'
 
